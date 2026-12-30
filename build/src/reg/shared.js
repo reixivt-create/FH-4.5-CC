@@ -233,10 +233,27 @@ const setCond = (o, start, v) => {
   o.c = o.c || {};
   o.c[l] = !!v;
 };
-const zoneCovered = (st, z) => {
-  const c = computeFor(st).cov.parts[ZONE_PART[z]];
-  return !!(c && c.covered) && !(z === "CK" && c.onlyBy === "Pasties");
-}; // Pasties cover the Pussy / Clit, not the Cock
+// whether what is worn covers a zone. A piece can cover only some zones of a clothing part (cov.parts[part].onlyZ, coverZones): a
+// Chastity Cage the Cock, not the Pussy. Pasties cover the Pussy / Clit, not the Cock
+function zoneCovIn(C, z) {
+  const c = C.cov.parts[ZONE_PART[z]];
+  return !!(c && c.covered) && !(c.onlyZ && !c.onlyZ.includes(z)) && !(z === "CK" && c.onlyBy === "Pasties");
+}
+// cover zones whatever the clothing (compute's caps slot): a part nothing else covers is Covered for these zones only, with the
+// piece itself on top
+function coverZones(C, zones, name, layer) {
+  zones.forEach(z => {
+    const p = ZONE_PART[z],
+      c = C.cov.parts[p] || (C.cov.parts[p] = { covered: false, top: null });
+    if (c.covered && !c.onlyZ && c.onlyBy !== "Pasties") return; // clothing covers all of it
+    if (!c.onlyZ) c.onlyZ = c.onlyBy === "Pasties" ? ["P", "CT", "B", "N"] : [];
+    delete c.onlyBy;
+    if (!c.onlyZ.includes(z)) c.onlyZ.push(z);
+    c.covered = true;
+    if (!c.top) c.top = { layer, name, armor: false };
+  });
+}
+const zoneCovered = (st, z) => zoneCovIn(computeFor(st), z);
 const elemOf = n => String(n).split(":")[0].trim();
 // fn() with t as the active character
 function asTab(t, fn) {

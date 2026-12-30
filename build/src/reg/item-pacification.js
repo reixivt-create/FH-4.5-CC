@@ -626,18 +626,39 @@ function pePlaceRule(T, o, a) {
 REG("Chastity Device", {
   order: 5,
   placePart: "Main Body", // "All are Equipped to the Main Body"
+  peTypes: ["Belt", "Bra", "Cage"], // picked before it is added by hand (peAdd); the first is the default
   // Bra (Breasts & Nipples), Belt (Pussy & Ass) or Cage (Cock): those parts count as Covered while it is on
   peUI: (st, r, j) =>
     `<label class="inline">Type ${sel(`peApplied.${j}.type`, ["Bra", "Belt", "Cage"], r.type || "Belt", 'style="width:auto"')}</label>`,
   itemUI: (st, o, i) =>
     `<label class="inline">Type ${sel(`items.${i}.type`, ["Bra", "Belt", "Cage"], o.type || "Belt", 'style="width:auto"')}</label>`,
+  // Equipped on themselves from the Inventory ("Placed or Equipped"): no Roll. Equip on the Item only holds it, to Place it on others
+  use: {
+    carried: 1,
+    label: "Wear",
+    cost: { AP: 1 },
+    run(st, o) {
+      const no = o.broken || (o.od != null && o.od <= 0) ? "it is Destroyed" : pePlaceRule(st, o, {});
+      if (no) {
+        note("The Chastity " + (o.type || "Belt") + " can't be Equipped: " + no + ".");
+        return false;
+      }
+      const n = (st.peApplied || []).length,
+        t = pePlaceOn(st, st, o, { type: "GRA" }),
+        r = (st.peApplied || [])[n];
+      if (!r) {
+        note(t + ".");
+        return false;
+      }
+      r.self = 1;
+      return "Chastity " + (r.type || "Belt") + " worn (✕ under Pacification Equipment applied takes it off)";
+    }
+  },
+  // its Lewd penalty is Underclothes' (engine.js LAYER_SEN calls that layer Underwear). The Pussy's clothing part has the Clit too
   applied: {
     caps(w, r, by, C) {
-      const parts = { Bra: ["Chest"], Belt: ["Genitalia", "Ass"], Cage: ["Genitalia"] }[r.type || "Belt"] || [];
-      parts.forEach(p => {
-        if (C.cov.parts[p]) C.cov.parts[p].covered = true;
-        else C.cov.parts[p] = { covered: true, top: { layer: "Underclothes", name: "Chastity Device", armor: false } };
-      });
+      const Z = (CHASTITY_Z[r.type || "Belt"] || []).flatMap(z => (z === "P" ? ["P", "CT"] : [z]));
+      coverZones(C, Z, "Chastity Device", "Underwear");
     }
   }
 });
@@ -676,17 +697,21 @@ REG("Hardening Glue", {
   }
 });
 const KEY_OK = ["Obedience Collar", "Shock Collar", "Victim Collar", "Bell Collar", "Handcuffs", "Chastity Device"];
-function keyTargets(st) {
-  const L = [];
+// "A Special Key that is Paired with One Specific Pacification Equipment": its first Use pairs the two (pairId on both, kept while the
+// piece is placed or comes off). k: the Key; a Paired one works on its own piece only, whoever placed it, one not Paired yet on
+// any piece without a Key
+function keyTargets(st, k) {
+  const L = [],
+    ok = x => (k && k.pairId ? x.pairId === k.pairId : !x.pairId);
   // a Paired piece of their own not placed yet (it must be Unlocked before it can be Placed or Equipped)
   (st.items || []).forEach(o => {
     const e = BYKEY[o.key];
-    if (e && KEY_OK.includes(e.n)) L.push([st, o, e, 1]);
+    if (e && KEY_OK.includes(e.n) && ok(o)) L.push([st, o, e, 1]);
   });
   TABS.forEach(T =>
     (T.peApplied || []).forEach(r => {
       const e = BYKEY[r.key];
-      if (e && KEY_OK.includes(e.n) && (!r.by || r.by === TAB_ID(st))) L.push([T, r, e]);
+      if (e && KEY_OK.includes(e.n) && ok(r) && (r.pairId || !r.by || r.by === TAB_ID(st))) L.push([T, r, e]);
     })
   );
   return L;
@@ -726,9 +751,9 @@ function armsGuarded(st) {
 REG("Special Key", {
   // lock / unlock one paired piece you placed: locked, its Roll Strength doubles and it can't simply be taken off
   itemUI: (st, o, i) => {
-    const L = keyTargets(st);
+    const L = keyTargets(st, o);
     return L.length
-      ? `<label class="inline">Pairs with ${sel(
+      ? `<label class="inline">${o.pairId ? "Paired with" : "Pairs with"} ${sel(
           `items.${i}.keyFor`,
           L.map(([T, r, e, own]) => [
             r.id,
@@ -737,15 +762,36 @@ REG("Special Key", {
           o.keyFor || L[0][1].id,
           'style="width:auto"'
         )}</label>`
-      : '<span class="muted">nothing of yours to lock</span>';
+      : `<span class="muted">${o.pairId ? "the piece it is Paired with isn't here" : "nothing of yours to lock"}</span>`;
   },
   use: {
     cost: { AP: 1 },
     run(st, o) {
-      const L = keyTargets(st);
+      const L = keyTargets(st, o);
       const x = L.find(([T, r]) => r.id === o.keyFor) || L[0];
       if (!x) return false;
-      const [T, r, e, own] = x;
+      const [T, , e, own] = x;
+      let r = x[1];
+      if (!o.pairId) {
+        // one Key, one piece: each comes out of its stack
+        const one = q => {
+          if ((q.qty || 1) < 2) return q;
+          q.qty--;
+          const c = Object.assign(JSON.parse(JSON.stringify(q)), { id: uid(), qty: 1, eq: false });
+          delete c.slot;
+          st.items.push(c);
+          return c;
+        };
+        if ((o.qty || 1) > 1) {
+          const rest = one(o); // the Key used stays this one; the others go back as their own stack
+          rest.qty = o.qty;
+          o.qty = 1;
+          delete rest.keyFor;
+        }
+        if (own) r = one(r);
+        o.pairId = r.pairId = uid();
+        o.keyFor = r.id;
+      }
       r.locked = !r.locked;
       return own
         ? e.n + (r.locked ? " locked (it can't be Placed or Equipped until Unlocked)" : " unlocked")

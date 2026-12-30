@@ -461,7 +461,7 @@ function itemUseBtn(o, i) {
   const c = Object.entries(itemUseCost(R.use, o))
     .map(([k, v]) => v + " " + k)
     .join(" + ");
-  return `<button class="sm alt" data-a="useItem" data-i="${i}" ${(o.eq || R.use.carried) && !o.stored ? "" : "disabled"} title="${esc(o.stored ? "Take it out first" : o.eq || R.use.carried ? (c ? "Costs " + c : "") : "Equip it first")}">Use${c ? " (" + esc(c) + ")" : ""}</button>`;
+  return `<button class="sm alt" data-a="useItem" data-i="${i}" ${(o.eq || R.use.carried) && !o.stored ? "" : "disabled"} title="${esc(o.stored ? "Take it out first" : o.eq || R.use.carried ? (c ? "Costs " + c : "") : "Equip it first")}">${esc(R.use.label || "Use")}${c ? " (" + esc(c) + ")" : ""}</button>`;
 }
 function itemUIHTML(o, i) {
   const R = REGS[(BYKEY[o.key] || {}).n];

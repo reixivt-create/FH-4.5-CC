@@ -2096,7 +2096,7 @@ function clothPenaltyFor(C, zone) {
   const part = ZONE_PART[zone];
   if (!part) return { v: 0, txt: "no clothing" };
   const c = C.cov.parts[part];
-  if (!c || !c.covered || !c.top) return { v: 0, txt: "Exposed" };
+  if (!c || !c.covered || !c.top || (c.onlyZ && !c.onlyZ.includes(zone))) return { v: 0, txt: "Exposed" };
   if (c.top.armor) return { v: 0, txt: "Armor (" + c.top.name + "): immune to Lewd", armor: true };
   const lay = c.top.layer;
   return { v: LAYER_SEN[lay] || 0, txt: lay + " (" + c.top.name + ")" };

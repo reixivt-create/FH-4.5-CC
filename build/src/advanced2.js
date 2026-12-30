@@ -253,6 +253,8 @@ function peOff(st, r) {
   delete o.slot;
   delete o.dropped;
   if (r.locked) o.locked = true; // still locked with its Special Key
+  if (r.pairId) o.pairId = r.pairId;
+  if (r.type) o.type = r.type;
   if (r.odMax && r.od < r.odMax) {
     o.od = r.od;
     if (r.od <= 0) o.broken = 1;
@@ -394,13 +396,15 @@ function pePlaceOn(A, T, o, a) {
     key: e.key,
     part,
     str: M.str,
-    od: M.od,
+    od: M.od && o.od != null ? Math.min(o.od | 0, M.od) : M.od, // a damaged piece stays damaged
     odMax: M.od,
     stage: 0,
     dis: false,
     by: TAB_ID(A),
     src: Object.assign(JSON.parse(JSON.stringify(o)), { qty: 1 })
   };
+  if (o.type) r.type = o.type; // Chastity Device: Bra, Belt or Cage
+  if (o.pairId) r.pairId = o.pairId; // its Special Key
   T.peApplied.push(r);
   const x = peEvent(T, r, "placed");
   peAddHook(r, A, M.init || "");
@@ -566,7 +570,8 @@ function peLand(p) {
     if (p.lasso && rangeBetween(A, ST) === "Far") return lassoFar(A, ST, o);
     const txt = pePlaceOn(A, ST, o, { type: "GRA", at: e.s === "Restraints" ? p.part : "" });
     const r = ST.peApplied[ST.peApplied.length - 1];
-    if (r && e.s === "Restraints" && C.parts.some(x => x.n === r.part)) {
+    // (not a piece with its own place, placePart: a Chastity Device Covers and Binds nothing)
+    if (r && e.s === "Restraints" && !(REGS[e.n] || {}).placePart && C.parts.some(x => x.n === r.part)) {
       ST.bound[r.part] = true;
       (ST.boundBy = ST.boundBy || {})[r.part] = { by: "", name: e.n + " (" + p.from + ")", pe: r.id };
       // Multi-Tailed: Restraint Pacification Equipment can be used to Bind Every Tail Together
@@ -630,6 +635,7 @@ function peAppliedHTML() {
   if (!subs.includes(P.sub)) P.sub = subs[0];
   const items = PE_LIST().filter(e => e.s === P.sub);
   if (!items.some(e => e.key === P.key)) P.key = items[0] ? items[0].key : "";
+  const types = (REGS[(BYKEY[P.key] || {}).n] || {}).peTypes;
   const parts = C.parts.map(p => p.n).concat(PEN_HOLES.filter(h => !C.parts.some(p => p.n === h)));
   const rows = L.map((r, j) => {
     const e = BYKEY[r.key];
@@ -662,7 +668,7 @@ function peAppliedHTML() {
       "ui.pePick.key",
       items.map(e => [e.key, e.n + (peMeta(e).str ? " (Roll Strength " + peMeta(e).str + ")" : "")]),
       P.key
-    )}</div><div><label>Placed on</label>${sel("ui.pePick.part", [["", "Suggested: " + (BYKEY[P.key] ? peDefaultPart(BYKEY[P.key], peMeta(BYKEY[P.key])) : "—")]].concat(parts), P.part || "")}</div>${TABS.length > 1 ? `<div><label>Applied by</label>${sel("ui.pePick.by", [["", "—"]].concat(TABS.filter(t => t !== ST).map(t => [TAB_ID(t), tabName(t)])), P.by || "")}</div>` : ""}<div class="shrink"><label>&nbsp;</label><button class="sm primary" data-a="peAdd">Apply</button></div></div>
+    )}</div><div><label>Placed on</label>${sel("ui.pePick.part", [["", "Suggested: " + (BYKEY[P.key] ? peDefaultPart(BYKEY[P.key], peMeta(BYKEY[P.key])) : "—")]].concat(parts), P.part || "")}</div>${types ? `<div><label>Type</label>${sel("ui.pePick.type", types, types.includes(P.type) ? P.type : types[0])}</div>` : ""}${TABS.length > 1 ? `<div><label>Applied by</label>${sel("ui.pePick.by", [["", "—"]].concat(TABS.filter(t => t !== ST).map(t => [TAB_ID(t), tabName(t)])), P.by || "")}</div>` : ""}<div class="shrink"><label>&nbsp;</label><button class="sm primary" data-a="peAdd">Apply</button></div></div>
     ${L.length ? `<div style="margin-top:6px">${rows}</div>` : `<div class="muted small" style="margin-top:4px">Nothing applied.</div>`}
     <div class="tiny muted" style="margin-top:4px">Escape Rolls: one per piece of equipment per turn, against its Roll Strength. A Restraint placed by a Grapple binds the limb it is on (one added here by hand doesn't: tick Bound in HP & Binding). Restraints come off on success; anything else becomes disabled and costs AP to unequip. Layered Restraints on one limb each need their own success. Violate-initiated equipment can be delayed with Struggle and stays in until unequipped (1 AP) once it reaches Max Penetration; another character's Violate at that hole can push it deeper (Penetrate with). Its stage also sets that hole's stage above.</div></div>`;
 }

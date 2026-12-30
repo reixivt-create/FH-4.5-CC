@@ -1,7 +1,20 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.6.6",
+  "version": "0.8.6.7",
   "changelog": [
+    {
+      "v": "0.8.6.7",
+      "date": "2026-12-30",
+      "notes": [
+        "Chastity Device: a Wear button on the Item puts it on your own character (1 AP in battle). Equip still only holds it, to place it on others. Taking off one you put on yourself costs 1 AP in battle.",
+        "Chastity Device: a Bra or Cage placed on someone stays a Bra or Cage (it became a Belt), and any placed Pacification Equipment keeps the OD it has left.",
+        "Chastity Device: placed with a Grapple, it no longer marks the Main Body as Bound.",
+        "Chastity Device: a Belt covers the Pussy (with the Clit) and Ass, a Cage only the Cock, on characters with both too. Lewd Rolls at what it covers take the Underclothes −4.",
+        "Chastity Device added by hand (Apply): pick its Type first; what it covers must be Exposed.",
+        "An inserted piece can't be taken out while its Orifice is Covered, by a Chastity Belt or by clothing.",
+        "Special Key: its first use pairs it with one piece, and from then on it only locks and unlocks that piece, whoever holds the Key."
+      ]
+    },
     {
       "v": "0.8.6.6",
       "date": "2026-12-28",

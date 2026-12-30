@@ -54662,5 +54662,57 @@
    "r": "Dedicated Warrior: lock MM and MR in battle, even by entries not explicitly listed to do so, like Embiggen.",
    "d": "2026-12-28"
   }
+ ],
+ "v867.chasPlaced": [
+  {
+   "b": "Items",
+   "q": "Bra, Belt, and Cage. All are Equipped to the Main Body and Cover a Specific Body Part. The Body Part they Cover must be Exposed in order for a Chastity Device to be Placed or Equipped."
+  }
+ ],
+ "v867.chasZones": [
+  {
+   "b": "Items",
+   "q": "Bra, Belt, and Cage. All are Equipped to the Main Body and Cover a Specific Body Part. The Body Part they Cover must be Exposed in order for a Chastity Device to be Placed or Equipped."
+  }
+ ],
+ "v867.chasLewd": [
+  {
+   "b": "Items",
+   "q": "Passive | Initiated By Grapple | Weight: Medium | Wearable: Underclothes | Roll Strength: 90 | OD 100/100"
+  }
+ ],
+ "v867.chasWear": [
+  {
+   "b": "Items",
+   "q": "Bra, Belt, and Cage. All are Equipped to the Main Body and Cover a Specific Body Part. The Body Part they Cover must be Exposed in order for a Chastity Device to be Placed or Equipped."
+  },
+  {
+   "r": "You can't equip a chastity belt to yourself, it only lets you hold the item (bug report).",
+   "d": "2026-12-30"
+  }
+ ],
+ "v867.chasHand": [
+  {
+   "b": "Items",
+   "q": "Bra, Belt, and Cage. All are Equipped to the Main Body and Cover a Specific Body Part. The Body Part they Cover must be Exposed in order for a Chastity Device to be Placed or Equipped."
+  }
+ ],
+ "v867.insOut": [
+  {
+   "b": "Items",
+   "q": "To Equip or Unequip an Insertable, the Orifice must be Exposed."
+  }
+ ],
+ "v867.keyPair": [
+  {
+   "b": "Items",
+   "q": "A Special Key that is Paired with One Specific Pacification Equipment."
+  }
+ ],
+ "v867.chasBind": [
+  {
+   "b": "Items",
+   "q": "Bra, Belt, and Cage. All are Equipped to the Main Body and Cover a Specific Body Part. The Body Part they Cover must be Exposed in order for a Chastity Device to be Placed or Equipped."
+  }
  ]
 }

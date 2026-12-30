@@ -222,9 +222,8 @@ function coveredTarget(t, type) {
   const cov = computeFor(t).cov.parts,
     on = p => !!(cov[p] && cov[p].covered);
   if (type === "VIO") {
-    const z = R.vsZone || "P",
-      p = ZONE_PART[z];
-    return z !== "NE" && p && on(p) ? ZONENAME[z] : "";
+    const z = R.vsZone || "P";
+    return z !== "NE" && ZONE_PART[z] && zoneCovered(t, z) ? ZONENAME[z] : "";
   }
   if (R.vsAim === "cloth" || R.vsAim === "item") return "";
   const L = ARMOR_COVER[R.vsPart || "Main Body"];

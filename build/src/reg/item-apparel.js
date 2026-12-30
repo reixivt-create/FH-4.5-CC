@@ -17,6 +17,8 @@ function coverParts(C, parts, name) {
   parts.forEach(p => {
     if (C.cov.parts[p]) {
       if (!C.cov.parts[p].covered) C.cov.parts[p].onlyBy = name;
+      else if (C.cov.parts[p].onlyZ && name === "Pasties")
+        C.cov.parts[p].onlyZ = [...new Set(C.cov.parts[p].onlyZ.concat(["P", "CT", "B", "N"]))]; // over a Chastity Device
       C.cov.parts[p].covered = true;
     } else C.cov.parts[p] = { covered: true, onlyBy: name, top: { layer: "Body Adornment", name, armor: false } };
   });

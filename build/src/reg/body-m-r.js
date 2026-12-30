@@ -550,7 +550,7 @@ REG("On Your Knees for Your King", {
     actGate(st, key, spell, ts, T) {
       for (const t of T) {
         if (isAlly(t, st)) continue;
-        const exP = !(computeFor(t).cov.parts.Genitalia || {}).covered;
+        const exP = !zoneCovered(t, "CK");
         if (
           exP &&
           rangeBetween(st, t) === "Near" && // All Near Opponents
@@ -585,7 +585,7 @@ REG("On Your Knees For Your Queen", {
     actGate(st, key, spell, ts, T) {
       for (const t of T) {
         if (isAlly(t, st)) continue;
-        const exP = !(computeFor(t).cov.parts.Genitalia || {}).covered;
+        const exP = !zoneCovered(t, "P");
         if (
           exP &&
           rangeBetween(st, t) === "Near" && // All Near Opponents

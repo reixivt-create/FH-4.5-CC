@@ -2082,6 +2082,16 @@ Object.assign(ACT, {
     }
     const M = peMeta(e);
     const part = P.part || peDefaultPart(e, M);
+    // a piece with Types (peTypes: Chastity Device): what that Type Covers must be Exposed, added by hand too
+    const types = (REGS[e.n] || {}).peTypes,
+      typed = types ? { key: e.key, type: types.includes(P.type) ? P.type : types[0] } : null;
+    {
+      const no = typed && pePlaceRule(ST, typed, {});
+      if (no) {
+        note(e.n + " can't be placed: " + no + ".");
+        return;
+      }
+    }
     ST.peApplied = ST.peApplied || [];
     ST.peApplied.push({
       id: uid(),
@@ -2094,6 +2104,7 @@ Object.assign(ACT, {
       dis: false,
       by: P.by || ""
     });
+    if (typed) ST.peApplied[ST.peApplied.length - 1].type = typed.type;
     const px = peEvent(ST, ST.peApplied[ST.peApplied.length - 1], "placed");
     implAdvise(e);
     {
@@ -2122,10 +2133,15 @@ Object.assign(ACT, {
       note("Knotted: the " + e.n + " can't be taken out until one of them is Defeated (Tying The Knot).");
       return;
     }
+    // "To Equip or Unequip an Insertable, the Orifice must be Exposed" (clothing or a Chastity Belt over it)
+    if (e && !(r.odMax && r.od <= 0) && peMeta(e).hole && INS_Z[r.part] && zoneCovered(ST, INS_Z[r.part])) {
+      note("The " + insOrifice(r.part) + " must be Exposed to take the " + e.n + " out.");
+      return;
+    }
     // Placement & Removal: anything Placed that isn't a Restraint is Unequipped for AP like any other Item (one Placed by a
-    // Violate Roll stays inside or on them until Unequipped for 1 AP)
+    // Violate Roll stays inside or on them until Unequipped for 1 AP); so is a Restraint they Equipped themselves (r.self)
     let ap = "";
-    if (e && e.s !== "Restraints" && ST.cur.inBattle && auto("equipAP")) {
+    if (e && (e.s !== "Restraints" || r.self) && ST.cur.inBattle && auto("equipAP")) {
       if ((ST.cur.ap | 0) < 1) {
         note("Unequipping " + e.n + " costs 1 AP.");
         return;
