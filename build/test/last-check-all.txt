@@ -1,7 +1,9 @@
-Full check: current v0.8.6.7 against HEAD (18f9c88)
-Goldens: 2568 / 2570 match; 2 differ: Item:Chastity Device|H (use it: log), Item:Chastity Device|E (use it: log)
+Full check: current v0.8.6.8 against HEAD (2bbe627)
+Goldens: 2570 / 2570 match
 Interactions: 26 / 26 match
-Tables: identical (554 entries)
-Rules: 3879 / 3879 pass
+Tables: 2 differences (554 entries)
+  ABIL : key order differs
+  ABIL Support Slut: added
+Rules: 3882 / 3882 pass
 Files: 75 / 75 pass
-FAILED in 621 s
+FAILED in 259 s

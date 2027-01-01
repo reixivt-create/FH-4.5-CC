@@ -1,12 +1,6 @@
 {
  "note": "Curated notes for the unimplemented-entries report (build/test/report.js merges them with what the build finds). rows: plans for entries without effects; blocks: work groups; partial: entries that work in part; boosts: boost texts checked by hand.",
  "rows": {
-  "Support Slut": {
-   "x": "They love servicing their Allies. The Character is free to become a Tool for their Allies. This will give them access to becoming a Willing Tool and One Additional Tool Form.",
-   "blk": "GM",
-   "p": "Unlocks Willing Tool and one extra Tool Form; implement once Tool Forms exist (flag on the Pacification / Tool system).",
-   "kind": "none"
-  },
   "Round": {
    "x": "Well rounded in volume and size. No bonuses or penalties.",
    "blk": "NONE",

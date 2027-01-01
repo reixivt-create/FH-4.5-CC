@@ -1,10 +1,10 @@
 # Fallen Heroine 4.5 Simulator — Handoff
 
-## Start here (v0.8.6.7, 2026-12-30)
+## Start here (v0.8.6.8, 2027-01-01)
 
 The sections below are reference that still applies. The older history (session notes up to v0.6.4.21, the version history, old gap lists) is in `docs/archive/HANDOFF-HISTORY.md`, moved 2026-12-27. ARCHITECTURE.md is the map of the code; PARTIAL-BUILDOUT-PLAN.md has one line per version.
 
-**State.** v0.8.6.7 is built, checked, committed and on GitHub's `main`. The Chastity Device check is done; two questions from it are waiting for the user, in the Open table of RULES-FOR-CLARIFICATION.md. GitHub (public, reixivt-create/FH-4.5-CC, `main`): compare with `git fetch`. Claims ledger: 0 gaps. Partial table: 0 rows. Recent work is the interface, from the user's feedback while building characters.
+**State.** v0.8.6.8 is built, checked and committed; GitHub's `main` is at v0.8.6.7 until the user asks for a push. The Chastity Device check is done; two questions from it are waiting for the user, in the Open table of RULES-FOR-CLARIFICATION.md. GitHub (public, reixivt-create/FH-4.5-CC, `main`): compare with `git fetch`. Claims ledger: 0 gaps. Partial table: 0 rows. Recent work is the interface, from the user's feedback while building characters.
 
 **Built in the last session**
 
@@ -25,6 +25,7 @@ The sections below are reference that still applies. The older history (session 
 | 0.8.6.3 | The version in every export and on import (charfile.js: `verTag` in file names, `verStamp` = `cc`, `ver` in a state; `verNewerOk` asks before a file from a newer sheet). A new export uses `fileBase(st) + verTag()` and `verStamp` |
 | 0.8.6.4 to .6 | Dedicated Warrior: each transformation state has the MM and MR it was built with, Magical Girl's included. In battle both are locked against everything (`cur.dwLock` per state: `dwLockNote` notes, `dwLockStats` applies, soul-a-d.js). Code that flips or takes MR outside compute asks `dwLockOf(st)` first |
 | 0.8.6.7 | Chastity Device: **Wear** on the Item puts it on yourself (`use.label`, `r.self`; Equip still only holds Pacification Equipment, to place it on others). `coverZones` / `zoneCovIn` (shared.js): a piece can cover some zones of a clothing part (`onlyZ`). `pePlaceOn` keeps the piece's Type and OD. `peTypes`: a Type picked before Apply. Special Key: `pairId` on the Key and its one piece. Other wearable Pacification Equipment (Collars, Blindfold …) still has no Wear button |
+| 0.8.6.8 | Support Slut: **Become a Tool** under Abilities (`tcSelfSet`, reg/toolconv.js): a Willing Tool plus one Form, in or out of battle, 0 AP; `cur.conv.self`, Method "". Not built, offered to the user: showing the Forms on Tool Conversion's own entry, and Tsukumogami's Endow for Tool Conversion |
 
 **GitHub (since 2026-12-27).** Push only when the user asks, fetch first, never force. The imports/ character folders listed below stay out unless the user says so. A pull request that edits the built HTML: compare it with the version it started from, move the changes into `build/src`, rebuild, and commit with the pull request as second parent so GitHub marks it merged.
 

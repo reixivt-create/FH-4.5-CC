@@ -1,12 +1,12 @@
 # Rulebook claims the sheet doesn't apply
 
-Written by every build from the claims ledger (build/test/claims.json), as of v0.8.6.7 (2026-12-30): 0 gaps. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
+Written by every build from the claims ledger (build/test/claims.json), as of v0.8.6.8 (2027-01-01): 0 gaps. One line per reason; the number is how many rulebook claims (paragraphs, rows, bullets) it covers.
 
 | Book | checked | built (untested) | gap |
 |---|---|---|---|
 | Base | 1255 | 0 | 0 |
 | Items | 3033 | 0 | 0 |
-| Body | 2044 | 0 | 0 |
+| Body | 2045 | 0 | 0 |
 | Soul | 1711 | 0 | 0 |
 | Magic | 2036 | 0 | 0 |
 | Physical | 827 | 0 | 0 |

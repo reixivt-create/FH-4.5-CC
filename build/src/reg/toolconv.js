@@ -1,7 +1,8 @@
 // ======================= TOOL CONVERSION (Soul) =======================
 // "Characters can transform captured Opponents into powerful living Tools": the converter owns the Characteristic (its tier is the
 // Method); the Opponent being converted carries the state, st.cur.conv = {m: Method, s: Stage 1–6 (6 = a Tool), by: the converter's
-// tab, forms: [Tool Forms], hold: Medication's recovery (no advance until the Conversion is gone)}. Each Stage's Penalty (the lower
+// tab, forms: [Tool Forms], hold: Medication's recovery (no advance until the Conversion is gone), self: 1 when Support Slut did it
+// (no Method, m "")}. Each Stage's Penalty (the lower
 // ones persist) is one effect on them, rebuilt by tcSync; a Tool has All Offensive, Barrier and Escape Rolls Disabled instead.
 // Cures (Heat, Medication, Sanitize; Light, Exonerate, Form Transfer; Electricity, Degaussing, Hacking) are a row under Abilities
 // for whoever can perform them; Short Rests lower an Incomplete Conversion one Stage, Long Rests remove it.
@@ -21,6 +22,7 @@ const TC_ALL = [
   "Willing Tool"
 ];
 const tcOf = st => (st && st.cur && st.cur.conv) || null;
+const tcSelf = st => !!tcOf(st) && !!tcOf(st).self;
 const tcTool = st => !!tcOf(st) && tcOf(st).s >= 6;
 const tcForm = (st, f) => tcTool(st) && (tcOf(st).forms || []).includes(f);
 // the converter's Method (the Characteristic's tier)
@@ -85,6 +87,7 @@ function tcFx(c) {
   return [fx, say];
 }
 function tcSync(st) {
+  if (tcSelf(st) && !hasName(st, "Support Slut")) delete st.cur.conv; // a Tool by Support Slut only while they have it
   const c = tcOf(st),
     old = fxList(st).find(e => e.flags && e.flags.tcFx);
   if (!c) {
@@ -92,7 +95,7 @@ function tcSync(st) {
     return;
   }
   const [fx, say] = tcFx(c),
-    name = c.s >= 6 ? "Tool (" + c.m + ")" : c.m + ": Stage " + c.s,
+    name = c.self ? "Willing Tool (Support Slut)" : c.s >= 6 ? "Tool (" + c.m + ")" : c.m + ": Stage " + c.s,
     note = say.join(" · ") + (c.hold ? " · recovering: can't advance" : "");
   if (old) {
     Object.assign(old, fx, { name, note });
@@ -1317,6 +1320,54 @@ function tcAPCost(st, w, spell, ts) {
   if (st.roll.laAim === "back" && (OFFR.includes(st.roll.type) || spell || ts) && tcPPAimable(st)) w *= 2;
   return w;
 }
+// Support Slut: "The Character is free to become a Tool for their Allies. This will give them access to becoming a Willing Tool and
+// One Additional Tool Form": by themselves, in or out of battle, for 0 AP; any of the other Forms (no Method is named), changed or
+// ended the same way. Not while an Opponent's Conversion is on them
+const tcSelfForms = st =>
+  TC_ALL.filter(f => f !== "Willing Tool" && !(f === "Seedbed" && hasName(st, "Mother Of A Thousand Young")));
+function tcSelfSet(st, k) {
+  const c = tcOf(st);
+  if (c && !c.self) return "";
+  const A = tcPPWearer(st),
+    off = k === "stop" || !c || !c.forms.includes(k);
+  if (c && off && A) tcPPOff(A, st); // Equipped as an Item: the Form it was goes
+  if (k === "stop") {
+    if (!c) return "";
+    delete st.cur.conv;
+    tcSync(st);
+    return tabName(st) + " is no longer a Tool";
+  }
+  if (k !== "alone" && !tcSelfForms(st).includes(k)) return "";
+  if (c && !off) return tabName(st) + " is already a " + c.forms.join(" + ");
+  st.cur.conv = { m: "", s: 6, by: TAB_ID(st), self: 1, forms: k === "alone" ? ["Willing Tool"] : [k, "Willing Tool"] };
+  tcSync(st);
+  return tabName(st) + " becomes a " + st.cur.conv.forms.join(" + ") + " for their Allies";
+}
+REG("Support Slut", {
+  ability: {
+    name: "Become a Tool (Support Slut)",
+    ok: () => {
+      const c = tcOf(ST);
+      return c && !c.self
+        ? c.s >= 6
+          ? "Already converted into a Tool"
+          : "Being converted: " + c.m + " Stage " + c.s
+        : "";
+    },
+    ui: () => {
+      const c = tcSelf(ST) ? tcOf(ST) : null;
+      return sel(
+        "",
+        (c ? [["stop", "Stop being a Tool"]] : [])
+          .concat(tcSelfForms(ST).map(f => [f, "Willing Tool + " + f]))
+          .concat([["alone", "Willing Tool only"]]),
+        "",
+        'class="abil-in" data-in="k" style="width:auto" aria-label="Tool Form"'
+      );
+    },
+    use: i => tcSelfSet(ST, i.k) || false
+  }
+});
 REG("Tool Conversion", {
   order: 40,
   orders: { "always.sync": 40, "always.turnStart": 40 },

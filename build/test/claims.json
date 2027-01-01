@@ -16830,8 +16830,8 @@
    "why": "Codependency: the increased potency of voice effects on them isn't applied (the partial table)"
   },
   "Body|Requires Agreeable, Subservient, or Beta|They love servicing their Allies. The Character is free to become a Tool for their Allies. This will": {
-   "s": "text",
-   "why": "Support Slut: a GM / narrative entry (no rule for the sheet to apply)"
+   "s": "built",
+   "where": "reg/toolconv.js Support Slut: the ability (tcSelfSet); tcWillingOK"
   },
   "Body|Perverse Sacrifice|Cost: No Offensive, Evasion, Escape, or Struggle Rolls For At Least 1 Turn. Any Equipped Weapons Mus": {
    "s": "built",

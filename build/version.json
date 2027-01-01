@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.6.7",
+  "version": "0.8.6.8",
   "changelog": [
+    {
+      "v": "0.8.6.8",
+      "date": "2027-01-01",
+      "notes": [
+        "Support Slut: a character who has it can make themselves a Willing Tool for their Allies, with one additional Tool Form of their choice (any of the other six), in or out of battle for 0 AP. It is under Abilities; the same control changes the Form or stops being a Tool. Allies can then Equip or use them as any Tool.",
+        "Support Slut: it can't be used while an Opponent's Tool Conversion is on them, and the Tool Form ends if Support Slut is lost."
+      ]
+    },
     {
       "v": "0.8.6.7",
       "date": "2026-12-30",

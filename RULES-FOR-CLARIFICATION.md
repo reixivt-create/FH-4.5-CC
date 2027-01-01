@@ -171,6 +171,7 @@ Rule texts that allow more than one reading, collected during the ruleset check 
 | Divide & Conquer: starting state (v0.7.241.0) | "Upon Creation Duplicates will always spawn Near the Character who created them and without Any Items." | Does Clothing count as Items here, and is a new Duplicate Bound or Penetrated like the Original? | No Clothing, and neither Bound nor Penetrated. |
 | Chastity Device and other Restraints: ✕ (v0.8.6.7) | "Once Placed, it cannot be Unequipped unless Destroyed or a Successful Escape Roll has been made." | May the ✕ button take off a piece someone else placed, not Locked, with no Escape Roll? | Yes, ✕ removes it, also when it was never Paired with a Special Key; only a Locked piece stays on |
 | Special Key: Locked Chastity Device (v0.8.6.7) | "Anything Paired with a Special Key will have its Roll Strength Doubled while Locked" / "Modifiers to Rolls cannot make them go below 1 or exceed 100." | Roll Strength 90 becomes 180, which an Escape Roll can't normally reach. Is that intended? | 180: the Escape Roll fails |
+| Support Slut (v0.8.6.8) | "The Character is free to become a Tool for their Allies. This will give them access to becoming a Willing Tool and One Additional Tool Form." | Which Forms can she pick with no Method named, can an Opponent still convert her meanwhile, and how does she stop? | Any of the other six; as with any Tool, no other Conversion can start; she stops or changes Form whenever she likes, for 0 AP. Not while an Opponent's Conversion is already on her |
 
 ## Settled (user rulings)
 

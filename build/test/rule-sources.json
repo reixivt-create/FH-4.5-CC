@@ -54714,5 +54714,31 @@
    "b": "Items",
    "q": "Bra, Belt, and Cage. All are Equipped to the Main Body and Cover a Specific Body Part. The Body Part they Cover must be Exposed in order for a Chastity Device to be Placed or Equipped."
   }
+ ],
+ "v868.ssSelf": [
+  {
+   "b": "Body",
+   "q": "The Character is free to become a Tool for their Allies. This will give them access to becoming a Willing Tool and One Additional Tool Form."
+  },
+  {
+   "r": "Can you make it such that a player can freely set themselves as a tool in or out of battle if the prerequisites are met?",
+   "d": "2027-01-01"
+  }
+ ],
+ "v868.ssNeeds": [
+  {
+   "b": "Body",
+   "q": "The Character is free to become a Tool for their Allies. This will give them access to becoming a Willing Tool and One Additional Tool Form."
+  }
+ ],
+ "v868.ssEquip": [
+  {
+   "b": "Body",
+   "q": "The Character is free to become a Tool for their Allies. This will give them access to becoming a Willing Tool and One Additional Tool Form."
+  },
+  {
+   "b": "Soul",
+   "q": "Perverse Palladium | Evasion Rolls are Enabled while Equipped."
+  }
  ]
 }
