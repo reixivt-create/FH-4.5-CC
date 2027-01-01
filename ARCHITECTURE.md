@@ -208,7 +208,7 @@ blocks using an Active.
 | `custom-combo.js` | Combo Spell: the same frame (`cdef.kind` "combo", its Base and Craft Spells), casting (`cboCast`, `cboMana`), landing (`cboLand` runs each Spell's own record, `cboSettle` its Turn Duration), the lock on the Spells used (`cboLockT` / `cboLockC`) and the builder in the Trait's row |
 | `dramatic-call.js` | Dramatic Call: Energized Actions (`cur.dc`), the Call List, the shout (`dcShout`), the Extra Effects (`dcPack` / `dcApply`), sleeping Passive Traits (`dcSync`) and the builder in the Characteristic's row |
 | `symbiont.js` | Cryptoid Symbiont: its own sheet (`symOpen`, `symFit`), HP and AP, the Second Skin (`symZone`, `symTakes`), Feeding (`symFeed`, `symSens`), Larvae and the Sapient Override |
-| `toolconv.js` | Tool Conversion (Soul): an Opponent's Conversion (`cur.conv`: Method, Stage, Tool Forms), the Stage Penalties as one effect (`tcSync`), the cures under Abilities (`tcActs`), Rests; Support Slut's own Willing Tool (`tcSelfSet`, `conv.self`) |
+| `toolconv.js` | Tool Conversion (Soul): an Opponent's Conversion (`cur.conv`: Method, Stage, Tool Forms), the Stage Penalties as one effect (`tcSync`), the cures under Abilities (`tcActs`), Rests; Support Slut's own Willing Tool (`tcSelfSet`, `conv.self`), on the Build page too (`tcBuildRow`) |
 | `elevation.js` | Elevation Levels: `elevOf`, `elevSet`, `elevForce`, `elevWays` (the buttons), `elevMeans`, Subsurface, `elevTurnStart` |
 | `body-a-e.js`, `body-f-l.js`, `body-m-r.js`, `body-s-w.js` | Body Characteristics, alphabetical |
 | `soul-a-d.js`, `soul-e-h.js`, `soul-i-r.js`, `soul-s.js`, `soul-t-v.js` | Soul Characteristics |

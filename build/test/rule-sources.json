@@ -54740,5 +54740,15 @@
    "b": "Soul",
    "q": "Perverse Palladium | Evasion Rolls are Enabled while Equipped."
   }
+ ],
+ "v869.ssBuild": [
+  {
+   "b": "Body",
+   "q": "The Character is free to become a Tool for their Allies. This will give them access to becoming a Willing Tool and One Additional Tool Form."
+  },
+  {
+   "r": "can we also add tool states to the Build tab as well as the Play tab so players can make themselves tools out of combat more intuitively?",
+   "d": "2027-01-01"
+  }
  ]
 }

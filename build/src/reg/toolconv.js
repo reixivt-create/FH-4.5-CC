@@ -1343,7 +1343,48 @@ function tcSelfSet(st, k) {
   tcSync(st);
   return tabName(st) + " becomes a " + st.cur.conv.forms.join(" + ") + " for their Allies";
 }
+// the same choice on the Build page, as cards: under Identity and in Support Slut's own row. A Tool an Opponent converted is told
+const TC_SUB = {
+  "Healslut": "heals Allies from Sensitivity Rolls",
+  "War Trophy": "Spells triggered by Sensitivity Rolls",
+  "Perverse Palladium": "an Ally's Shield or Living Armor",
+  "Seedbed": "Impregnated at once, gives Birth at will",
+  "Sentient Sex Doll": "shrinks after a Lewd or Violate Roll",
+  "Battery Bitch": "powers an Ally's tech"
+};
+function tcBuildUI(st) {
+  const c = tcOf(st);
+  if (c && !c.self)
+    return `<div class="small muted">${esc(c.s >= 6 ? "Converted into a Tool (" + c.m + ")" + (c.forms.length ? ": " + c.forms.join(" + ") : "") : c.m + ": Stage " + c.s)} · by an Opponent's Tool Conversion</div>`;
+  if (!hasName(st, "Support Slut")) return "";
+  const now = !c ? "stop" : c.forms.find(f => f !== "Willing Tool") || "alone",
+    chip = ([k, n, s]) =>
+      `<button class="bbch ${k === now ? "on" : ""}" data-a="tcSelfPick" data-v="${esc(k)}" aria-pressed="${k === now}"><b>${esc(n)}</b><span>${esc(s)}</span></button>`;
+  return `<div class="bbchips" role="group" aria-label="Tool state">${[
+    ["stop", "Not a Tool", "their usual self"],
+    ["alone", "Willing Tool", "no additional Form"]
+  ]
+    .concat(tcSelfForms(st).map(f => [f, f, TC_SUB[f]]))
+    .map(chip)
+    .join("")}</div>`;
+}
+// under Identity (beta-build.js): only for a character with Support Slut or under a Conversion
+function tcBuildRow(st) {
+  const h = tcBuildUI(st);
+  return h
+    ? `<div class="bblbl">Tool state${tcOf(st) && !tcSelf(st) ? "" : ' <span class="muted">· Support Slut: a Willing Tool with one additional Form</span>'}</div>${h}`
+    : "";
+}
 REG("Support Slut", {
+  entryUI: (st, o, list) => (list === "chars" ? tcBuildUI(st) : ""),
+  actions: {
+    tcSelfPick(el) {
+      const c = tcOf(ST),
+        k = el.dataset.v;
+      if (k === "stop" ? !c : c && c.self && (k === "alone" ? c.forms.length === 1 : c.forms.includes(k))) return; // already so
+      useAbility("Support Slut", { k });
+    }
+  },
   ability: {
     name: "Become a Tool (Support Slut)",
     ok: () => {

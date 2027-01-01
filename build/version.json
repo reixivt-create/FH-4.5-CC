@@ -1,7 +1,15 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.6.8",
+  "version": "0.8.6.9",
   "changelog": [
+    {
+      "v": "0.8.6.9",
+      "date": "2027-01-01",
+      "notes": [
+        "Build page: a character with Support Slut can set their Tool state there too, as cards under Identity and in Support Slut's own row: Not a Tool, Willing Tool, or a Willing Tool with one of the six Forms. It is the same choice as the one under Abilities in Play.",
+        "Build page: a character under an Opponent's Tool Conversion shows its Stage or Tool Form under Identity."
+      ]
+    },
     {
       "v": "0.8.6.8",
       "date": "2027-01-01",
