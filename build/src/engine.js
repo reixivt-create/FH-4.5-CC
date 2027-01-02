@@ -2207,6 +2207,7 @@ function computeDice(st, C, F, S) {
     const o = st.chars.concat(st.traits, st.bc).find(x => BYKEY[x.key] && BYKEY[x.key].n === n && x.on !== false);
     if (!o) return false;
     const e = BYKEY[o.key];
+    if (e.b === "Blessing" && !bOn(st, n)) return false; // disabled, or its Strength at 0
     const c = entryConds(e, o, false).find(c => c[0].startsWith(label));
     if (!c) return false;
     return c[3] ? evalCond(c[3], C.S) && (o.c || {})[c[0]] !== false : !!(o.c || {})[c[0]];

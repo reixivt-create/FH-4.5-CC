@@ -50,9 +50,10 @@ function bbAside(gear) {
 const MAX_WAS = new WeakMap();
 function maxFollow(st) {
   const was = MAX_WAS.get(st),
-    s = C.stats;
+    s = C.stats,
+    rite = riteOn(st); // Rite: "Raising it does not Recover Any HP or Mana"
   let ch = 0;
-  if (was && !st.cur.inBattle && was.uid === st.uid)
+  if (was && !st.cur.inBattle && was.uid === st.uid && was.rite === rite)
     [
       ["mm", s.MM],
       ["sp", s.SP]
@@ -62,7 +63,7 @@ function maxFollow(st) {
         ch = 1;
       }
     });
-  MAX_WAS.set(st, { uid: st.uid, mm: s.MM, sp: s.SP });
+  MAX_WAS.set(st, { uid: st.uid, mm: s.MM, sp: s.SP, rite });
   if (!ch) return;
   C = compute(st);
   persist();

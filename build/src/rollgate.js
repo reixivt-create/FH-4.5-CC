@@ -51,7 +51,7 @@ function rollParts() {
 const imperiousOn = type =>
   ["BAR", "SHD", "CHA"].includes(type) &&
   regRule(ST, "imperiousBarrier") &&
-  (ST.bc.some(o => BYKEY[o.key] && BYKEY[o.key].n === "Imperious" && !o.dis && bLive(ST, o)) ||
+  (!!(C.dice.why || {}).imp || // while Imperious is Active: Full HP and 0 PP
     !!fxNamed(ST, "Imperious (Impeccable Timing)"));
 // the roll's die, before what the target does to it (fxDiceVs)
 function rollDie(Q) {

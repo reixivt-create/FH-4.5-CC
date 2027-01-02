@@ -64,6 +64,15 @@ function trueHit(st, part, n, label) {
   st.log.unshift({ title: label, body: n + " True Damage to the " + part, turn: st.cur.turn, t: Date.now() });
 }
 
+// True Damage A inflicts on T outside a roll of its own (Violence, Tithe, Compensation, Sacred Ground): their trueOut and trueParts
+// count (Truly Heavenly, Justice Enforcer); the amount dealt to each part
+function trueFrom(A, T, part, n, label) {
+  const m = REG_N && !isAlly(A, T) ? regReduce("trueOut", A, n, T, {}) : n;
+  const jp = REG_N && !isAlly(A, T) ? asTab(T, () => regFirst("trueParts", A, T, part, {})) : null;
+  (jp ? jp[0] : [part]).forEach(x => trueHit(T, x, m, label + (jp && jp[0].length > 1 ? " · " + jp[1] : "")));
+  return m;
+}
+
 // ---- bonuses, Mana and HP one ally grants another: the giver's grantOut and the receiver's grantIn factors
 const grantX = (giver, recv) =>
   giver && recv && giver !== recv && isAlly(giver, recv)

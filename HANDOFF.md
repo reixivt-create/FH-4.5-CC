@@ -1,10 +1,10 @@
 # Fallen Heroine 4.5 Simulator — Handoff
 
-## Start here (v0.8.7.0, 2027-01-02)
+## Start here (v0.8.7.1, 2027-01-02)
 
 The sections below are reference that still applies. The older history (session notes up to v0.6.4.21, the version history, old gap lists) is in `docs/archive/HANDOFF-HISTORY.md`, moved 2026-12-27. ARCHITECTURE.md is the map of the code; PARTIAL-BUILDOUT-PLAN.md has one line per version.
 
-**State.** v0.8.7.0 is built, checked and committed; GitHub's `main` is at v0.8.6.9 until the user asks for a push. **Under way: the re-check** (user, 2027-01-02, all in one session): every entry gets a play (see Checklist below), in batches of about 40. Done: Lewd Curses, Curse Traits, Challenge Badges (75 entries). Next: Chaste Blessings and Blessing Traits, then Body, Soul, Physical, Magic, Items. The Chastity Device check is done; two questions from it are waiting for the user, in the Open table of RULES-FOR-CLARIFICATION.md. GitHub (public, reixivt-create/FH-4.5-CC, `main`): compare with `git fetch`. Claims ledger: 0 gaps. Partial table: 0 rows. Recent work is the interface, from the user's feedback while building characters.
+**State.** v0.8.7.1 is built, checked and committed; GitHub's `main` is at v0.8.7.0 until the user asks for a push. **Under way: the re-check** (user, 2027-01-02, all in one session): every entry gets a play (see Checklist below), in batches of about 40. Done: Lewd Curses, Curse Traits, Challenge Badges, Chaste Blessings, Blessing Traits (all of the Curses and Blessings book). Next: Body, Soul, Physical, Magic, Items. The Chastity Device check is done; two questions from it are waiting for the user, in the Open table of RULES-FOR-CLARIFICATION.md. GitHub (public, reixivt-create/FH-4.5-CC, `main`): compare with `git fetch`. Claims ledger: 0 gaps. Partial table: 0 rows. Recent work is the interface, from the user's feedback while building characters.
 
 **Built in the last session**
 
@@ -28,6 +28,7 @@ The sections below are reference that still applies. The older history (session 
 | 0.8.6.8 | Support Slut: **Become a Tool** under Abilities (`tcSelfSet`, reg/toolconv.js): a Willing Tool plus one Form, in or out of battle, 0 AP; `cur.conv.self`, Method "". Not built, offered to the user: showing the Forms on Tool Conversion's own entry, and Tsukumogami's Endow for Tool Conversion |
 | 0.8.6.9 | The same Tool state on the Build page (`tcBuildUI`: cards under Identity, `tcBuildRow`, and in Support Slut's own row); it calls the ability (`tcSelfPick`) |
 | 0.8.7.0 | Five bug reports (Stay Pure, Corruption in play and its button, the Hearts' warnings, Futafication) and the first batch of the re-check: about 25 more fixes in Curses and Curse Traits (`reg/curse.js`, `reg/bctrait.js`), and **Curses & Blessings** among the details on Play (`bpBcBody`), where they had no buttons before |
+| 0.8.7.1 | Second batch of the re-check: Chaste Blessings and Blessing Traits. **Bless an Ally** (`blessUI`, `blessPut`, `ACT.blessAlly`, reg/blessing.js). `defeatRaw` (shared.js) is the character's own defeat condition, before what holds it off (Steadfast, Entwined Lives: `defeatAt`). `trueFrom` (extras.js): True Damage one character inflicts on another outside a roll. Blessings that depend on who is Near use `sync` |
 
 **Checklist for a re-check (user, 2027-01-02).** For each entry: (1) read its whole rule text beside its record; (2) write a play in `build/test/plays/`: one quoted rule, one result, default settings, a plain character, clicks where there is a button; (3) every trigger, effect, ending and exception, in and out of battle; (4) what one entry lifts from another leaves no warning behind; (5) what a passive rule does must happen on its own, not wait for a button or a counter typed by hand; (6) a bug report becomes a play, then look for the same mistake in similar entries. What kept turning up: effects set only at battle start, penalties that stay after the Curse is gone, a counter nobody raises, "Once per Turn" not kept, a cost charged twice, and buttons only on the Build page.
 

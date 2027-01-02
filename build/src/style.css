@@ -800,7 +800,7 @@ button.bpill,.pill.btn{border-radius:7px!important}
 .bpill,body.dense .bpill{font-size:12px;padding:1px 8px;border-radius:999px;background:var(--chip);border:1px solid var(--line);color:var(--text);min-height:0;font-weight:400}
 button.bpill{cursor:pointer}
 @container (min-width:430px){.bp .bpbars{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.bpbc+.bpbc{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+.bpbless+.bpbc,.bpbc+.bpbc{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
 .bpbc.off{opacity:.6}
 .bpbar.corr{grid-column:1/-1}
 .bpbar.corr .bpbl{justify-content:flex-start;gap:8px}

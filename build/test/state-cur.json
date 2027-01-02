@@ -2191,6 +2191,18 @@
     "battleEnd",
     "battleStart"
    ]
+  },
+  "blessed": {
+   "lifetime": "rest",
+   "cleared": [
+    "longRest"
+   ],
+   "note": "Blessed an Ally since their last Long Rest"
+  },
+  "gleaming": {
+   "lifetime": "scratch",
+   "cleared": [],
+   "note": "Gleam revealing those Near: not again inside it"
   }
  }
 }

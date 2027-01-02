@@ -115,6 +115,7 @@ for(const e of entries){
     if(e.b==="Body"||e.b==="Soul"){ const cut=gl.findIndex(l=>/^(Main|Secondary)$/.test(l.trim())||/^(Size )?Tier \|/.test(l.trim())||/^\(Choose (No More|Up To|Only)/.test(l.trim())); if(cut>0) gl=gl.slice(0,cut); }
     const prevLabel=()=>{ for(let q=gl.length-2;q>=0;q--){ if(gl[q].trim()) return LABELS.has(norm(gl[q])); } return false; };
     while(gl.length&&(!gl[gl.length-1].trim()||(GROUPS.has(gl[gl.length-1].trim())&&!prevLabel()))) gl.pop(); txt=gl.join("\n").trim(); }
+  txt=txt.replace(/\n+- Chaste Blessings\n- Curse List\n[\s\S]*$/,"");   // the last Blessing Trait ran on into the Lewd Curses chapter
   if(!e.d) e._txt=txt;
 }
 // ---------- Goetia demons ----------

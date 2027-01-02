@@ -1833,8 +1833,8 @@ function compensate(st, by, pre) {
   const t = by && tabOf(by);
   if (!t || t === st || isAlly(t, st) || !hasName(st, "Compensation")) return "";
   const n = boosted(st, "Compensation") ? 10 : 5;
-  trueHit(t, "Main Body", n, "Compensation (" + tabName(st) + ")");
-  return (pre || "") + "Compensation: " + tabName(t) + " takes " + n + " True Damage to the Main Body";
+  const d = trueFrom(st, t, "Main Body", n, "Compensation (" + tabName(st) + ")");
+  return (pre || "") + "Compensation: " + tabName(t) + " takes " + d + " True Damage to the Main Body";
 }
 REG("Task", {
   order: 10,

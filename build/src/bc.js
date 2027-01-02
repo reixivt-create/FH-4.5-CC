@@ -247,7 +247,25 @@ function bcDisableTraits(st, n, turns, why) {
     o.dis = true;
     bcS(o).allMother = st.cur.turn + turns;
   });
-  return L.length ? L.length + " Curses disabled for " + turns + " turns (" + why + ")" : "";
+  // "and Any Traits associated with them": the Curse Traits of those Curses
+  const T = (st.traits || []).filter(x => {
+    const e = BYKEY[x.key];
+    return e && x.on !== false && e.b === "BCTrait" && L.some(o => BYKEY[o.key].trait === e.n);
+  });
+  T.forEach(x => {
+    x.on = false;
+    x.amOff = st.cur.turn + turns;
+  });
+  return L.length
+    ? L.length +
+        " Curses" +
+        (T.length ? " and " + T.length + " Curse Traits" : "") +
+        " disabled for " +
+        turns +
+        " turns (" +
+        why +
+        ")"
+    : "";
 }
 
 // the Curse records' curse slots (reg/views.js fills it)
@@ -343,12 +361,26 @@ function bcBattleStart(st) {
     delete S.by;
     delete S.vs;
     delete S.need;
+    delete S.out;
     delete S.turns;
     S.alone = 0;
   });
   return regFire("battleStart", st).filter(x => typeof x === "string");
 }
 function bcBattleEnd(st) {
+  // the Turns All-Mother counts are a battle's: what it disabled comes back
+  (st.traits || []).forEach(x => {
+    if (x.amOff) {
+      x.on = true;
+      delete x.amOff;
+    }
+  });
+  st.bc.forEach(o => {
+    if (bcS(o).allMother) {
+      o.dis = false;
+      delete bcS(o).allMother;
+    }
+  });
   regFire("battleEnd@-20", st);
 }
 // start of a turn (End Turn): rows All-Mother disabled come back, then the records; Glow keeps them from hiding
@@ -358,6 +390,12 @@ function bcTurnStart(st, notes) {
       o.dis = false;
       delete bcS(o).allMother;
       notes.push(BYKEY[o.key].n + " re-enabled (All-Mother wore off)");
+    }
+  });
+  (st.traits || []).forEach(x => {
+    if (x.amOff && x.amOff <= st.cur.turn) {
+      x.on = true;
+      delete x.amOff;
     }
   });
   regFire("turnStart@in", st, notes);

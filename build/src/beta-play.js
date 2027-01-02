@@ -1759,20 +1759,23 @@ const BP_DET = [
 ];
 // their Curses and Blessings in play: where each is, what sets it off, its state, and its own buttons (the same as on the Build page)
 function bpBcBody(s) {
-  return s.bc
-    .map((o, i) => {
-      const e = BYKEY[o.key];
-      if (!e) return "";
-      const curse = e.b === "Curse";
-      return `<div class="bxsect bpbc${o.dis ? " off" : ""}"><div class="bpbch"><b>${esc(e.n)}</b> <span class="tiny muted">${curse ? "Lewd Curse" : "Chaste Blessing"} · ${esc(o.loc || "Stomach")} · Strength ${curse ? o.str | 0 : bStr(o) + "/" + (o.str | 0)}${o.dis ? " · Disabled" : ""}</span></div>${bwBcWhen(e)}${bcRowHTML(i, o, e)}</div>`;
-    })
-    .join("");
+  return (
+    blessUI(s) +
+    s.bc
+      .map((o, i) => {
+        const e = BYKEY[o.key];
+        if (!e) return "";
+        const curse = e.b === "Curse";
+        return `<div class="bxsect bpbc${o.dis ? " off" : ""}"><div class="bpbch"><b>${esc(e.n)}</b> <span class="tiny muted">${curse ? "Lewd Curse" : "Chaste Blessing"} · ${esc(o.loc || "Stomach")} · Strength ${curse ? o.str | 0 : bStr(o) + "/" + (o.str | 0)}${o.dis ? " · Disabled" : ""}</span></div>${bwBcWhen(e)}${bcRowHTML(i, o, e)}</div>`;
+      })
+      .join("")
+  );
 }
 function bpDetails(s) {
   const k = s.ui.bDet || "";
   const forms = bfForms(),
     mech = bfMech();
-  const L = BP_DET.filter(([v]) => (v !== "forms" || forms || mech) && (v !== "bc" || s.bc.length));
+  const L = BP_DET.filter(([v]) => (v !== "forms" || forms || mech) && (v !== "bc" || s.bc.length || blessUI(s)));
   // what each tab holds right now, as a count on it
   const cnt = {
     status: s.status.length + s.temps.length,

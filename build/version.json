@@ -1,7 +1,21 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.7.0",
+  "version": "0.8.7.1",
   "changelog": [
+    {
+      "v": "0.8.7.1",
+      "date": "2027-01-02",
+      "notes": [
+        "Bless an Ally: on Play under Curses & Blessings, for Heroines, Villains and Distinguished with an Ally. 1 AP, a Near Ally, five Strengths, once until a Long Rest; it raises the EP their own Level Ups need (half with Reverence), and a Blessing already there grows. Generous Split gives two.",
+        "Chaste Blessings and Blessing Traits re-checked against the rulebook, rule by rule.",
+        "Blessings that follow who is Near do so at once instead of at the next turn: Galvanize (two of them no longer feed each other), Self-Sufficiency, Gleam and Radiance (which also takes its Blessings back when an Ally leaves or is marked with the Counterpart).",
+        "Steadfast rolls when the character is really Defeated (a Heroine at 1000 PP or on Ejaculation, not at 0 HP alone), and while it holds they can act. The same for Entwined Lives while the Partner stands. Adrenaline Rush's end Defeats a Heroine too.",
+        "Continence stops an Impregnation, for the failed Roll's Result in Strength (100 when there was no Roll). Faith's 1000 PP counts for Heroines only. Ataraxia recovers Negative Corruption only. Deliberation needs the Corruption it spends. Tribute counts gifts and restored HP, Mana or SP. Rite doesn't fill up the Mana it adds. Imperious and Seal stop when disabled or at 0 Strength.",
+        "The Miracle Egg can be eaten by whoever carries it, undoes an Opponent's Tool Conversion and cures Strange Illness, and keeps its maker's Panacea.",
+        "Blessing Traits: Truly Heavenly and Justice Enforcer count for the True Damage of Violence, Tithe and Compensation. All-Mother disables the Curses' Traits too. Blaze of Glory's Soul Characteristic comes back after the battle, and Lesser Key's Authority leaves with it. Soul Searching counts as a Short Rest. Impeccable Timing needs Imperious to be active.",
+        "Yoni Worship's rule text no longer runs on into the next chapter."
+      ]
+    },
     {
       "v": "0.8.7.0",
       "date": "2027-01-02",

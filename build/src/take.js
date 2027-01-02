@@ -263,7 +263,7 @@ function handAct(kind, tid, id, on) {
   if (c) ST.cur.ap = Math.max(0, ST.cur.ap - neutralAP(ST, c)[0]);
   takeItem(ST, t, o, "Given");
   const put = on ? handPutOn(t, o) : "";
-  log("Gave " + itemName(o), tabName(t) + put + (c ? " · " + c + " AP" : ""));
+  log("Gave " + itemName(o), tabName(t) + put + (c ? " · " + c + " AP" : "") + tribute(t, ST)); // Tribute: "Gift an Item"
 }
 // Place: "either Equipped if the Item is Wearable or put into the Inventory of an Opponent with a Grapple Roll. The Opponent must have
 // their Evasion Disabled before this can be done": a Grapple Roll at them carrying the Item (roll.placeId → p.place); landing places it

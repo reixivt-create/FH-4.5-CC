@@ -600,12 +600,15 @@ const metaUsed = (st, e) => {
 };
 // Defeated: the Main Body at 0 HP (a Heroine only at 1000 PP or on Ejaculation), unless an entry sets its own condition (defeatAt: "yes" / "no")
 const defeatVerdict = (st, sC) => regFirst("defeatAt", st, sC || computeFor(st));
-const defeatedNow = st => {
+// their own condition, before anything that holds it off: the Main Body at 0 HP, a Heroine only at 1000 PP or on Ejaculation
+const defeatRaw = st => {
   const sC = computeFor(st);
-  const v = defeatVerdict(st, sC);
-  if (v) return v === "yes";
   if (!sC.parts.some(p => p.n === "Main Body") || sC.hpOf("Main Body") > 0) return false;
   return st.id.type !== "Heroine" || (st.cur.pp | 0) >= 1000 || (st.ejac && st.ejac.refractory > 0);
+};
+const defeatedNow = st => {
+  const v = defeatVerdict(st, computeFor(st));
+  return v ? v === "yes" : !!defeatRaw(st);
 };
 // Key Terms, Defeated: Character can no longer make Any Action (in battle)
 const defeatGate = st =>

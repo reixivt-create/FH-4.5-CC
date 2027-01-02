@@ -106,9 +106,10 @@ REG("Adaptive Immunity", {
 // One REG("Name", { … }) per entry, in alphabetical order. Slots and their arguments: see reg/core.js.
 REG("Adrenaline Rush", {
   order: 50,
-  orders: { "always.turnStart": 50.08 },
+  orders: { "always.turnStart": 50.08, "always.defeatAt": 6 },
   // when it ends: Defeated if opponents remain, then the aftermath penalties
   always: {
+    defeatAt: st => (fxFlag(st, "rushOut") ? "yes" : undefined),
     turnStart(st, notes) {
       if (st.cur.rushEnd && st.cur.turn >= st.cur.rushEnd) {
         delete st.cur.rushEnd;
@@ -121,6 +122,14 @@ REG("Adrenaline Rush", {
         });
         if (TABS.some(t => t !== st && !isAlly(t, st) && computeFor(t).hpOf("Main Body") > 0)) {
           st.hp["Main Body"] = 0;
+          // Defeated, a Heroine below 1000 PP too; ✕ on the effect when their Defeat is undone
+          addEffect(st, {
+            name: "Unconscious (Adrenaline Rush)",
+            src: "Adrenaline Rush",
+            unique: 1,
+            flags: { rushOut: 1, battleOnly: 1 },
+            note: "Defeated: they fell unconscious. The penalties stay even if the Defeat is undone"
+          });
           notes.push("Adrenaline Rush over: opponents remain, so they fall unconscious (Defeated)");
         }
       }
@@ -251,8 +260,20 @@ REG("Autosuggestion", {
   }
 });
 REG("Blaze of Glory", {
+  order: 10,
+  // "for the Remainder of Battle"
+  always: {
+    battleEnd(st) {
+      st.chars.forEach(o => {
+        if (o.blaze) {
+          o.on = true;
+          delete o.blaze;
+        }
+      });
+    }
+  },
   ability: {
-    ok: () => (C.hpOf("Main Body") <= 0 ? "" : "Only upon Defeat"),
+    ok: () => (defeatRaw(ST) ? "" : "Only upon Defeat"),
     ui: () => {
       const L = ST.chars.filter(o => o.on !== false && BYKEY[o.key] && BYKEY[o.key].b === "Soul");
       return L.length
@@ -840,11 +861,27 @@ REG("Empyreal Plane", {
     }
   }
 });
+// the other of a Camaraderie pair where either has Entwined Lives
+function entwinedWith(st) {
+  const cm = TABS.map(t => [t, bOn(t, "Camaraderie")]).find(
+    ([t, o]) => o && bcS(o).partner && (t === st || bcS(o).partner === TAB_ID(st))
+  );
+  if (!cm) return null;
+  const x = cm[0] === st ? tabOf(bcS(cm[1]).partner) : cm[0];
+  return x && (hasName(cm[0], "Entwined Lives") || hasName(x, "Entwined Lives") || hasName(st, "Entwined Lives"))
+    ? x
+    : null;
+}
 REG("Entwined Lives", {
   order: 10,
-  orders: { "always.defeat": 10.2, "always.turnStart": 50.06 },
+  orders: { "always.defeat": 10.2, "always.turnStart": 50.06, "always.defeatAt": 2 },
   // a Camaraderie pair where either has Entwined Lives: not Defeated while the other Partner still stands
   always: {
+    defeatAt(st) {
+      if (!defeatRaw(st)) return;
+      const x = entwinedWith(st);
+      if (x && !defeatRaw(x)) return "no";
+    },
     defeat(st) {
       const cm = TABS.map(t => [t, bOn(t, "Camaraderie")]).find(
         ([t, o]) => o && bcS(o).partner && (t === st || bcS(o).partner === TAB_ID(st))
@@ -1475,6 +1512,13 @@ const LESSER_KEY_D = [
   "Andromalius"
 ];
 REG("Lesser Key", {
+  order: 10,
+  // "for the Remainder of Battle": the Authority goes with it
+  always: {
+    battleEnd(st) {
+      if ((st.items || []).some(o => o.lesserKey)) st.items = st.items.filter(o => !o.lesserKey);
+    }
+  },
   prompts: {
     lesserKeyReroll(a) {
       const D = LESSER_KEY_D;
@@ -1496,7 +1540,8 @@ REG("Lesser Key", {
           eq: true,
           qty: 1,
           mods: [],
-          label: "Authority of " + n
+          label: "Authority of " + n,
+          lesserKey: 1
         });
       log("Lesser Key", "Rerolled: d72 = " + r + ", the Authority of " + n);
     }
@@ -1523,7 +1568,8 @@ REG("Lesser Key", {
           eq: true,
           qty: 1,
           mods: [],
-          label: "Authority of " + n
+          label: "Authority of " + n,
+          lesserKey: 1
         });
       if (boosted(ST, "Lesser Key"))
         ST.prompts.push({
@@ -2060,13 +2106,15 @@ function radiance(st) {
     isAlly(t, st) &&
     (rangeBetween(st, t) === "Near" || (boosted(st, "Radiance") && rangeBetween(st, t) === "Far"));
   TABS.forEach(t => {
-    t.bc = t.bc.filter(o => !(o.radiance === TAB_ID(st) && !ok(t)));
+    const marked = e => !!e.counter && t.bc.some(x => BYKEY[x.key] && BYKEY[x.key].n === e.counter);
+    if (t.bc.some(o => o.radiance === TAB_ID(st)))
+      t.bc = t.bc.filter(o => !(o.radiance === TAB_ID(st) && (!ok(t) || marked(BYKEY[o.key]))));
     if (!ok(t)) return;
     st.bc.forEach(o => {
       const e = BYKEY[o.key];
       if (e.b !== "Blessing" || o.radiance || !bOn(st, e.n)) return;
       if (t.bc.some(x => x.key === o.key)) return;
-      if (e.counter && t.bc.some(x => BYKEY[x.key] && BYKEY[x.key].n === e.counter)) return;
+      if (marked(e)) return;
       t.bc.push({
         id: uid(),
         key: o.key,
@@ -2084,12 +2132,19 @@ function radiance(st) {
 }
 REG("Radiance", {
   order: 10,
-  orders: { turnStart: 10.08 },
-  turnStart(st) {
+  // as Allies come Near and leave
+  sync(st) {
     radiance(st);
   },
   // lent Blessings end with the battle
   always: {
+    sync(st) {
+      if (!(st.bc || []).some(o => o.radiance)) return;
+      st.bc = st.bc.filter(o => {
+        const by = o.radiance && tabOf(o.radiance);
+        return !o.radiance || (by && hasName(by, "Radiance") && !!bOn(by, BYKEY[o.key].n));
+      });
+    },
     battleEnd(st) {
       st.bc.forEach(o => {
         if (o.radiance) o.dead = 1;
@@ -2283,7 +2338,7 @@ REG("Social Faux Pas", {
 });
 REG("Soul Searching", {
   ability: {
-    ok: () => (ST.cur.ap < C.stats.AP ? "No other actions this turn" : ""),
+    ok: () => bcRestBlocked(ST) || (ST.cur.ap < C.stats.AP ? "No other actions this turn" : ""),
     use: () => {
       const q = boosted(ST, "Soul Searching") ? 2 : 4,
         h = fl(C.totalHPmax / q),
@@ -2294,6 +2349,12 @@ REG("Soul Searching", {
       );
       ST.cur.mm = Math.min(C.stats.MM, ST.cur.mm + m);
       ST.cur.ap = 0;
+      // "Counts as a Successful Short Rest": what Resting does for their entries
+      const L = bcRest(ST, "short");
+      ST.bc.forEach(o => {
+        if (BYKEY[o.key] && BYKEY[o.key].b === "Blessing") o.temp = o.str;
+      });
+      if (L.length) log("Blessings & Curses", L.join(" · "));
       return (
         "+" + h + " HP (Main Body), +" + m + " Mana; counts as a Short Rest (fails if acting or damaged this turn)"
       );

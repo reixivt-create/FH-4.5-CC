@@ -226,7 +226,7 @@
     S.sort((x, y) => x[0] - y[0]);
     let at = 0;
     const gap = (a, b) => {
-      const g = txt.slice(a, b).replace(/\(?[≥≤]?[\d~ +]+ PP\)?/g, " ").replace(/\b(Description|Activation|Effects?|Forced Activation Effect|Curse Trait|Blessing Counterpart|Passive|Active|Neutral Action)\b/g, " ").replace(/[|:.\s]+/g, " ").trim();
+      const g = txt.slice(a, b).replace(/\(?[≥≤]?[\d~ +]+ PP\)?/g, " ").replace(/\b(Description|Activation|Effects?|Forced Activation Effect|Curse Trait|Blessing Counterpart|Blessing Trait|Curse Counterpart|Passive|Active|Neutral Action)\b/g, " ").replace(/[|:.\s]+/g, " ").trim();
       if (g.split(" ").filter(w => /[a-z0-9]/i.test(w) && !names.has(w)).length > 2) out.push("not covered: " + g.slice(0, 140));
     };
     S.forEach(([a, b]) => {

@@ -1206,8 +1206,8 @@ function impregCheck(t, A) {
   return tabName(t) + ": Impregnation Resistance Roll needed (" + need + ")";
 }
 // A: who fills her Womb. Contraceptive Magic on either of them prevents it (flag contra: how many it still prevents)
-function impregnate(t, why, A) {
-  const c = contraStop(t, A);
+function impregnate(t, why, A, tot) {
+  const c = continenceStop(t, tot) || contraStop(t, A); // tot: the failed Resistance Roll's Result, when there was one
   if (c) return c + " (" + why + ")";
   statPreg(t);
   t.preg.due = 5;
@@ -1259,7 +1259,10 @@ PROMPT_FN.impregRes = a => {
     const x = A && REG_N ? regJoin(" · ", regFire("pregResisted", ST, A)) : "";
     log("Impregnation", "Resistance " + r.tot + " vs " + a.need + ": avoided" + (x ? " · " + x : ""));
   } else
-    log("Impregnation", "Resistance " + r.tot + " vs " + a.need + ": " + impregnate(ST, "failed Resistance Roll", A));
+    log(
+      "Impregnation",
+      "Resistance " + r.tot + " vs " + a.need + ": " + impregnate(ST, "failed Resistance Roll", A, r.tot)
+    );
 };
 // a Mana Barrier over the Womb: a Barrier Roll against the same number, paying the Barrier's Mana (the dice rolled) as any Barrier
 PROMPT_FN.impregBar = a => {
@@ -1278,7 +1281,7 @@ PROMPT_FN.impregBar = a => {
       " (−" +
       m +
       " Mana): " +
-      (ok ? "the Womb is protected" : impregnate(ST, "the Barrier failed", tabOf(a.a)))
+      (ok ? "the Womb is protected" : impregnate(ST, "the Barrier failed", tabOf(a.a), tot))
   );
 };
 // Birthing (Base Mechanics): "Once 100 (Slow) or 10 (Fast) Turns have passed, she will give Birth. If the Turn Limit has been

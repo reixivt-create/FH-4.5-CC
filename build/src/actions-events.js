@@ -334,6 +334,7 @@ const ACT = {
     ST.cur.sp = C.stats.SP;
     ST.cur.pp = 0;
     ST.cur.corrSpent = 0;
+    delete ST.cur.blessed; // they can Bless again
     ST.clothes.forEach(c => {
       for (const p in c.parts) c.parts[p].cd = effMax(c, p);
     });

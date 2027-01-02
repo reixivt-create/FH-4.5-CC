@@ -544,19 +544,22 @@ REG("Something of Note", {
   },
   // Scavenger's Dubious Consumable (o.dubious, scavenge): Stuff your Mouth for 1 AP; the rolled effect (dubApply) lasts its d5
   // turns, and then the Consumable is permanently gone. Opponents can be force fed with a Violate Roll (forceSend)
+  // a Miracle Egg (Bountiful): whoever carries it can eat it
   itemUI: (st, o, i) =>
-    o.goop && !o.goop.stuck
-      ? goopUI(st, o, i)
-      : o.vial
-        ? targetPick(st, o, i, "Drink / feed", "Violate") +
-          (o.coatOn !== undefined || st.items.some(x => x !== o && !x.vial && !x.dropped)
-            ? `<label class="inline">or coat ${sel(`items.${i}.coatOn`, [["", "— no Item —"]].concat(st.items.filter(x => x !== o && !x.vial && !x.dropped).map(x => [x.id, itemName(x)])), o.coatOn || "", 'style="width:auto"')}</label>`
-            : "")
-        : o.dubious
-          ? targetPick(st, o, i, "Feed", "Violate", true)
-          : o.dubShield
-            ? chk(`items.${i}.fulgImb`, o.fulgImb, "Imbued with Fulgur (not bypassed by Fulgur)")
-            : "",
+    o.label === "Miracle Egg"
+      ? '<button class="sm" data-a="bcEgg">Eat the Miracle Egg</button>'
+      : o.goop && !o.goop.stuck
+        ? goopUI(st, o, i)
+        : o.vial
+          ? targetPick(st, o, i, "Drink / feed", "Violate") +
+            (o.coatOn !== undefined || st.items.some(x => x !== o && !x.vial && !x.dropped)
+              ? `<label class="inline">or coat ${sel(`items.${i}.coatOn`, [["", "— no Item —"]].concat(st.items.filter(x => x !== o && !x.vial && !x.dropped).map(x => [x.id, itemName(x)])), o.coatOn || "", 'style="width:auto"')}</label>`
+              : "")
+          : o.dubious
+            ? targetPick(st, o, i, "Feed", "Violate", true)
+            : o.dubShield
+              ? chk(`items.${i}.fulgImb`, o.fulgImb, "Imbued with Fulgur (not bypassed by Fulgur)")
+              : "",
   use: {
     avail: o => !!o.dubious || !!o.vial || (!!o.goop && !o.goop.stuck && !o.goop.out),
     cost: o => (o.goop ? goopCost(o) : { AP: 1 }),
