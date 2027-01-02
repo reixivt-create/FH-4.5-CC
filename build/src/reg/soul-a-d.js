@@ -624,7 +624,8 @@ function carnalOff(st, o, why) {
 }
 REG("Carnal Mode Transformation", {
   order: 30,
-  ppChange(st, o, before, now) {
+  ppChange(st, o, before, now, fight) {
+    if (fight === false) return; // only in battle
     if (now >= 1000 && before < 1000 && !carnalOn(o) && !st.cur.carnalUsed) {
       st.cur.carnalUsed = 1;
       (o.c = o.c || {})[CARNAL] = true;

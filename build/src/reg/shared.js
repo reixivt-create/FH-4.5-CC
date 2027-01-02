@@ -408,15 +408,14 @@ const convSel = k =>
     'class="abil-in" data-in="' + k + '" style="width:auto"'
   );
 // Oral Lewd / Violate gives no Pleasure or Sensitivity Roll unless one of these is on either character (Base Mechanics, Oral Pleasure)
-const ORAL_SENS = [
-  "Aphrodisiac Cum",
-  "Aphrodisiac Breath",
-  "Aphrodisiac Fluid",
-  "Cumdiction",
-  "Sensitivity",
-  "Violove"
-];
-const oralSensOk = (...T) => T.some(t => t && regOwned(t).some(([, e]) => e && ORAL_SENS.includes(e.n)));
+const ORAL_SENS = ["Aphrodisiac Cum", "Aphrodisiac Breath", "Aphrodisiac Fluid", "Cumdiction", "Sensitivity"];
+// Violove: "All Lewd and Violate Rolls against Oral will be capable of forcing … Oral Sensitivity Rolls while Bound"
+const violoveOral = t => {
+  const o = cOn(t, "Violove");
+  return !!o && !!bcS(o).on && Object.values(t.bound || {}).some(Boolean);
+};
+const oralSensOk = (...T) =>
+  T.some(t => t && (violoveOral(t) || regOwned(t).some(([, e]) => e && ORAL_SENS.includes(e.n))));
 // Body Part Actions (Base Mechanics): the rolls each body part makes by default, and those entries add. Shown as a warning on the
 // roll panel, not a block (other entries can add actions too). Evasion, Struggle, Resistance and Sensitivity: any part
 const PART_ACTS = [

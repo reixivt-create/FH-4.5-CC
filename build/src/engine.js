@@ -1165,6 +1165,7 @@ function compute(st) {
       .map(o => BYKEY[o.key].n),
     airborne: typeof elevOf === "function" && elevOf(st) === "Airborne",
     grounded: typeof elevOf !== "function" || elevOf(st) === "Grounded",
+    forlorn: typeof forlornOn === "function" && forlornOn(st), // Forlorn Active (Desperate Strength)
     allLimbsBound: arms.length + legs.length > 0 && armsBound === arms.length && legsBound === legs.length,
     anyPen,
     mainPct: (100 * hpOf(parts.find(p => p.n === "Main Body") ? "Main Body" : "Head")) / mainMax,

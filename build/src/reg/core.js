@@ -125,8 +125,8 @@
 //                  battleEnd    moreBattleEnd       —                        —
 //                  rest         bcRest              "short" | "long"         text
 //                  restBlock    bcRestBlocked       —                        text: the Rest gives no benefits (first answer wins)
-//                  pp100        bcWatch (commit, in battle)  —               —      (once per 100 PP earned)
-//                  ppChange     bcWatch (commit, in battle)  PP before, PP now    —
+//                  pp100        bcWatch (commit)             —               —      (once per 100 PP earned)
+//                  ppChange     bcWatch (commit)   PP before, PP now, in battle?    —
 //                  moved        posChanged          voluntary                —
 //                  moveBlock    placeIn (bc.js)     group id                 text: a forced move doesn't happen (first answer wins)
 //                  moveStop     moveTo (more.js)    target, range            text: no move away (first answer wins)

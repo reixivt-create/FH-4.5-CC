@@ -557,6 +557,14 @@ function blPlain(l) {
       b
     );
   if (m) out.push(m[1] + " " + m[2] + " against " + m[3] + (m[4] ? ": " + m[4].trim() : ""));
+  // a Curse's Resistance Roll: and what the Curse then did
+  if (m && /^Curse: /.test(l.title || "")) {
+    const t = b
+      .slice(m.index + m[0].length)
+      .replace(/^[^·]*· /, "")
+      .trim();
+    if (t && t.length < b.length - m.index - m[0].length + 1) out.push(t);
+  }
   // part of a hit negated: how much; the whole roll negated: just that
   const neg = [...b.matchAll(/(\d+) negated/g)].reduce((a, x) => a + +x[1], 0);
   if (neg) out.push(neg + " of it negated");

@@ -59,7 +59,7 @@ window.SAMPLE_P1 = async h => {
   t(167, () => ["Coward", ent("Protector").inc]);
   t(177, () => ["First (Slow, 5%)", ent("Regeneration").t[0][0]]);
   // ---- Curses
-  t(184, () => { fresh(); const A = h.mk("A"), X = h.mk("X"); h.near(A, X); h.give(A, ent("Compensation")); h.go(A); const h0 = computeFor(X).hpOf("Main Body"); REGS.Compensation.ability.use({ t: TAB_ID(X) }); return [5, h0 - computeFor(X).hpOf("Main Body")]; });
+  t(184, () => { fresh(); const A = h.mk("A"), X = h.mk("X", "Enemy"); h.near(A, X); h.give(A, ent("Compensation")); const o = h.give(A, h.entry("Task", "Curse")); h.go(A); const h0 = computeFor(X).hpOf("Main Body"); CURSE.Task.on(A, o, { by: TAB_ID(X) }); return [5, h0 - computeFor(X).hpOf("Main Body")]; });
   t(187, () => [["Oral (−5 ESC)", { ESC: -5 }, 20], ent("Siphoning").k[1]]);
   t(192, () => [true, (ent("Vibrancy").k || []).some(x => /Lips: Fuller/.test(x[0]) && x[1].SEN_O === 2)]);
   return out;

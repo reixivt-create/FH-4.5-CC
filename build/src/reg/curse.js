@@ -226,7 +226,10 @@ REG("Attraction", {
       }
       return t;
     },
-    resisted: o => {},
+    // Near someone now: resisted, it starts over the next time they are alone
+    resisted: (st, o) => {
+      bcS(o).alone = 0;
+    },
     forced: st => {
       st.prompts.push({
         id: uid(),
@@ -271,15 +274,25 @@ function eggBoom(egg, at) {
 }
 // "If their Curse Egg is crushed by anyone other than themselves, they will become docile and obedient to them for 5 Turns" (whoever
 // carries the Egg now)
-const eggOf = st => {
+// [who carries it, the Egg, how to take it away]; dropped, it lies in the pile at a Position (ENC.piles, positions.js)
+const eggOf = (st, ok) => {
   const id = TAB_ID(st),
-    h = TABS.find(t => (t.items || []).some(x => x.curseEgg === id));
-  return h ? [h, h.items.find(x => x.curseEgg === id)] : null;
+    fits = x => x && x.curseEgg === id && (!ok || ok(x));
+  const h = TABS.find(t => (t.items || []).some(fits));
+  if (h) {
+    const x = h.items.find(fits);
+    return [h, x, () => (h.items = h.items.filter(y => y !== x))];
+  }
+  for (const g in ENC.piles || {}) {
+    const w = ENC.piles[g].find(y => fits(y.o));
+    if (w) return [st, w.o, () => (ENC.piles[g] = ENC.piles[g].filter(y => y !== w))];
+  }
+  return null;
 };
 function eggCrush(st, by) {
   const w = eggOf(st);
   if (!w) return "no Curse Egg";
-  w[0].items = w[0].items.filter(x => x !== w[1]);
+  w[2]();
   if (by === st) return "crushed by " + tabName(st) + " themself: no Effect";
   addEffect(st, {
     name: "Docile",
@@ -291,6 +304,13 @@ function eggCrush(st, by) {
   });
   return "crushed by " + tabName(by) + ": " + tabName(st) + " is docile and obedient to them for 5 turns";
 }
+// "Their Pussy or Ass must be Exposed for them to give Birth. Anything Covering their Pussy or Ass will be Unequipped and Dropped"
+function uncoverFor(st, hole) {
+  const part = hole === "Ass" ? "Ass" : "Genitalia",
+    L = (st.clothes || []).filter(c => c.eq !== false && c.parts && c.parts[part]);
+  L.forEach(c => (c.eq = false));
+  return L.map(c => c.name).join(", ");
+}
 // Breedgasm: birth of the Curse Egg (Egg Nuke: it explodes; the Explosive Categorization)
 function breedBirth(st, o) {
   const S = bcS(o);
@@ -298,6 +318,8 @@ function breedBirth(st, o) {
   const dmg = 40 * (S.delays | 0) * (nuke && boosted(st, "Egg Nuke") ? 2 : 1);
   S.preg = 0;
   o.v = 0;
+  const off = uncoverFor(st, S.hole);
+  if (inBattleOf(st)) st.cur.ap = 0; // "The act of Birthing a Curse Egg will take up their Entire Turn if done during Battle"
   statusOn(st, "Ahegao");
   st.temps = st.temps.filter(t => t.name !== "Breedgasm: holding back");
   giveItem(
@@ -313,7 +335,7 @@ function breedBirth(st, o) {
       ...(nuke ? { explosive: 1 } : {}) // Egg Nuke: the Explosive Categorization
     }
   );
-  return "gives birth to a Curse Egg (dropped Near them) · Ahegao";
+  return "gives birth to a Curse Egg (dropped Near them) · Ahegao" + (off ? " · dropped: " + off : "");
 }
 REG("Breedgasm", {
   order: 10,
@@ -321,7 +343,12 @@ REG("Breedgasm", {
   // "Upon having their Womb or Ass filled with Semen, they will make a Resistance Roll against the Curse instead of Impregnation"
   semen(st, o, hole, A, guard) {
     if (!guard && ((hole === "Ass" && (st.pen.Ass | 0) >= 5) || (hole === "Pussy" && (st.pen.Pussy | 0) > 0)))
-      return curseAct(st, "Breedgasm", {});
+      return curseAct(st, "Breedgasm", { hole });
+  },
+  // Presenting (its Forced Activation): Resistance Rolls against Breedgasm are Disabled
+  resistCurse(st, o, row) {
+    if (row === o && fxNamed(st, "Breedgasm: Presenting"))
+      return { ok: false, total: 0, txt: "Resistance disabled (Presenting)" };
   },
   // "They cannot be Impregnated again until they have given Birth"; and its Resistance Roll replaces Impregnation
   pregBlock(st, o) {
@@ -377,7 +404,7 @@ REG("Breedgasm", {
     }
   },
   rowUI(st) {
-    if (st.items.some(x => x.curseEgg && x.nuke))
+    if (eggOf(st, x => x.nuke))
       return `<button class="sm danger" data-a="bcNuke" style="margin-top:4px">Curse Egg explodes</button>`;
     if (eggOf(st))
       return `<div class="flex small" style="margin-top:4px">${sel(
@@ -408,27 +435,31 @@ REG("Breedgasm", {
       commit();
     },
     bcNuke() {
-      const j = ST.items.findIndex(x => x.curseEgg && x.nuke);
-      if (j < 0) return;
-      const egg = ST.items.splice(j, 1)[0];
-      log("Egg Nuke", eggBoom(egg, null));
+      const w = eggOf(ST, x => x.nuke);
+      if (!w) return;
+      w[2]();
+      log("Egg Nuke", eggBoom(w[1], null));
       commit();
     }
   },
   curse: {
-    on: (st, o) => {
+    on: (st, o, c) => {
       const S = bcS(o);
       if (S.preg) return "already carrying a Curse Egg";
       S.preg = 1;
+      S.hole = c && c.hole === "Ass" ? "Ass" : "Pussy";
       S.delays = 0;
       o.v = 0;
       return "Pseudo-Pregnant with a Curse Egg (10 turns, −2 per turn)";
     },
     forced: (st, o) => {
       const S = bcS(o);
-      if (S.preg) {
-        return breedBirth(st, o);
-      }
+      // "Will Immediately give Birth if their Pussy or Ass is Exposed"
+      if (S.preg)
+        return isExposed(st, S.hole === "Ass" ? "Ass" : "Genitalia")
+          ? breedBirth(st, o)
+          : "no birth yet: their " + (S.hole || "Pussy") + " is Covered";
+      const off = uncoverFor(st, st.id.genitals === "Cock" ? "Ass" : "Pussy");
       st.cur.ap = 0;
       disFx(
         st,
@@ -436,7 +467,11 @@ REG("Breedgasm", {
         ["STR"],
         "Wastes the turn spreading themselves; Struggle and Resistance against Breedgasm disabled"
       );
-      return "wastes their turn exposing themselves; Struggle disabled 1 turn";
+      return (
+        "wastes their turn exposing themselves" +
+        (off ? " (" + off + " unequipped)" : "") +
+        "; Struggle and Resistance against Breedgasm disabled 1 turn"
+      );
     }
   },
   manual: ["Impregnated", 1, 0]
@@ -541,14 +576,30 @@ REG("Command", {
     }
     if (r.ok) {
       S.cmd.succ++;
+      const sl = slavePunish(st, "Command");
       if (S.cmd.succ >= 3) {
         delete S.cmd;
         S.cd = st.cur.turn + 5;
-        notes.push("Command: " + r.txt + " · third success, cancelled (5-turn cooldown)");
-      } else notes.push("Command: " + r.txt + " (" + S.cmd.succ + "/3)");
+        notes.push("Command: " + r.txt + " · third success, cancelled (5-turn cooldown)" + sl);
+      } else notes.push("Command: " + r.txt + " (" + S.cmd.succ + "/3)" + sl);
     } else {
       S.cmd.succ = 0;
       notes.push("Command: " + r.txt + " · follows the Order" + (S.cmd.order ? ": " + S.cmd.order : ""));
+    }
+  },
+  // "The Character who Ordered them … willingly Cancels it"
+  rowUI(st, o) {
+    if ((o.s || {}).cmd)
+      return `<button class="sm" data-a="cmdCancel" style="margin-top:4px">The Order is cancelled by whoever gave it</button>`;
+  },
+  actions: {
+    cmdCancel() {
+      const o = ST.bc.find(x => BYKEY[x.key] && BYKEY[x.key].n === "Command" && (x.s || {}).cmd);
+      if (!o) return;
+      delete o.s.cmd;
+      o.s.cd = ST.cur.turn + 5;
+      log("Command", "The Order is cancelled (5-turn cooldown)");
+      commit();
     }
   },
   rowStatus(st, o) {
@@ -615,6 +666,18 @@ REG("Cumdiction", {
   },
   manual: ["Semen / Ejaculation", 0, 0]
 });
+// an Impregnation that went through: Mindbreak for whoever of the two Deep Focus had taken hold of
+const focusBreak = (t, A) =>
+  [t, A]
+    .filter((x, i, L) => x && L.indexOf(x) === i)
+    .map(x => {
+      const o = cOn(x, "Deep Focus");
+      if (!o || !bcS(o).focus) return "";
+      delete bcS(o).focus;
+      statusOn(x, "Mindbreak");
+      return " · Deep Focus: " + tabName(x) + " is inflicted with Mindbreak";
+    })
+    .join("");
 REG("Deep Focus", {
   order: 10,
   orders: { semen: 10.07 },
@@ -625,8 +688,16 @@ REG("Deep Focus", {
     if (hole === "Pussy") return curseAct(st, "Deep Focus", { cock: 1 });
   },
   curse: {
-    on: (st, o, c) =>
-      sensAs(st, c.cock ? "CK" : "P", -10, "Deep Focus") + (c.cock ? " (after a creampie)" : " (before Impregnation)"),
+    // focus: if this Impregnates them (or whoever they Ejaculated inside), Mindbreak (impregnate, actions-sens.js)
+    on: (st, o, c) => {
+      bcS(o).focus = 1;
+      return (
+        sensAs(st, c.cock ? "CK" : "P", -10, "Deep Focus") + (c.cock ? " (after a creampie)" : " (before Impregnation)")
+      );
+    },
+    resisted: (st, o) => {
+      delete bcS(o).focus;
+    },
     forced: st => {
       bcFx(st, "Deep Focus (Forced)", {
         turns: 1,
@@ -665,6 +736,7 @@ REG("Forlorn", {
     },
     resisted: (st, o) => {
       bcS(o).turn = st.cur.turn;
+      bcS(o).on = 0;
     },
     forced: st => {
       disFx(st, "Forlorn (Forced)", ["ESC"], "Escape disabled");
@@ -673,30 +745,129 @@ REG("Forlorn", {
   },
   manual: ["All limbs Bound", 0, 0]
 });
+// Futafication: "All Clit and Balls Characteristics Temporarily Removed in exchange for gaining a Main Pussy and Cock Characteristic":
+// the Clit and Balls ones are switched off (o.futaOff "in"), the Main they lack is given (o.futa: the plain one, or the one picked on
+// the Curse's row, s.main). Reverted, the given Main goes and what was added for the other genitals waits switched off (futaOff "out")
+const FUTA_MAIN = { Cock: "Just Right", Pussy: "Nicely Lubricated" };
+const futaGives = (st, o) => {
+  const g = bcS(o).prev || st.id.genitals;
+  return ["Cock", "Pussy"].filter(
+    G =>
+      g !== G &&
+      g !== "Both" &&
+      !st.chars.some(
+        x => !x.futa && x.on !== false && BYKEY[x.key] && BYKEY[x.key].g === G && BYKEY[x.key].s === "Main"
+      )
+  );
+};
+const futaMainOf = (o, G) =>
+  E.find(e => e.b === "Body" && e.g === G && e.s === "Main" && e.n === ((bcS(o).main || {})[G] || FUTA_MAIN[G]));
+function futaOn(st, o) {
+  const S = bcS(o),
+    off = [],
+    got = [];
+  S.prev = st.id.genitals;
+  S.pos = st.cur.pp > 0 ? 1 : 0;
+  st.id.genitals = "Both";
+  st.chars.forEach(x => {
+    const e = BYKEY[x.key];
+    if (!e || e.b !== "Body") return;
+    if (x.futaOff === "out") {
+      x.on = true;
+      delete x.futaOff;
+    } else if ((e.g === "Clit" || e.g === "Balls") && x.on !== false) {
+      x.on = false;
+      x.futaOff = "in";
+      off.push(e.n);
+    }
+  });
+  futaGives(st, o).forEach(G => {
+    const e = futaMainOf(o, G);
+    st.chars.push({
+      id: uid(),
+      key: e.key,
+      tier: 0,
+      tier2: 0,
+      v: 0,
+      k: {},
+      c: {},
+      on: true,
+      free: 1,
+      by: "Futafication",
+      futa: 1
+    });
+    got.push(e.n + " (Main " + G + ")");
+  });
+  return (
+    (got.length ? " · gained: " + got.join(", ") : "") + (off.length ? " · removed until then: " + off.join(", ") : "")
+  );
+}
+function futaOff(st, o) {
+  const S = bcS(o);
+  if (!S.prev) return false;
+  st.id.genitals = S.prev;
+  delete S.prev;
+  delete S.pos;
+  st.chars = st.chars.filter(x => !x.futa);
+  st.chars.forEach(x => {
+    const e = BYKEY[x.key];
+    if (!e || e.b !== "Body") return;
+    if (x.futaOff === "in") {
+      x.on = true;
+      delete x.futaOff;
+    } else if (x.on !== false && GEN_GATE[e.g] && !GEN_GATE[e.g].includes(st.id.genitals)) {
+      x.on = false;
+      x.futaOff = "out";
+    }
+  });
+  return true;
+}
 REG("Futafication", {
   order: 10,
   orders: { turnStart: 10.2, pp100: 10.01 },
-  // every 100 PP earned (in battle); reverted at 0 PP
+  // every 100 PP earned
   pp100(st) {
     curseAct(st, "Futafication");
   },
+  // "The Effects are Reverted upon reaching 0 PP": as soon as they are back at 0 after having had some
+  sync(st, o) {
+    const S = bcS(o);
+    if (!S.prev) return;
+    if (st.cur.pp > 0) S.pos = 1;
+    else if (S.pos && futaOff(st, o))
+      (st.log = st.log || []).unshift({
+        title: "Curse: Futafication",
+        body: "Reverted at 0 PP: Genitals " + st.id.genitals,
+        turn: st.cur.turn,
+        t: Date.now()
+      });
+  },
   turnStart(st, o, notes) {
-    if (st.cur.pp <= 0 && bcS(o).prev) {
-      st.id.genitals = bcS(o).prev;
-      delete bcS(o).prev;
-      notes.push("Futafication reverted at 0 PP");
-    }
+    if (st.cur.pp <= 0 && futaOff(st, o)) notes.push("Futafication reverted at 0 PP");
+  },
+  // which Main Characteristic it gives (the plain one unless picked)
+  rowUI(st, o, i) {
+    const L = futaGives(st, o);
+    return (
+      L.map(
+        G =>
+          `<label class="inline small" style="margin-top:4px">Main ${G} it gives ${sel(
+            `bc.${i}.s.main.${G}`,
+            E.filter(e => e.b === "Body" && e.g === G && e.s === "Main").map(e => [e.n, e.n]),
+            (bcS(o).main || {})[G] || FUTA_MAIN[G],
+            'style="width:auto"'
+          )}</label>`
+      ).join("") + (bcS(o).prev ? `<div class="tiny muted">Active: Pussy and Cock until 0 PP.</div>` : "")
+    );
   },
   curse: {
     can: st => !(hasName(st, "Preserved Form") && bOn(st, "Figuration")) && !figOn(st), // Figuration: no Cock can be given
     on: (st, o) => {
-      const S = bcS(o);
       if (st.id.genitals === "Both") return "already Futa";
-      S.prev = st.id.genitals;
-      st.id.genitals = "Both";
       return (
-        "Clit becomes a Cock: Pussy and Cock until 0 PP" +
-        (hasName(st, "Cocky Bitch") ? " (Cocky Bitch: choose Cock and Balls Characteristics)" : "")
+        "Pussy and Cock until 0 PP" +
+        futaOn(st, o) +
+        (hasName(st, "Cocky Bitch") ? " (Cocky Bitch: choose Cock and Balls Characteristics on the Build page)" : "")
       );
     },
     forced: st => {
@@ -827,6 +998,7 @@ REG("Inferiority", {
   curse: {
     can: (st, o, c) => c.by && !(bcS(o).vs || {})[c.by],
     on: (st, o, c) => {
+      if (!c.by || !tabOf(c.by) || tabOf(c.by) === st) return "needs the Opponent who triggered it";
       (bcS(o).vs = bcS(o).vs || {})[c.by] = 1;
       return "dice one tier smaller against " + tabName(tabOf(c.by) || st) + " until they are Defeated";
     }
@@ -835,10 +1007,19 @@ REG("Inferiority", {
 });
 REG("Lactation", {
   order: 10,
-  orders: { battleStart: 10.04 },
-  // after Glow and Pheromone
-  battleStart(st) {
-    return curseAct(st, "Lactation");
+  // "Her Breasts will continuously Lactate for as long as this Curse is branded on them": from the moment it is, in or out of battle,
+  // until it is gone (its cause is taken off the Status Effect)
+  always: {
+    sync(st) {
+      const s = (st.status || []).find(x => x.name === "Lactating"),
+        has = !!s && (s.causes || []).includes("Lactation"),
+        on = !!cOn(st, "Lactation");
+      if (on && !has) lactCause(st, "Lactation");
+      else if (!on && has) {
+        s.causes = s.causes.filter(x => x !== "Lactation");
+        if (!s.causes.length) st.status = st.status.filter(x => x !== s);
+      }
+    }
   },
   curse: {
     noRoll: 1,
@@ -884,8 +1065,21 @@ REG("Lesser", {
   },
   manual: ["Objected to someone", 0, 0]
 });
+// clothing Liberated made Slutty gets its own Style back (libWas)
+function libBack(c) {
+  if (!c || c.libWas == null) return false;
+  c.style = c.libWas;
+  delete c.libWas;
+  return true;
+}
 REG("Liberated", {
   order: 10,
+  // "This change can be reverted if they … have Liberated Removed"
+  always: {
+    sync(st) {
+      if ((st.clothes || []).some(c => c.libWas != null) && !bcRec(st, "Liberated")) st.clothes.forEach(libBack);
+    }
+  },
   // a repair attempt on their clothing triggers it
   clothRepaired(st, o, c) {
     log("Curse: Liberated", curseAct(st, "Liberated", { cloth: c }));
@@ -894,10 +1088,14 @@ REG("Liberated", {
     on: (st, o, c) => {
       const k = c.cloth;
       if (k) {
+        if (k.libWas == null && k.style !== "Slutty") k.libWas = k.style || "";
         k.style = "Slutty";
         return k.name + " repaired as Slutty";
       }
       return "repairs make the clothing Slutty";
+    },
+    resisted: (st, o, c) => {
+      if (libBack(c.cloth)) return c.cloth.name + " is no longer Slutty";
     },
     forced: st => {
       const k = st.clothes.find(x => x.eq !== false && x.layer !== "Armor");
@@ -909,7 +1107,48 @@ REG("Liberated", {
   },
   manual: ["Repair attempt", 0, 0]
 });
+// "As long as they are able to Masturbate, they will spend AP to do so": who chooses (they, or whoever forced it) picks the Body Part
+// on a prompt, and the Masturbation is made (ACT.masturbate). Parts under Armor can't be
+const mastZones = st =>
+  ["P", "CT", "CK", "A", "B", "N"].filter(z => {
+    const g = st.id.genitals;
+    if (
+      !zoneAvailable(st, z) ||
+      ((z === "P" || z === "CT") && !["Pussy", "Both"].includes(g)) ||
+      (z === "CK" && !["Cock", "Both"].includes(g))
+    )
+      return false;
+    const cp = ZONE_PART[z];
+    return !(st.clothes || []).some(
+      c => c.eq !== false && c.layer === "Armor" && c.parts && c.parts[cp] && effCd(c, cp) > 0
+    );
+  });
+function libMastAsk(st, who, title, text) {
+  if (inBattleOf(st) && (st.cur.ap | 0) < 1) return "no AP left to masturbate";
+  const L = mastZones(st);
+  if (!L.length) return "Armor keeps them from masturbating";
+  who.prompts = (who.prompts || []).filter(p => p.title !== title);
+  who.prompts.push({
+    id: uid(),
+    title,
+    text,
+    btns: L.map(z => ({ label: ZONENAME[z], fn: "libMast", arg: { t: TAB_ID(st), z } }))
+  });
+  return who === st
+    ? "must masturbate (choose the Body Part on the prompt)"
+    : tabName(who) + " chooses how they masturbate";
+}
 REG("Libido", {
+  prompts: {
+    libMast(a) {
+      const t = tabOf(a.t);
+      if (!t) return;
+      asTab(t, () => {
+        ST.roll.zone = a.z;
+        ACT.masturbate();
+      });
+    }
+  },
   order: 10,
   orders: { sensResult: 10.01 },
   sensResult(st) {
@@ -920,16 +1159,23 @@ REG("Libido", {
     can: (st, o) => bcS(o).turn !== st.cur.turn,
     on: (st, o) => {
       bcS(o).turn = st.cur.turn;
-      st.cur.ap = Math.max(0, st.cur.ap - 1);
-      return "spends 1 AP masturbating (body part of their choice)";
+      return libMastAsk(
+        st,
+        st,
+        "Libido",
+        "They can't keep their hands off themselves: choose the Body Part to masturbate (1 AP in battle)."
+      );
     },
     resisted: (st, o) => {
       bcS(o).turn = st.cur.turn;
     },
-    forced: st => {
-      st.cur.ap = Math.max(0, st.cur.ap - 1);
-      return "masturbates the way the triggering character chooses (1 AP)";
-    }
+    forced: (st, o, c) =>
+      libMastAsk(
+        st,
+        (c && tabOf(c.by)) || st,
+        "Libido (Forced Activation)",
+        "Choose how " + tabName(st) + " masturbates (1 AP in battle)."
+      )
   },
   manual: ["After a Sensitivity Roll", 0, 0]
 });
@@ -990,6 +1236,12 @@ REG("Messaging", {
   }, // once per battle
   manual: ["Exposed", 0, 0]
 });
+const mmBack = x => {
+  x.on = true;
+  delete x.mindmelt;
+  delete x.mmCurse;
+  delete x.mmBy;
+};
 REG("Mindmelt", {
   order: 10,
   orders: { sensMid: 10.01 },
@@ -1013,19 +1265,26 @@ REG("Mindmelt", {
     if (L.length) {
       const x = L[rnd(L.length) - 1];
       x.on = false;
-      x.mindmelt = 1;
+      x.mindmelt = x.mmCurse = 1;
+      x.mmBy = TAB_ID(fromLabel(label) || st);
       dis = " · " + BYKEY[x.key].n + " disabled (d" + L.length + ")";
     }
     return "Mindmelt: " + r.txt + " · damage, Mana and PP doubled" + dis;
   },
-  // the disabled Traits come back when the battle ends
+  // the disabled Traits come back when the battle ends; "The Effect will be Canceled if the Opponent is Defeated or Mindmelt is Removed"
   always: {
     battleEnd(st) {
       st.traits.forEach(x => {
-        if (x.mindmelt) {
-          x.on = true;
-          delete x.mindmelt;
-        }
+        if (x.mindmelt) mmBack(x);
+      });
+    },
+    sync(st) {
+      const L = (st.traits || []).filter(x => x.mmCurse);
+      if (!L.length) return;
+      const gone = !bcRec(st, "Mindmelt");
+      L.forEach(x => {
+        const by = x.mmBy && tabOf(x.mmBy);
+        if (gone || (by && by !== st && defeatedNow(by))) mmBack(x);
       });
     }
   },
@@ -1035,13 +1294,21 @@ REG("Mindmelt", {
       if (!L.length) return "damage, Mana and PP of that Orgasm doubled";
       const x = L[rnd(L.length) - 1];
       x.on = false;
-      x.mindmelt = 1;
+      x.mindmelt = x.mmCurse = 1;
       return "damage, Mana and PP of that Orgasm doubled · " + BYKEY[x.key].n + " disabled (d" + L.length + ")";
     },
     forced: st => sensAs(st, "NE", 0, "Mindmelt")
   },
   manual: ["Forced Orgasm (roll)", 0, 0]
 });
+const pherTaunt = (st, x) =>
+  addEffect(x, {
+    name: "Pheromone",
+    src: tabName(st),
+    unique: 1,
+    flags: { taunt: TAB_ID(st) },
+    note: "Must target " + tabName(st)
+  });
 REG("Pheromone", {
   order: 10,
   orders: { lewdHit: 10.05, battleStart: 10.03 },
@@ -1055,21 +1322,23 @@ REG("Pheromone", {
   battleStart(st) {
     return curseAct(st, "Pheromone");
   },
+  // "All Near Opponents will exclusively Target them … for the Remainder of Battle": whoever comes Near later too, not who has left
+  sync(st, o) {
+    TABS.forEach(x => {
+      if (x === st || isAlly(x, st)) return;
+      const e = fxList(x).find(y => y.name === "Pheromone" && y.flags && y.flags.taunt === TAB_ID(st)),
+        on = !!bcS(o).on && !o.dis && rangeBetween(st, x) === "Near";
+      if (on && !e) pherTaunt(st, x);
+      else if (!on && e) removeEffect(x, e.id);
+    });
+  },
   battleEnd(st, o) {
     delete bcS(o).on;
   }, // for the rest of that battle
   curse: {
     on: (st, o) => {
       bcS(o).on = 1;
-      TABS.filter(x => x !== st && !isAlly(x, st) && rangeBetween(st, x) === "Near").forEach(x =>
-        addEffect(x, {
-          name: "Pheromone",
-          src: tabName(st),
-          unique: 1,
-          flags: { taunt: TAB_ID(st) },
-          note: "Must target " + tabName(st)
-        })
-      );
+      TABS.filter(x => x !== st && !isAlly(x, st) && rangeBetween(st, x) === "Near").forEach(x => pherTaunt(st, x));
       return "Near opponents must target them; their Lewd / Violate Sensitivity Rolls are doubled";
     },
     forced: st => {
@@ -1088,6 +1357,24 @@ REG("Pheromone", {
   manual: ["Battle start (roll)", 0, 0]
 });
 const recepOn = o => !!(o.c || {}).Active;
+// "Resets upon intaking Semen or Milk": inactive, and the full 10 Turns again
+function recepReset(o) {
+  (o.c = o.c || {}).Active = false;
+  o.v = 0;
+  bcS(o).t = 0;
+  delete bcS(o).every;
+}
+// White Vampire: (amount, ÷ 5 while Receptacle is inactive) × the giver's Level or Enemy Number in HP and Mana, taken from them
+function wvTake(st, A, amt, active) {
+  const n = fl(((A.id.type === "Enemy" ? INVIG_CAT[A.enemy.cat] || 2 : A.lvl.level | 0 || 1) * amt) / (active ? 1 : 5));
+  const sC = computeFor(st);
+  st.hp["Main Body"] = Math.min(sC.maxOf("Main Body"), sC.hpOf("Main Body") + fl(n * blessedF(st, "Loved Existence")));
+  st.cur.mm += n;
+  const aC = computeFor(A);
+  A.hp["Main Body"] = Math.max(0, aC.hpOf("Main Body") - n);
+  A.cur.mm = Math.max(0, A.cur.mm - n);
+  return "White Vampire: +" + n + " HP and Mana (taken from " + tabName(A) + ")";
+}
 REG("Receptacle", {
   boostScale(st) {
     if (boosted(st, "White Vampire")) return (k, v) => (/^(OFF|REACT)/.test(k) ? 0 : v);
@@ -1098,37 +1385,22 @@ REG("Receptacle", {
   semen(st, o, hole, A) {
     const out = [];
     const was = recepOn(o);
-    if (hasName(st, "White Vampire") && A) {
-      const x =
-        ((A.id.type === "Enemy" ? INVIG_CAT[A.enemy.cat] || 2 : A.lvl.level | 0 || 1) *
-          ({ Oral: 25, Ass: 50, Pussy: 100 }[hole] || 10)) /
-        (was ? 1 : 5);
-      const n = fl(x);
-      const sC = computeFor(st);
-      st.hp["Main Body"] = Math.min(
-        sC.maxOf("Main Body"),
-        sC.hpOf("Main Body") + fl(n * blessedF(st, "Loved Existence"))
-      );
-      st.cur.mm += n;
-      const aC = computeFor(A);
-      A.hp["Main Body"] = Math.max(0, aC.hpOf("Main Body") - n);
-      A.cur.mm = Math.max(0, A.cur.mm - n);
-      out.push("White Vampire: +" + n + " HP and Mana (taken from " + tabName(A) + ")");
-    }
-    (o.c = o.c || {}).Active = false;
-    o.v = 0;
-    bcS(o).t = 0;
+    if (hasName(st, "White Vampire") && A) out.push(wvTake(st, A, { Oral: 25, Ass: 50, Pussy: 100 }[hole] || 10, was));
+    recepReset(o);
     if (was) out.push("Receptacle reset");
     return out.join(" · ");
   },
   // intaking Milk resets it too
-  milk(st, o, src, ingested) {
-    if (!ingested) return;
-    const was = recepOn(o);
-    (o.c = o.c || {}).Active = false;
-    o.v = 0;
-    bcS(o).t = 0;
-    if (was) return "Receptacle reset (Milk)";
+  // White Vampire absorbs Milk like Semen: MJ (÷ 5 while inactive) × the giver's Level or Enemy Number (mj: how much there is)
+  milk(st, o, src, ingested, mj) {
+    const was = recepOn(o),
+      out = [];
+    if (hasName(st, "White Vampire") && src)
+      out.push(wvTake(st, src, mj != null ? mj : fl(computeFor(src).stats.MM / 25), was));
+    if (!ingested) return out.join(" · ");
+    recepReset(o);
+    if (was) out.push("Receptacle reset (Milk)");
+    return out.join(" · ");
   },
   // active: the penalty grows every turn; otherwise a turn counter towards its trigger
   turnStart(st, o, notes) {
@@ -1164,22 +1436,56 @@ REG("Receptacle", {
         o.v = (o.v | 0) * 2;
         return "penalties doubled";
       }
-      bcS(o).every = Math.max(1, fl((bcS(o).every || 10) / 2));
+      // "Halve (Rounded Down) the Amount of Turns until Receptacle Activates": the turns still to go
+      const t = bcS(o).t | 0;
+      bcS(o).every = t + Math.max(0, fl(((bcS(o).every || 10) - t) / 2));
       return "turns until activation halved";
     }
   },
   manual: ["10 turns passed", 0, 0]
 });
+const mindChar = o => !!BYKEY[o.key] && BYKEY[o.key].b === "Body" && ["Mind", "Personality"].includes(BYKEY[o.key].g);
+function mindKeep(st, o) {
+  const S = bcS(o);
+  if (!S.orig) S.orig = JSON.parse(JSON.stringify(st.chars.filter(mindChar)));
+  S.rt = 0;
+}
 REG("Reprogram", {
   order: 10,
   orders: { rest: 10.08 },
+  // "chance to revert back to their Original Mind and Personality by making a Resistance Roll against Reprogram. This can be done
+  // Every 10 Turns": what they had is kept (s.orig) and the turns counted (s.rt)
+  turnStart(st, o, notes) {
+    const S = bcS(o);
+    if (!S.orig) return;
+    S.rt = (S.rt | 0) + 1;
+    if (S.rt < 10) return;
+    S.rt = 0;
+    const r = curseResist(st, o, 0);
+    if (r.ok) {
+      st.chars = st.chars.filter(x => !mindChar(x)).concat(S.orig);
+      delete S.orig;
+      delete S.rt;
+    }
+    notes.push(
+      "Reprogram: " +
+        r.txt +
+        (r.ok ? " · their original Mind and Personality are back" : " · the new Personality stays")
+    );
+  },
+  rowStatus(st, o) {
+    const S = o.s || {};
+    if (S.orig) return "reprogrammed: a Resistance Roll to revert in " + (10 - (S.rt | 0)) + " turns";
+    if (S.pending) return "Mind and Personality change after the next Rest";
+  },
   rest(st, o) {
     if (!bcS(o).pending) return;
     delete bcS(o).pending;
+    mindKeep(st, o);
     st.prompts.push({
       id: uid(),
       title: "Reprogram",
-      text: "The Rest is over: Mind and Personality Characteristics are replaced (chosen by whoever instructed it). Resist every 10 turns to revert.",
+      text: "The Rest is over: Mind and Personality Characteristics are replaced (chosen by whoever instructed it; change them on the Build page). Every 10 turns a Resistance Roll can bring the old ones back.",
       btns: [{ label: "OK", fn: "none" }]
     });
   },
@@ -1188,11 +1494,12 @@ REG("Reprogram", {
       bcS(o).pending = 1;
       return "Mind and Personality change after the next Rest";
     },
-    forced: st => {
+    forced: (st, o) => {
+      mindKeep(st, cOn(st, "Reprogram") || o);
       st.prompts.push({
         id: uid(),
         title: "Reprogram",
-        text: "Mind and Personality Characteristics are replaced now (chosen by whoever instructed it).",
+        text: "Mind and Personality Characteristics are replaced now (chosen by whoever instructed it; change them on the Build page). Every 10 turns a Resistance Roll can bring the old ones back.",
         btns: [{ label: "OK", fn: "none" }]
       });
       return "Mind and Personality changed now";
@@ -1227,16 +1534,7 @@ REG("Sensitivity", {
       manaOverflowSet(st, true);
       return "no effect this battle · Mana Overflow: MR ×2 for the battle";
     },
-    forced: (st, o, c) => {
-      const by = c && c.by && tabOf(c.by);
-      st.prompts.push({
-        id: uid(),
-        title: "Sensitivity (Forced Activation)",
-        text: (by ? tabName(by) : "Whoever triggered it") + " picks one Sensitivity Roll of any type for them to make.",
-        btns: [{ label: "OK", fn: "none" }]
-      });
-      return (by ? tabName(by) : "the one who triggered it") + " picks a Sensitivity Roll for them";
-    }
+    forced: (st, o, c) => faSens(st, "Sensitivity", c && c.by)
   }
 });
 // Forced Activations the Character who Triggered them chooses (Siphoning, Vibrancy): a prompt on that character's sheet (its buttons
@@ -1257,6 +1555,27 @@ function faChoose(st, n, by, text, opts, extra) {
   return tabName(T) + " chooses (a prompt on their sheet)";
 }
 const FA_PICK = {};
+// "The Character who Triggered the Forced Activation can pick One Sensitivity Roll of Any Type for them to Roll" (Sensitivity, Slave)
+const sensZones = st =>
+  ["O", "P", "CT", "CK", "A", "B", "N", "NE"].filter(
+    z =>
+      zoneAvailable(st, z) &&
+      !((z === "P" || z === "CT") && !["Pussy", "Both"].includes(st.id.genitals)) &&
+      !(z === "CK" && !["Cock", "Both"].includes(st.id.genitals))
+  );
+function faSens(st, n, by) {
+  const opts = sensZones(st).map(z => [z, ZONENAME[z]]),
+    t = faChoose(st, n, by, "Pick One Sensitivity Roll for " + tabName(st) + " to make", opts);
+  if (t) return t;
+  st.prompts.push({
+    id: uid(),
+    title: n + " (Forced Activation)",
+    text: "Whoever triggered it picks one Sensitivity Roll of any type for them to make.",
+    btns: opts.map(([v, l]) => ({ label: l, fn: "faPick", arg: { t: TAB_ID(st), n, by, pick: v } }))
+  });
+  return "whoever triggered it picks a Sensitivity Roll (on the prompt)";
+}
+FA_PICK.Sensitivity = FA_PICK.Slave = (t, o, a) => asTab(t, () => sensAs(ST, a.pick, 0, a.n + " (Forced Activation)"));
 function faPickRun(a) {
   const t = a && tabOf(a.t),
     o = t && cOn(t, a.n);
@@ -1336,6 +1655,22 @@ REG("Siphoning", {
       }
       return SIPH_PEN[i] + (A ? " · " + tabName(A) + " +5 " + RNAME[b] : "");
     },
+    // Reverse Flow: "The Draining Effects of Siphoning are Reversed whenever they make a Successful Resistance Roll against the Curse"
+    resisted: (st, o, c) => {
+      const r = recOf(st, "Reverse Flow");
+      if (!r) return;
+      const i = Math.max(0, SIPH_HOLES.indexOf(c.hole));
+      (r.k = r.k || {})[i] = (r.k[i] | 0) + 1;
+      if (c.by) {
+        const m = ((r.rf = r.rf || {})[c.by] = r.rf[c.by] || {});
+        m[i] = (m[i] | 0) + 1;
+      }
+      return (
+        "Reverse Flow: " +
+        SIPH_PEN[i].replace("−", "+") +
+        (tabOf(c.by) ? " · " + tabName(tabOf(c.by)) + " " + SIPH_BON[i].replace("+", "−") : "")
+      );
+    },
     // "The Character who Triggered the Forced Activation can pick One Penalty to give the Character and One Bonus to Themselves"
     forced: (st, o, c) =>
       faChoose(
@@ -1366,6 +1701,17 @@ REG("Siphoning", {
   },
   manual: ["Contact with Semen from…", 1, 0]
 });
+function slaveHurt(st, o) {
+  const n = fl(o.str / 5) * (boosted(st, "Obedience Reward") ? 2 : 1);
+  ["Head", "Main Body"].forEach(x => trueHit(st, x, n, "Slave"));
+  return " · Slave: " + n + " True Damage to the Head and Main Body";
+}
+// the Curses it punishes resisting (curseAct, and Command's Resistance Roll every turn)
+const SLAVE_CURSES = ["Reprogram", "Command", "Task"];
+function slavePunish(st, n) {
+  const o = SLAVE_CURSES.includes(n) && cOn(st, "Slave");
+  return o ? slaveHurt(st, o) : "";
+}
 REG("Slave", {
   order: 10,
   orders: { defended: 10.03 },
@@ -1376,12 +1722,10 @@ REG("Slave", {
       k === "RES" &&
       (en || /Command|Task|Reprogram|Trance Goggles|Brainwashing|Obedience Collar/i.test(p.label + " " + (p.sr || "")))
     ) {
-      const n = fl(o.str / 5) * (boosted(st, "Obedience Reward") ? 2 : 1);
-      ["Head", "Main Body"].forEach(x => trueHit(st, x, n, "Slave"));
-      return " · Slave: " + n + " True Damage to the Head and Main Body";
+      return slaveHurt(st, o);
     }
   },
-  curse: { forced: st => sensAs(st, "NE", 0, "Slave") }
+  curse: { forced: (st, o, c) => faSens(st, "Slave", c && c.by) }
 });
 // Statistics: the number of Pregnancies written on her Main Body
 function statPreg(t) {
@@ -1452,7 +1796,12 @@ REG("Suffer", {
   },
   manual: ["Took damage", 0, 0]
 });
+// Sway: Activated at the Start of Every Battle; a Failed Roll gives −10 until the End of Battle (the row's "Swayed")
 REG("Sway", {
+  orders: { battleStart: 10.05 },
+  battleStart(st) {
+    return curseAct(st, "Sway");
+  },
   boostScale(st) {
     if (boosted(st, "Premonition Of Perversion")) return (k, v) => (v < 0 ? v / 2 : v);
   },
@@ -1460,11 +1809,18 @@ REG("Sway", {
   always: {
     battleEnd(st) {
       st.bc.forEach(o => {
-        if (BYKEY[o.key].n === "Sway") o.v = 0;
+        if (BYKEY[o.key].n !== "Sway") return;
+        o.v = 0;
+        setCond(o, "Swayed", false);
       });
     }
   },
   curse: {
+    on: (st, o) => {
+      setCond(o, "Swayed", true);
+      return "−10 Offensive and Reactionary until the battle ends";
+    },
+    resisted: () => "no effect this battle",
     forced: (st, o) => {
       o.v = (o.v | 0) + 1;
       return "−10 Offensive and Reactionary until the battle ends (×" + o.v + ")";
@@ -1472,6 +1828,14 @@ REG("Sway", {
   }
 });
 // Spiral Pupils on the one who gave the Task: HP, Mana and SP can't be Recovered by Any Means until it is Completed or Canceled
+// Compensation: "Every Task given to the Character will Cost the Opponent … 5 True Damage to their Main Body"
+function compensate(st, by, pre) {
+  const t = by && tabOf(by);
+  if (!t || t === st || isAlly(t, st) || !hasName(st, "Compensation")) return "";
+  const n = boosted(st, "Compensation") ? 10 : 5;
+  trueHit(t, "Main Body", n, "Compensation (" + tabName(st) + ")");
+  return (pre || "") + "Compensation: " + tabName(t) + " takes " + n + " True Damage to the Main Body";
+}
 REG("Task", {
   order: 10,
   orders: { "always.turnStart": 10.16 },
@@ -1509,6 +1873,7 @@ REG("Task", {
   },
   curse: {
     spoken: 1,
+    resisted: (st, o, c) => compensate(st, c.by),
     on: (st, o, c) => {
       bcS(o).task = { by: c.by, what: c.order || "" };
       const by = c.by ? tabOf(c.by) : null;
@@ -1519,7 +1884,7 @@ REG("Task", {
           flags: { noHeal: 1, noSPGain: 1, noMR: 1, noManaGain: 1 },
           note: "HP, Mana and SP can't be Recovered by Any Means until the Task is Completed or Canceled"
         });
-      return "has an Assigned Objective: no benefits from Resting until it is done";
+      return "has an Assigned Objective: no benefits from Resting until it is done" + compensate(st, c.by, " · ");
     },
     forced: () => "asks anyone for an objective to complete"
   },
@@ -1541,6 +1906,8 @@ function phraseHeard(st, o, j, by) {
   // Spiral Pupils (someone looking into their eyes with it on): each Successful Activation −1 Resistance, until Triggered is Removed
   const sp = TABS.find(t => t !== st && spiralOn(t, st));
   if (sp) s.spiralRes = (s.spiralRes | 0) + 1;
+  const pw = recOf(st, "Power Word"); // Power Word: Permanent +10 MR (Horny) or +100 MM (Submissive) each time
+  if (pw) (pw.k = pw.k || {})[j] = (pw.k[j] | 0) + 1;
   return (j ? "Submissive Phrase: Escape −" : "Horny Phrase: Sensitivity +") + o.k[j] + " in all";
 }
 REG("Triggered", {
@@ -1789,14 +2156,16 @@ REG("Violove", {
   },
   curse: {
     resisted: (st, o) => {
+      bcS(o).on = 0;
       if (hasName(st, "Feel The Love")) {
         const f = st.traits.find(x => BYKEY[x.key] && BYKEY[x.key].n === "Feel The Love");
         if (f) f.v = (f.v | 0) + 1;
         return "Feel The Love +" + (boosted(st, "Feel The Love") ? 50 : 25) + " MR";
       }
     },
-    on: st =>
-      sensAs(st, "NE", 10, "Violove") + " · Lewd / Violate against the Mouth force Oral Sensitivity while Bound",
+    on: (st, o) =>
+      ((bcS(o).on = 1), sensAs(st, "NE", 10, "Violove")) +
+      " · Lewd / Violate against the Mouth force Oral Sensitivity while Bound",
     forced: st => {
       bcFx(st, "Violove (Forced)", { turns: 1, flags: { graOpen: 1 }, note: "Can't defend against Grapple" });
       return "no defence against Grapple for 1 turn";
@@ -1866,6 +2235,7 @@ REG("Wombgasm", {
     },
     resisted: (st, o) => {
       bcS(o).pen = 1;
+      bcS(o).on = 0;
     },
     forced: st => {
       bcFx(st, "Wombgasm (Forced)", { turns: 1, flags: { vioOpen: 1 }, note: "Can't defend against Violate" });

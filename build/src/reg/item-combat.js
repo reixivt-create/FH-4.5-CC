@@ -533,7 +533,7 @@ function poppetFluid(st, o, s) {
   if (f === "milk") {
     if ((trkGet(st, "mj") | 0) < 10) return (note("Needs 10 MJ."), false);
     trkAdd(st, "mj", -10);
-    return "Milk (10 MJ) reaches " + tabName(s) + milkContact(s, st, true);
+    return "Milk (10 MJ) reaches " + tabName(s) + milkContact(s, st, true, 10);
   }
   if (/^semen/.test(f)) {
     const h = f.slice(6) || "Oral";

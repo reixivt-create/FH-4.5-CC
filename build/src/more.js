@@ -966,7 +966,7 @@ function shapeOptions(st, cat) {
     (C0 ? C0[2](e) : SHAPE_CATS.some(c => c[2](e)));
   const grp = e => (C0 && C0[0] !== "secondary" ? "" : " (" + e.g + (C0 ? "" : e.s ? " · " + e.s : "") + ")");
   const own = st.chars
-    .filter(o => inCat(BYKEY[o.key]))
+    .filter(o => !o.futa && inCat(BYKEY[o.key])) // what Futafication gave can't be changed
     .map(o => ["rm:" + o.id, "Remove " + shapeName(BYKEY[o.key]) + grp(BYKEY[o.key])]);
   const add = E.filter(e => inCat(e) && !st.chars.some(o => o.key === e.key))
     .slice(0, 300)
@@ -1300,20 +1300,28 @@ function spRegain(st, why) {
   return st.cur.sp > b ? " · " + tabName(st) + " +" + (st.cur.sp - b) + " SP (" + why + ")" : "";
 }
 // Corruption in play (Base Mechanics, Corruption Meter): an event's change, for Player Characters with the Automation on; its text
-function corrEvent(st, n, why) {
-  if (!n || !st || !auto("corrTrack") || st.id.type === "Enemy") return "";
+// k: which of the rulebook's Corruption Options it is (CORR_EV, abilities.js), each with its own switch
+function corrEvent(st, n, why, k) {
+  if (!n || !st || !auto("corrTrack") || (k && !auto(k)) || st.id.type === "Enemy") return "";
   const d = corrGain(st, n);
   if (!d) return "";
   const t = tabName(st) + " Corruption " + sgn(d) + " (" + why + ")";
   if (st !== ST) st.log.unshift({ title: "Corruption", body: t, turn: st.cur.turn, t: Date.now() });
   return " · " + t;
 }
+// a Curse placed on t (by: who did it, when known), and a Blessing given to t
+const corrCursed = (t, by) =>
+  corrEvent(t, 2, "Cursed", "corrCurse") +
+  (by && by !== t ? corrEvent(by, 2, "Cursed " + tabName(t), "corrCurse") : "");
+const corrBlessing = (t, by) =>
+  corrEvent(t, -2, "blessed", "corrBlessed") +
+  (by ? corrEvent(by, -4, "blessed " + (by === t ? "themselves" : tabName(t)), "corrBless") : "");
 function corrBattleEnd(st) {
   if (!auto("corrTrack") || st.id.type === "Enemy" || defeatedNow(st)) return "";
   let t = ""; // a won battle: not Defeated at its end
-  if (!st.cur.sexHit) t += corrEvent(st, -2, "won without Sexual Damage");
-  if (!st.cur.hit1000) t += corrEvent(st, -1, "won without reaching 1000 PP");
-  if (!st.cur.orgBattle) t += corrEvent(st, -1, "no Orgasm or Ejaculation");
+  if (!st.cur.sexHit) t += corrEvent(st, -2, "won without Sexual Damage", "corrNoSex");
+  if (!st.cur.hit1000) t += corrEvent(st, -1, "won without reaching 1000 PP", "corrNoPP");
+  if (!st.cur.orgBattle) t += corrEvent(st, -1, "no Orgasm or Ejaculation", "corrNoOrg");
   return t;
 }
 function corrGain(st, n) {

@@ -33,6 +33,7 @@ in a zip.
    |---|---|---|
    | Source audit | `test/source-audit.js` | a rulebook line wasn't read or reviewed (`source-skips.json`) |
    | Rule sources | `test/rule-sources.js` | a rules check has no quote, or its quote isn't in the rulebook |
+   | One rule, one result | `test/thin.js` | more rules checks than the baseline quote more rules than they compare results (since v0.8.7.0) |
    | Claims ledger | `test/claims.js` | a claim has no status; a claim marked built has no check whose quote covers it; a partial-table row has no gap claim |
    | Parse | (vm.Script) | the joined code doesn't parse |
    | Entry-name audit | `test/audit.js` | more checks for an entry's name appear outside `build/src/reg/` |
@@ -237,6 +238,10 @@ goldens split over four), in about 90 s:
 - **Interactions** (`interactions.js`): UI scripts.
 - **Tables**: each entry's per-entry tables and its code compared with the baseline. Expected differences are named in
   each commit message.
+- **Plays** (`plays.js` and `plays/*.js`, run by `tools/plays-run.js`, in the full check since v0.8.7.0): each rule of a
+  re-checked entry played on the real sheet with its default settings and a plain character, through the page's own buttons where
+  there is one; one quoted rule, one result, and the quotes must cover the entry's whole text. `node build/test/tools/plays-run.js
+  "Futa"` runs the entries whose name matches. New entries and every bug report get a play.
 - **Rules** (`rules.js`): assertions from the rulebook. Each has a quote in `rule-sources.json`: rulebook text, a user
   ruling `{r, d}` or an assumption `{a}`. The data-row checks (`rows.js` → `rows-expect.json` with `rowcheck-core.js`; `lists.js` / `listcheck-core.js`; `limits.js` / `limitcheck-core.js`)
   run here too. After a rulebook re-import, regenerate them with `node build/test/rows.js`.

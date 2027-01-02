@@ -31,7 +31,7 @@ X("Reprogram",{});
 X("Sensitivity",{},{fl:{senD100:1,sexX:2}});
 X("Siphoning",{},{k:[["Outside (−5 EVA)",{EVA:-5},20],["Oral (−5 ESC)",{ESC:-5},20],["Ass (−5 RES)",{RES:-5},20],["Pussy (−5 STR)",{STR:-5},20]]});
 X("Slave",{}); X("Statistics",{}); X("Suffer",{});
-X("Sway",{OFF:-10,REACT:-10},{v:["Forced Activations",0,20],f:{OFF:"-10*V",REACT:"-10*V"}});
+X("Sway",{},{v:["Forced Activations",0,20],f:{OFF:"-10*V",REACT:"-10*V"},c:[["Swayed (this battle)",{OFF:-10,REACT:-10}]]});
 X("Task",{});
 X("Triggered",{},{k:[["Horny phrase (+1 all Sensitivity)",{SEN:1},999],["Submissive phrase (−1 Escape)",{ESC:-1},999]],c:[["Forced Activation (+2 SEN, −2 ESC this battle)",{SEN:2,ESC:-2}],["Incomplete State (no Phrases chosen)",{}]]});
 X("Vibrancy",{},{k:[["Arms: Softer (−2 Arm Escape)",{"ESC@ARM":-2},20],["Lips: Fuller (+2 Oral Sens)",{SEN_O:2},20],["Breast: Larger (+2 Breast Sens)",{SEN_B:2},20],["Nipples: Harder (+2 Nipple Sens)",{SEN_N:2},20],["Pussy: Wetter (−2 Pussy Struggle)",{"STR@P":-2},20],["Clit: Hotter (+2 Clit Sens)",{SEN_CT:2},20],["Ass: Thicker (+2 Ass Sens)",{SEN_A:2},20],["Hips (Womb): Wider (−2 EVA)",{EVA:-2},20],["Cock: Girthier (+2 Cock Sens)",{SEN_CK:2},20],["Balls: Heavier (−2 EVA)",{EVA:-2},20]]});
@@ -51,7 +51,7 @@ N("Curse Sight","Malicious Gift","Twice Blight","Clingy Miasma","Infection","Del
 G("Curse Traits","Tainted",0);
 X("A Little Beastly",{},{v:["Bestial characteristics from Animalistic",0,20],c:[["Beast Empowerment (≥100 PP)",{},1,"S.pp>=100",{BPD:"10*V",SP:"10*V"}]]});
 X("Mutual Feelings",{}); X("Egg Nuke",{}); X("Autosuggestion",{}); X("Glutton",{}); X("Mating Bond",{});
-X("Desperate Strength",{},{c:[["Forlorn active (Escape ×2)",{"ESC*":2},1,"S.allLimbsBound"]]});
+X("Desperate Strength",{},{c:[["Forlorn active (Escape ×2)",{"ESC*":2},1,"S.forlorn"]]});
 X("Cocky Bitch",{}); X("Overflowing Confidence",{}); X("Flasher",{}); X("Pitiable",{});
 X("Milk Drink",{});
 X("Rebellious Brat",{},{v:["Successful Resistance Rolls vs Lesser (+1 each)",0,99],f:{RES:"V"}});

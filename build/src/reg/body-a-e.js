@@ -2663,7 +2663,7 @@ function blobOpts() {
         )
       : [];
   if (!blobGel(ST)) return L;
-  const G = new Set(ST.chars.filter(o => !o.head && blobMain(BYKEY[o.key])).map(o => BYKEY[o.key].g));
+  const G = new Set(ST.chars.filter(o => !o.head && !o.futa && blobMain(BYKEY[o.key])).map(o => BYKEY[o.key].g));
   return L.concat(
     E.filter(x => blobMain(x) && G.has(x.g) && !ST.chars.some(o => o.key === x.key)).map(x => [
       x.key,
@@ -2873,7 +2873,7 @@ function dvFavor(st, T, part, key) {
     by: T === st ? "self" : TAB_ID(st),
     epFree: 1
   });
-  return e.n + " imprinted (Strength 200, " + loc + ")";
+  return e.n + " imprinted (Strength 200, " + loc + ")" + corrBlessing(T, st);
 }
 // their Right Hand touches a Body Part of T's, or an Item on T
 function dvTouch(st, T, at) {

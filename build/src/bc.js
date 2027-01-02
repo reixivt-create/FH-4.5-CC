@@ -61,6 +61,11 @@ function resTotal(st, mod) {
 }
 const CURSE_ONE = new Map(); // cur.curseOne: this action's one Resistance Roll, by character (cleared on every commit)
 function curseResist(st, o, mod) {
+  // Obedience Reward: "being Good and not making Any Resistance Rolls against" Reprogram, Command or Task (o.obey, on their row)
+  if (obeys(st, o)) {
+    obedient(st);
+    return { ok: false, total: 0, txt: "obeyed without a Resistance Roll" };
+  }
   const v = regFirst("resistCurse", st, o);
   if (v) return v;
   // Possessive: a Near Ally with it rolls first; failing, they still roll their own
@@ -157,7 +162,7 @@ function curseAct(st, n, ctx, mode) {
         ? { ok: false, txt: "Resistance " + ctx.rolled + " vs " + (o.str | 0) + ": failed" }
         : curseResist(st, o, (D.mod ? D.mod(st, o, ctx) : 0) + (ctx.mod | 0));
   let t;
-  if (r.ok) t = D.resisted ? D.resisted(st, o, ctx) || "" : "";
+  if (r.ok) t = (D.resisted ? D.resisted(st, o, ctx) || "" : "") + slavePunish(st, n).replace(/^ · /, "");
   else {
     if (!cf && !D.noRoll) raumHit(st, ctx.by ? tabOf(ctx.by) : HIT_FROM ? tabOf(HIT_FROM.fromId) : null);
     t = ((mode === "forced" ? D.forced || D.on : D.on) || (() => ""))(st, o, ctx) || "";
@@ -358,14 +363,14 @@ function bcTurnStart(st, notes) {
   regFire("turnStart@in", st, notes);
   if (fxFlag(st, "glow")) unhide(st);
 }
-// PP changes (watched on every commit, in battle)
+// PP changes (watched on every commit): the Curses that activate on PP do so in and out of battle; the others check fight
 function bcWatch(st) {
   const p = st.cur.pp | 0,
     was = st.cur._pp;
   st.cur._pp = p;
-  if (was === undefined || !st.cur.inBattle) return;
+  if (was === undefined) return;
   if (p > was) for (let i = fl(p / 100) - fl(was / 100); i > 0; i--) regFire("pp100", st);
-  regFire("ppChange", st, was, p);
+  regFire("ppChange", st, was, p, !!st.cur.inBattle);
 }
 // Rests: a record can block the benefits (Task)
 function bcRestBlocked(st) {
@@ -478,7 +483,7 @@ function curseLanded(p) {
     (fav.length ? ", d" + list.length + " from the Favored list" : ", from the full list") +
     ")";
   if (A) t += regText(regFire("cursePlaced", A, ST, e, str, loc, by));
-  return t;
+  return t + corrCursed(ST, A);
 }
 const blessingOf = curse => {
   const b = E.find(e => e.b === "Blessing" && e.counter === curse);
@@ -516,6 +521,7 @@ const cursesKnown = (v, t) =>
       (isAlly(v, t) ||
         o.by === TAB_ID(v) ||
         (o.s || {}).seen ||
+        fxFlag(t, "glow") || // Glow: "Allows All Characters to see what Curses they have through their Clothes"
         regRule(v, "seesCursed") ||
         locExposed(t, o.loc || "Stomach"))
   );
@@ -555,11 +561,13 @@ function bcRowHTML(i, o, e) {
     R = REGS[n];
   const own = (slot, ...a) =>
     R && typeof R[slot] === "function" ? regSafe(R, slot, () => R[slot](ST, o, i, ...a)) || "" : "";
-  const who = `<select class="s" id="bcWho-${i}" style="width:auto">${TABS.filter(t => t !== ST)
+  const who = `<select class="s" id="bcWho-${i}" aria-label="Who sets it off" style="width:auto">${M && M[1] ? "" : '<option value="">by: no one named</option>'}${TABS.filter(
+    t => t !== ST
+  )
     .map(t => `<option value="${TAB_ID(t)}">${esc(tabName(t))}</option>`)
     .join("")}</select>`;
   if (e.b === "Curse" && CURSE[n]) {
-    h += `<div class="flex" style="gap:4px;margin-top:4px">${M ? `${M[1] && TABS.length > 1 ? who : ""}${M[2] ? `<input class="s" id="bcTxt-${i}" placeholder="what" style="width:110px">` : ""}<button class="sm" data-a="bcTrigger" data-i="${i}">${esc(M[0])}</button>` : ""}<button class="sm alt" data-a="bcForced" data-i="${i}">Forced Activation</button>${regFire(
+    h += `<div class="flex" style="gap:4px;margin-top:4px">${TABS.length > 1 ? who : ""}${M ? `${M[2] ? `<input class="s" id="bcTxt-${i}" placeholder="what" style="width:110px">` : ""}<button class="sm" data-a="bcTrigger" data-i="${i}">${esc(M[0])}</button>` : ""}<button class="sm alt" data-a="bcForced" data-i="${i}">Forced Activation</button>${regFire(
       "curseControls",
       ST,
       i,
@@ -631,6 +639,23 @@ function blessFromTrait(st, tr) {
   });
   return bc.n + " given (Strength 50, self-given: its EP increase is doubled)";
 }
+// Tainted Curse Traits: "If the Character does not possess the Corresponding Curse connected to the Trait, they will be automatically
+// given the Curse at 50 Strength"
+function curseFromTrait(st, tr) {
+  const c = E.find(e => e.b === "Curse" && e.trait === tr.n);
+  if (!c || st.bc.some(o => o.key === c.key)) return "";
+  st.bc.push({ id: uid(), key: c.key, str: 50, temp: 50, loc: "Stomach", tier: 0, c: {}, k: {}, v: c.v ? c.v[1] : 0 });
+  return c.n + " given (Strength 50)";
+}
+// "Metaphysical: Voice": whoever gives the Order or Objective must be able to speak (gags: curseAct)
+const voiceMute = B =>
+  telepathic(B)
+    ? ""
+    : (B.pen.Oral | 0) > 0
+      ? tabName(B) + "'s Mouth is penetrated"
+      : fxFlag(B, "silenced")
+        ? tabName(B) + " is Silenced"
+        : "";
 const BC_ACT = {
   bcTrigger(el) {
     const i = +el.dataset.i,
@@ -643,11 +668,22 @@ const BC_ACT = {
     if (e.b === "Curse") {
       const ctx = { by, order: what, n: 1, near: 1, band: ppBand(ST.cur.pp), hole: "Outside" };
       const B = by && tabOf(by),
-        sp = B && CURSE[n].spoken ? voiceShort(B, ST) : "";
+        sp = B && CURSE[n].spoken ? voiceShort(B, ST) || voiceMute(B) : "";
       if (sp) {
         log("Curse: " + n, sp);
         commit();
         return;
+      }
+      // an Order (Command) or an Objective (Task): "Once Per Turn" (Ipos: twice)
+      if (CURSE[n].spoken && ST.cur.inBattle) {
+        const S = bcS(o),
+          k = S.said && S.said.t === ST.cur.turn ? S.said.n : 0;
+        if (k >= (B && iposX(B, n) ? 2 : 1)) {
+          log("Curse: " + n, "already used this turn (Once per Turn)");
+          commit();
+          return;
+        }
+        S.said = { t: ST.cur.turn, n: k + 1 };
       }
       // Megaphone: "indiscriminately": everyone else with that Curse hears it too
       if (B && CURSE[n].spoken && megaphoneOn(B)) {

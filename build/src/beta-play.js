@@ -62,11 +62,11 @@ function bpHead(s, i, isAct) {
       ""
     );
   const more = open
-    ? `<div class="bhmore"><div class="bpills"><button class="bpill" data-a="bpAdj" data-k="sp" title="Adjust SP by hand">SP${blurTag(s, "SP")} <b>${s.cur.sp}/${C.stats.SP}</b></button><span class="bpill" title="Mana Recovery">MR${blurTag(s, "MR")} <b>${sgn(C.stats.MR)}</b></span><button class="bpill" data-a="addMR" title="Add Mana Recovery to Mana">+MR</button>${C.stats.HAIRMM ? `<span class="bpill">Hair MM ${num("cur.hair", s.cur.hair, "xs")}<span class="muted">/${C.stats.HAIRMM}</span></span>` : ""}${C.stats.ACCMM ? `<span class="bpill">Item MM <b>${gemItems(s).reduce((a, o) => a + (o.gemMM | 0), 0)}</b><span class="muted">/${C.stats.ACCMM}</span></span>` : ""}<span class="bpill ${C.over ? "bad" : ""}" title="Weight Capacity">WC <b>${C.weight}/${C.stats.WC}</b>${C.over ? ` · −${2 * C.over} to rolls` : ""}</span><span class="bpill">Turn <b>${s.cur.turn}</b></span></div>${s.id.type !== "Enemy" ? `<div class="bpills"><span class="bpill">Corruption <b>${C.corr}</b> <span class="muted">${esc(C.stage)} · spent ${s.cur.corrSpent}/${Math.abs(C.corr)} · ±</span>${num("cur.corrAdj", s.cur.corrAdj, "xs")}</span></div>` : ""}
+    ? `<div class="bhmore"><div class="bpills"><button class="bpill" data-a="bpAdj" data-k="sp" title="Adjust SP by hand">SP${blurTag(s, "SP")} <b>${s.cur.sp}/${C.stats.SP}</b></button><span class="bpill" title="Mana Recovery">MR${blurTag(s, "MR")} <b>${sgn(C.stats.MR)}</b></span><button class="bpill" data-a="addMR" title="Add Mana Recovery to Mana">+MR</button>${C.stats.HAIRMM ? `<span class="bpill">Hair MM ${num("cur.hair", s.cur.hair, "xs")}<span class="muted">/${C.stats.HAIRMM}</span></span>` : ""}${C.stats.ACCMM ? `<span class="bpill">Item MM <b>${gemItems(s).reduce((a, o) => a + (o.gemMM | 0), 0)}</b><span class="muted">/${C.stats.ACCMM}</span></span>` : ""}<span class="bpill ${C.over ? "bad" : ""}" title="Weight Capacity">WC <b>${C.weight}/${C.stats.WC}</b>${C.over ? ` · −${2 * C.over} to rolls` : ""}</span><span class="bpill">Turn <b>${s.cur.turn}</b></span></div>
        <div class="small muted">Combat ${dz("ATT")} · Evasion ${dz("EVA")} · Lewd ${dz("LEW")} · Curse ${dz("CUR")} · Violate ${dz("VIO")} · Sensitivity d${d.SEN}</div>${bpForm(s)}</div>`
     : "";
-  return `<div class="bhead"><button class="bh1" data-a="bpHead" ${TABS.length > 1 && !betaPhone() ? `data-drag="${TAB_ID(s)}" data-kind="col"` : ""} aria-expanded="${open}" title="${open ? "Hide" : "Show"} SP, MR, Corruption, dice${hasHenshin(s) ? " and the form switch" : ""}">${s.id.img ? `<img class="bav" src="${esc(s.id.img)}" alt="">` : ""}<span class="bname"><b class="bdisp">${esc(tabName(s))}</b><span class="muted small">${esc(sub)}</span></span>${badge ? `<span class="bbadge ${s.ctl || T.mode !== "players" ? "here" : "copy"}">${esc(badge)}</span>` : ""}<span class="bhcar" aria-hidden="true">${open ? "▴" : "▾"}</span></button>
-   ${terrMeHTML(s)}<div class="bpbars">${mb ? bar("hp:" + mb.n, mb.n + blurTag(s, "HP"), C.hpOf(mb.n), C.maxOf(mb.n), "hp" + (C.maxOf(mb.n) && C.hpOf(mb.n) / C.maxOf(mb.n) <= 0.25 ? " low" : "")) : ""}${bar("mm", "Mana" + blurTag(s, "MM"), s.cur.mm, C.stats.MM, "mm")}${bar("pp", "PP" + blurTag(s, "PP"), s.cur.pp, C.ppMax, "pp")}<button class="bpbar ap" data-a="bpAdj" data-k="ap" title="Adjust AP by hand"><span class="bpbl"><span>AP</span><b>${s.cur.ap}<span class="sub">/${apMax}</span></b></span><span class="pips">${pips}</span></button></div>
+  return `<div class="bhead"><button class="bh1" data-a="bpHead" ${TABS.length > 1 && !betaPhone() ? `data-drag="${TAB_ID(s)}" data-kind="col"` : ""} aria-expanded="${open}" title="${open ? "Hide" : "Show"} SP, MR, dice${hasHenshin(s) ? " and the form switch" : ""}">${s.id.img ? `<img class="bav" src="${esc(s.id.img)}" alt="">` : ""}<span class="bname"><b class="bdisp">${esc(tabName(s))}</b><span class="muted small">${esc(sub)}</span></span>${badge ? `<span class="bbadge ${s.ctl || T.mode !== "players" ? "here" : "copy"}">${esc(badge)}</span>` : ""}<span class="bhcar" aria-hidden="true">${open ? "▴" : "▾"}</span></button>
+   ${terrMeHTML(s)}<div class="bpbars">${mb ? bar("hp:" + mb.n, mb.n + blurTag(s, "HP"), C.hpOf(mb.n), C.maxOf(mb.n), "hp" + (C.maxOf(mb.n) && C.hpOf(mb.n) / C.maxOf(mb.n) <= 0.25 ? " low" : "")) : ""}${bar("mm", "Mana" + blurTag(s, "MM"), s.cur.mm, C.stats.MM, "mm")}${bar("pp", "PP" + blurTag(s, "PP"), s.cur.pp, C.ppMax, "pp")}<button class="bpbar ap" data-a="bpAdj" data-k="ap" title="Adjust AP by hand"><span class="bpbl"><span>AP</span><b>${s.cur.ap}<span class="sub">/${apMax}</span></b></span><span class="pips">${pips}</span></button>${s.id.type !== "Enemy" ? `<button class="bpbar corr" data-a="bpAdj" data-k="corr" title="Adjust Corruption by hand, and choose what changes it in play"><span class="bpbl"><span>Corruption</span><b>${sgn(C.corr).replace("-", "−")} <span class="sub">${esc(C.stage)}${s.cur.corrSpent ? " · " + s.cur.corrSpent + " spent" : ""}</span></b></span></button>` : ""}</div>
    ${bpDownHTML(s)}${bpAdjBox(s, "head")}${more}
    ${T.mode === "players" && !s.ctl ? `<div class="bcopy small">${esc(tabName(s))} is played on ${esc(tblOwner(s) === "GM" ? "the GM's" : tblOwner(s) + "'s")} sheet. This is their last pasted state; pasting their next one replaces it.</div>` : ""}</div>`;
 }
@@ -162,24 +162,33 @@ function bpPartBox(s, part) {
   return h + `</div>`;
 }
 // tap a bar (or a body part): adjust it by hand, with a reason for the log
+// under the Corruption field: whether events in play change it, and which
+function bpCorrAuto(s) {
+  const on = auto("corrTrack");
+  return `<div class="bpcorra"><label class="inline small"><input type="checkbox" data-a="autoSet" data-ev="change" data-k="corrTrack" ${on ? "checked" : ""}> Change it on its own during play (Curses, Blessings, Orgasms, battles won …)</label>${
+    on
+      ? `<div class="small muted">What counts, for every character in this browser:</div><div class="bpcorrl">${CORR_EV.map(([k, l, n]) => `<label class="inline small"><input type="checkbox" data-a="autoSet" data-ev="change" data-k="${k}" ${auto(k) ? "checked" : ""}> <span>${esc(l)} <b>${n}</b></span></label>`).join("")}</div>`
+      : ""
+  }</div>`;
+}
 function bpAdjBox(s, where) {
   if (!BP_ADJ || BP_ADJ.uid !== TAB_ID(s) || (BP_ADJ.w === "body") !== (where === "body")) return "";
   const k = BP_ADJ.k,
     part = k.startsWith("hp:") ? k.slice(3) : "";
   if (part && where === "body") return bpPartBox(s, part);
-  const lab = part || { mm: "Mana", pp: "PP", ap: "AP", sp: "SP" }[k] || k;
-  const now = part ? C.hpOf(part) : s.cur[k] | 0,
-    max = part ? C.maxOf(part) : { mm: C.stats.MM, pp: C.ppMax, ap: C.stats.AP, sp: C.stats.SP }[k];
-  const step = k === "mm" || k === "pp" ? [50, 10] : part ? [10, 1] : [1];
+  const lab = part || { mm: "Mana", pp: "PP", ap: "AP", sp: "SP", corr: "Corruption" }[k] || k;
+  const now = part ? C.hpOf(part) : k === "corr" ? C.corr : s.cur[k] | 0,
+    max = part ? C.maxOf(part) : { mm: C.stats.MM, pp: C.ppMax, ap: C.stats.AP, sp: C.stats.SP, corr: 200 }[k];
+  const step = k === "mm" || k === "pp" ? [50, 10] : part || k === "corr" ? [10, 1] : [1];
   const btn = v => `<button class="sm" data-a="bpAdjStep" data-v="${v}">${v > 0 ? "+" + v : v}</button>`;
-  return `<div class="bpadj" role="dialog" aria-label="Adjust ${esc(lab)}"><b>Adjust ${esc(lab)}</b> <span class="muted small">now ${now}/${max}</span>
+  return `<div class="bpadj" role="dialog" aria-label="Adjust ${esc(lab)}"><b>Adjust ${esc(lab)}</b> <span class="muted small">now ${k === "corr" ? now + " · " + esc(C.stage) + " · from −200 to 200" : now + "/" + max}</span>
    <div class="bpadjrow">${step.map(v => btn(-v)).join("")}<input class="bpadjv" type="number" value="0" aria-label="Change">${step
      .slice()
      .reverse()
      .map(v => btn(v))
      .join("")}</div>
    <input class="bpadjwhy" placeholder="Why? (shows in the log)">
-   <div class="bpadjrow"><button class="primary" data-a="bpAdjGo">Apply</button><button data-a="bpAdjClose">Cancel</button></div></div>`;
+   <div class="bpadjrow"><button class="primary" data-a="bpAdjGo">Apply</button><button data-a="bpAdjClose">Cancel</button></div>${k === "corr" ? bpCorrAuto(s) : ""}</div>`;
 }
 
 // ---- forms (Henshin / Magical Girl): the state switch only; adding, renaming and deleting states stays on the Full sheet
@@ -1739,6 +1748,7 @@ document.addEventListener(
 // the clothing rows, trackers, the reference tables, the forms and Mech cards)
 const BP_DET = [
   ["status", "Effects"],
+  ["bc", "Curses & Blessings"],
   ["bind", "HP & binding"],
   ["pen", "Penetration"],
   ["cloth", "Clothing"],
@@ -1747,14 +1757,26 @@ const BP_DET = [
   ["ref", "Dice & modifiers"],
   ["forms", "Forms & Mech"]
 ];
+// their Curses and Blessings in play: where each is, what sets it off, its state, and its own buttons (the same as on the Build page)
+function bpBcBody(s) {
+  return s.bc
+    .map((o, i) => {
+      const e = BYKEY[o.key];
+      if (!e) return "";
+      const curse = e.b === "Curse";
+      return `<div class="bxsect bpbc${o.dis ? " off" : ""}"><div class="bpbch"><b>${esc(e.n)}</b> <span class="tiny muted">${curse ? "Lewd Curse" : "Chaste Blessing"} · ${esc(o.loc || "Stomach")} · Strength ${curse ? o.str | 0 : bStr(o) + "/" + (o.str | 0)}${o.dis ? " · Disabled" : ""}</span></div>${bwBcWhen(e)}${bcRowHTML(i, o, e)}</div>`;
+    })
+    .join("");
+}
 function bpDetails(s) {
   const k = s.ui.bDet || "";
   const forms = bfForms(),
     mech = bfMech();
-  const L = BP_DET.filter(([v]) => v !== "forms" || forms || mech);
+  const L = BP_DET.filter(([v]) => (v !== "forms" || forms || mech) && (v !== "bc" || s.bc.length));
   // what each tab holds right now, as a count on it
   const cnt = {
     status: s.status.length + s.temps.length,
+    bc: s.bc.length,
     bind: C.parts.filter(p => s.bound[p.n]).length + (s.bound.Hair ? 1 : 0),
     pen: Object.values(s.pen || {}).filter(Boolean).length,
     items: s.items.length,
@@ -1767,6 +1789,7 @@ function bpDetails(s) {
   let body = "";
   // the same pieces as the Sheet's Body & Pleasure and Gear pages, so a column and the sheet look and work alike
   if (k === "status") body = bxEffectsBody() + zeroHpNotes();
+  else if (k === "bc") body = bpBcBody(s);
   else if (k === "bind") {
     const helper = boundCalcHTML();
     body = `<div class="bxlist">${bxAlloc()}${bxPartRows()}${zeroHpNotes()}${bxHit()}${helper ? `<details class="bxmore"><summary>Roll Strength helper</summary>${helper}</details>` : ""}</div>`;
@@ -2124,6 +2147,11 @@ const BP_ACT = {
       if (half) a = -fl(-a / 2);
       ST.hp[part] = clamp(C.hpOf(part) + a, 0, C.maxOf(part));
       txt = part + " " + (a > 0 ? "+" : "") + a + " HP" + (half ? " (cybernetic: halved)" : "");
+    } else if (k === "corr") {
+      const was = C.corr;
+      ST.cur.corrAdj = (ST.cur.corrAdj | 0) + clamp(was + v, -200, 200) - was;
+      C = compute(ST);
+      txt = "Corruption " + (v > 0 ? "+" : "") + v + " (now " + C.corr + ", " + C.stage + ")";
     } else {
       const max = { mm: C.stats.MM, sp: C.stats.SP, pp: C.ppMax, ap: C.stats.AP }[k];
       const lo = k === "pp" && regRule(ST, "negativePP") ? (regBoost(ST, "negativePPDouble") ? -2000 : -1000) : 0;

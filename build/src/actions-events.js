@@ -892,8 +892,8 @@ const ACT = {
     } else {
       ST.traits.push(o);
       if (e.b === "BCTrait") {
-        const g = blessFromTrait(ST, e);
-        if (g) log("Blessing Trait: " + e.n, g);
+        const g = blessFromTrait(ST, e) || curseFromTrait(ST, e);
+        if (g) log(e.g.replace(/s$/, "") + ": " + e.n, g);
       }
     }
     implAdvise(e);
@@ -1033,8 +1033,8 @@ const ACT = {
     const e2 = e.b === "Blessing" && P.sel2 && BYKEY[P.sel2];
     const s1 = e2 && !TABS.some(t => regBoost(t, "generousFull")) ? fl((+P.str || 0) / 2) : +P.str || 0;
     ST.bc.push({ id: uid(), key: e.key, str: s1, temp: s1, loc: P.loc, tier: 0, c: {}, k: {}, v: e.v ? e.v[1] : 0 });
-    if (e.b === "Blessing") {
-      const c = corrEvent(ST, -2, "blessed");
+    {
+      const c = e.b === "Blessing" ? corrBlessing(ST) : corrCursed(ST);
       if (c) log("Corruption", c.slice(3));
     }
     if (e2) {

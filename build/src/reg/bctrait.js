@@ -525,22 +525,6 @@ REG("Cocky Bitch", {
     }
   }
 });
-REG("Compensation", {
-  ability: {
-    ui: () =>
-      pickTab(
-        TABS.filter(t => t !== ST && !isAlly(t, ST)),
-        "who gave the Task"
-      ),
-    use: i => {
-      const t = tabOf(i.t);
-      if (!t) return false;
-      const n = boosted(ST, "Compensation") ? 10 : 5;
-      trueHit(t, "Main Body", n, "Compensation (" + tabName(ST) + ")");
-      return tabName(t) + " takes " + n + " True Damage to the Main Body";
-    }
-  }
-});
 REG("Composure", {
   order: 10,
   orders: { "always.sync": 10.3 },
@@ -629,6 +613,7 @@ REG("Delayed Disaster", {
     }
   },
   ability: {
+    cost: () => (boosted(ST, "Delayed Disaster") ? {} : { AP: 1 }),
     ui: () => {
       const L = [];
       TABS.filter(t => t !== ST && !isAlly(t, ST)).forEach(t =>
@@ -648,13 +633,6 @@ REG("Delayed Disaster", {
       const [id, n] = i.k.split("|");
       const t = tabOf(id);
       if (!t) return false;
-      if (!boosted(ST, "Delayed Disaster") && auto("abilityCost")) {
-        if (ST.cur.ap < 1) {
-          note("Needs 1 AP.");
-          return false;
-        }
-        ST.cur.ap--;
-      }
       const at = t.cur.turn + Math.max(1, +i.n || 1);
       (ENC.delayed = ENC.delayed || []).push({ t: id, curse: n, at, by: TAB_ID(ST) });
       return n + "'s Forced Activation will hit " + tabName(t) + " on their turn " + at;
@@ -771,22 +749,25 @@ const EMPYREAL = [
       })
   ]
 ];
+const forlornOn = st => {
+  const o = cOn(st, "Forlorn");
+  return !!o && !!bcS(o).on && !!Object.keys(st.bound || {}).length;
+};
 REG("Desperate Strength", {
   order: 50,
   orders: { "always.turnStart": 50.02 },
   boostScale(st) {
     if (boosted(st, "Desperate Strength")) return (k, v) => v;
   },
-  // Forlorn active (every limb bound): Escape results can pass the cap (the ×2 is the entry's condition)
+  // Forlorn active (it took hold, every limb bound): Escape results can pass the cap (the ×2 is the entry's condition)
   dice(st, o, D, C0) {
-    const L = C0.parts.filter(p => /Arm|Leg/.test(p.n));
-    if (L.length && L.every(p => st.bound[p.n])) (D.noCap = D.noCap || new Set()).add("ESC");
+    if (forlornOn(st)) (D.noCap = D.noCap || new Set()).add("ESC");
   },
   // Demonic: Struggle ×2 while every limb is bound
   always: {
     turnStart(st) {
       st.temps = st.temps.filter(e => e.name !== "Desperate Strength (Demonic)");
-      if (boosted(st, "Desperate Strength") && allLimbsBound(st))
+      if (boosted(st, "Desperate Strength") && forlornOn(st))
         addEffect(st, { name: "Desperate Strength (Demonic)", src: "Demonic", turns: 1, mods: { "STR*": 2 } });
     }
   }
@@ -936,6 +917,22 @@ REG("Feel The Love", {
     o.v = 0;
   }
 });
+// the two d4 of a Flashed character's turn: only that Offensive and that Reactionary Roll can be used
+function flashRoll(e) {
+  const a = rnd(4),
+    b = rnd(4);
+  e.dis = ["GRA"].concat(
+    FLASH_OFF.filter((r, i) => i !== a - 1),
+    FLASH_REACT.filter((r, i) => i !== b - 1)
+  );
+  e.note =
+    "Blinded: this turn only " +
+    RNAME[FLASH_OFF[a - 1]] +
+    " (Offensive) and " +
+    RNAME[FLASH_REACT[b - 1]] +
+    " (Reactionary); unusable rolls waste the AP";
+  return "d4 = " + a + " (" + RNAME[FLASH_OFF[a - 1]] + "), d4 = " + b + " (" + RNAME[FLASH_REACT[b - 1]] + ")";
+}
 const FLASH_OFF = ["ATT", "LEW", "CUR", "VIO"],
   FLASH_REACT = ["EVA", "ESC", "STR", "RES"];
 REG("Flasher", {
@@ -945,21 +942,7 @@ REG("Flasher", {
     turnStart(st, notes) {
       const e = fxNamed(st, "Flashed");
       if (!e) return;
-      const a = rnd(4),
-        b = rnd(4);
-      e.dis = ["GRA"].concat(
-        FLASH_OFF.filter((r, i) => i !== a - 1),
-        FLASH_REACT.filter((r, i) => i !== b - 1)
-      );
-      e.note =
-        "Blinded: this turn only " +
-        RNAME[FLASH_OFF[a - 1]] +
-        " (Offensive) and " +
-        RNAME[FLASH_REACT[b - 1]] +
-        " (Reactionary); unusable rolls waste the AP";
-      notes.push(
-        "Flashed: d4 = " + a + " (" + RNAME[FLASH_OFF[a - 1]] + "), d4 = " + b + " (" + RNAME[FLASH_REACT[b - 1]] + ")"
-      );
+      notes.push("Flashed: " + flashRoll(e));
     }
   },
   ability: {
@@ -974,15 +957,17 @@ REG("Flasher", {
       const n = Math.min(5, ST.bc.filter(o => BYKEY[o.key] && BYKEY[o.key].b === "Curse").length);
       const L = nearOf(ST);
       const dk = L.map(t => darkDisperse(t, "Flasher")).filter(Boolean); // light disperses a Void or a Shadow
-      L.filter(t => TABS.includes(t)).forEach(t =>
-        addEffect(t, {
+      // the dice for the turn they are in now too: with One Curse it lasts just that turn
+      L.filter(t => TABS.includes(t)).forEach(t => {
+        const e = addEffect(t, {
           name: "Flashed",
           src: tabName(ST),
           unique: 1,
           turns: n,
           note: "Blinded: roll two d4 each turn for which Offensive (Attack/Lewd/Curse/Violate) and Reactionary (Evasion/Escape/Struggle/Resistance) Roll to use; unusable rolls waste the AP"
-        })
-      );
+        });
+        if (e) bcLog(t, "Flashed", flashRoll(e));
+      });
       return (
         (L.length ? L.map(tabName).join(", ") + " blinded for " + n + " turn(s)" : "nobody is Near") +
         (dk.length ? " · " + dk.join(" · ") : "")
@@ -1031,10 +1016,25 @@ REG("Glutton", {
     }
   },
   ability: {
-    use: () => {
-      const L = Object.values(ST.penBy || {})
-        .map(b => b && tabOf(b.by))
-        .filter(Boolean);
+    // "They can even force their own Cock or Tentacle as well"
+    ui: () =>
+      ST.id.genitals === "Cock" || ST.id.genitals === "Both" || computeFor(ST).parts.some(p => /Tentacle/.test(p.n))
+        ? sel(
+            "",
+            [
+              ["", "whoever is penetrating them"],
+              ["self", "their own"],
+              ["all", "both"]
+            ],
+            "",
+            'class="abil-in" data-in="w" style="width:auto" aria-label="Who Ejaculates"'
+          )
+        : "",
+    use: i => {
+      const w = (i && i.w) || "",
+        L = (w === "self" ? [] : Object.values(ST.penBy || {}).map(b => b && tabOf(b.by)))
+          .concat(w ? [ST] : [])
+          .filter((t, j, a) => t && a.indexOf(t) === j);
       L.forEach(A => {
         addEffect(A, {
           name: "Glutton (drained)",
@@ -1120,7 +1120,9 @@ REG("Forbearance", {
         by: t === ST ? "self" : TAB_ID(ST),
         epFree: 1
       });
-      return e.n + " granted to " + tabName(t) + " (Strength " + forbStr(ST) + ", no EP increase)";
+      return (
+        e.n + " granted to " + tabName(t) + " (Strength " + forbStr(ST) + ", no EP increase)" + corrBlessing(t, ST)
+      );
     }
   }
 });
@@ -1292,7 +1294,7 @@ REG("Infection", {
       const ok = rollCheck(x, "RES", str, "Infection (" + e.n + ")");
       if (!ok) {
         x.bc.push({ id: uid(), key: e.key, str, temp: str, loc, tier: 0, c: {}, k: {}, v: e.v ? e.v[1] : 0, by });
-        t += " · Infection: " + tabName(x) + " also Cursed";
+        t += " · Infection: " + tabName(x) + " also Cursed" + corrCursed(x, tabOf(by));
       } else t += " · Infection: " + tabName(x) + " resisted";
     });
     return t;
@@ -1677,9 +1679,40 @@ function mateBondNear(st) {
   });
   return out;
 }
+// "Any Opponent who Successfully Impregnates them or is Impregnated by them": bonded at once (impregnate, actions-sens.js), for the
+// remainder of the Pregnancy (flags.preg: whose)
+function mateBond(h, t, preg) {
+  TABS.forEach(x => {
+    const e = fxNamed(x, "Mating Bond");
+    if (e && e.src === tabName(h)) removeEffect(x, e.id);
+  });
+  addEffect(t, {
+    name: "Mating Bond",
+    src: tabName(h),
+    flags: Object.assign({ bond: TAB_ID(h) }, preg ? { preg } : {}),
+    mods: boosted(h, "Mating Bond") ? { "PD*": 2, "SD*": 2 } : {},
+    note: "Stays by " + tabName(h) + "'s side for the pregnancy and attacks anyone who gets Near them"
+  });
+  return tabName(t) + " is bonded";
+}
+const mateBonds = (t, A) =>
+  !A || A === t || isAlly(A, t)
+    ? ""
+    : [
+        [t, A],
+        [A, t]
+      ]
+        .filter(([h]) => hasName(h, "Mating Bond") && cOn(h, "Deep Focus"))
+        .map(([h, x]) => " · Mating Bond: " + mateBond(h, x, TAB_ID(t)))
+        .join("");
 REG("Mating Bond", {
   order: 30,
   always: {
+    sync(st) {
+      const e = fxNamed(st, "Mating Bond"),
+        p = e && e.flags && e.flags.preg && tabOf(e.flags.preg);
+      if (p && !(p.preg && (p.preg.due > 0 || (p.preg.stage && p.preg.stage !== "B")))) removeEffect(st, e.id);
+    },
     moved(st) {
       mateBondNear(st).forEach(t => log("Mating Bond", t));
     }
@@ -1693,18 +1726,7 @@ REG("Mating Bond", {
     use: i => {
       const t = tabOf(i.t);
       if (!t) return false;
-      TABS.forEach(x => {
-        const e = fxNamed(x, "Mating Bond");
-        if (e && e.src === tabName(ST)) removeEffect(x, e.id);
-      });
-      addEffect(t, {
-        name: "Mating Bond",
-        src: tabName(ST),
-        flags: { bond: TAB_ID(ST) },
-        mods: boosted(ST, "Mating Bond") ? { "PD*": 2, "SD*": 2 } : {},
-        note: "Stays by " + tabName(ST) + "'s side for the pregnancy and attacks anyone who gets Near them"
-      });
-      return tabName(t) + " is bonded";
+      return mateBond(ST, t, "");
     }
   }
 });
@@ -1953,10 +1975,7 @@ REG("Preserved Form", {
       const v = bcRec(ST, "Vibrancy");
       if (v) v.k = {};
       const f = bcRec(ST, "Futafication");
-      if (f && bcS(f).prev) {
-        ST.id.genitals = bcS(f).prev;
-        delete bcS(f).prev;
-      }
+      if (f) futaOff(ST, f);
       return "Body Characteristic changes removed (" + n + " shapeshifts, Vibrancy, Futafication)";
     }
   }
@@ -2008,7 +2027,7 @@ function articleUse(i, mod) {
         k: {},
         v: bc.v ? bc.v[1] : 0
       });
-      x = " · " + bc.n + " given (Strength 50)";
+      x = " · " + bc.n + " given (Strength 50)" + corrCursed(ST);
     }
   }
   return c.name + " becomes a " + mod + " Item (" + tr.n + ")" + x;
@@ -2084,6 +2103,7 @@ REG("Reverse Flow", {
   // the counts Last to the End of Battle
   battleEnd(st, o) {
     o.k = {};
+    delete o.rf;
   },
   // the drained side: each count also gives opponents −5 Lewd (Outside), Grapple (Oral), Curse (Ass) or Violate (Pussy) for the battle
   aura: {
@@ -2092,7 +2112,7 @@ REG("Reverse Flow", {
       const K = ["LEW", "GRA", "CUR", "VIO"],
         L = [];
       K.forEach((k, i) => {
-        const n = (o.k || {})[i] | 0;
+        const n = (o.rf ? o.rf[TAB_ID(st)] || {} : o.k || {})[i] | 0; // whose Semen it was; counted by hand: every Opponent
         if (n) L.push([k, -5 * n, "Reverse Flow (" + tabName(owner) + ")"]);
       });
       return L;
@@ -2299,7 +2319,7 @@ REG("Spank Material", {
     once: "turn",
     use: () => {
       const s = ST.bc.find(o => BYKEY[o.key] && BYKEY[o.key].n === "Libido") || {};
-      const str = bEff(ST, s) || 50;
+      const str = s.str | 0 || 50;
       const L = reachOf(ST, "Spank Material").filter(t => !isAlly(t, ST));
       const fx = t =>
         addEffect(t, {
@@ -2437,20 +2457,36 @@ REG("Yoni Worship", {
 // Obedience Reward: Accepting a mind-control effect without a Resistance Roll turns on the Obedient bonuses for the battle and forces
 // a Non-Erotic Sensitivity Roll (−10) (the sources Slave punishes resisting)
 const OBEY_SRC = /Command|Task|Reprogram|Trance Goggles|Brainwashing|Obedience Collar/i;
+const OBEY_CURSES = ["Reprogram", "Command", "Task"];
+const obeys = (st, o) =>
+  !!o.obey && !!BYKEY[o.key] && OBEY_CURSES.includes(BYKEY[o.key].n) && hasName(st, "Obedience Reward");
+function obedient(st) {
+  const o = recOf(st, "Obedience Reward");
+  if (!o) return;
+  const l = condLabel(o, "Obedient"),
+    was = l && (o.c || {})[l];
+  setCond(o, "Obedient", true);
+  bcLog(
+    st,
+    "Obedience Reward",
+    "obedient" +
+      (was ? "" : " (+5 to most rolls, −5 Resistance this battle)") +
+      " · " +
+      sensAs(st, "NE", -10, "Obedience Reward")
+  );
+}
 REG("Obedience Reward", {
   order: 20,
+  battleEnd(st, o) {
+    setCond(o, "Obedient", false); // "Both Bonuses and Penalties will last until the End of the Battle"
+  },
+  bcRowUI(st, o, i, row, e) {
+    if (OBEY_CURSES.includes(e.n))
+      return `<div class="tiny">${chk(`bc.${i}.obey`, !!row.obey, "Obey it without a Resistance Roll (Obedience Reward)")}</div>`;
+  },
   accepted(st, o, p) {
     const en = (E.find(e => e.n === (p.sr || p.textSpell)) || {}).g === "Enthrallment";
     if (!(en || OBEY_SRC.test((p.label || "") + " " + (p.sr || ""))) || (p.done || []).includes("RES")) return;
-    const l = condLabel(o, "Obedient");
-    const was = l && (o.c || {})[l];
-    setCond(o, "Obedient", true);
-    log(
-      "Obedience Reward",
-      "obedient" +
-        (was ? "" : " (+5 to most rolls, −5 Resistance this battle)") +
-        " · " +
-        sensAs(st, "NE", -10, "Obedience Reward")
-    );
+    obedient(st);
   }
 });

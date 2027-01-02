@@ -1,5 +1,18 @@
 // ======================= AUTOMATION SETTINGS =======================
 // Global switches (saved with the browser data, not per character) for every place the sheet changes values on its own.
+// Corruption in play: [switch, what happens, its change] (corrEvent, more.js)
+const CORR_EV = [
+  ["corrCurse", "Curses inflicted upon them or others", "+2"],
+  ["corrPP", "PP forced by an Opponent", "+1 per 200 PP"],
+  ["corrForced", "Forced to Orgasm or Ejaculate", "+1"],
+  ["corrForcing", "Forcing an Opponent to Orgasm or Ejaculate", "+1"],
+  ["corrDefeat", "Defeating an Opponent via Lewd or Violate", "+4"],
+  ["corrBless", "Blessing a Character", "−4"],
+  ["corrBlessed", "Being Blessed", "−2"],
+  ["corrNoSex", "Winning a Battle without taking Sexual Damage", "−2"],
+  ["corrNoPP", "Winning a Battle without reaching 1000 PP", "−1"],
+  ["corrNoOrg", "No Orgasm or Ejaculation in a Battle", "−1"]
+];
 const AUTO_INFO = [
   [
     "Rolls",
@@ -152,7 +165,7 @@ const AUTO_INFO = [
       [
         "corrTrack",
         "Corruption in play",
-        "Player Characters' Corruption changes on its own: Curses +2 (theirs or inflicted), +1 per 200 PP forced by opponents, +1 for being forced to Orgasm or Ejaculate and for forcing one, +4 for defeating an opponent via Lewd / Violate; −4 for blessing a character, −2 for being blessed, and after a won battle −2 with no Sexual Damage, −1 under 1000 PP, −1 without Orgasm or Ejaculation. Off by default."
+        "Player Characters' Corruption changes on its own: Curses +2 (theirs or inflicted), +1 per 200 PP forced by opponents, +1 for being forced to Orgasm or Ejaculate and for forcing one, +4 for defeating an opponent via Lewd / Violate; −4 for blessing a character, −2 for being blessed, and after a won battle −2 with no Sexual Damage, −1 under 1000 PP, −1 without Orgasm or Ejaculation. Off by default; Corruption (below) chooses which of these count."
       ],
       [
         "spRegain",
@@ -166,6 +179,11 @@ const AUTO_INFO = [
       ],
       ["fxTicks", "Per-turn effects", "Slow Heal, Soothing Aura and Auto-Revive act at the start of every turn."]
     ]
+  ],
+  // the rulebook's Corruption Options: "Characters are free to choose Any or None"; they count while corrTrack is on
+  [
+    "Corruption",
+    CORR_EV.map(([k, l, n]) => [k, l, n + " Corruption, while “Corruption in play” (Spells & effects) is on."])
   ],
   [
     "Trait automation",

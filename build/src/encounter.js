@@ -2285,7 +2285,8 @@ const ENC_ACT = {
     let msg = sensLand(p);
     if (R.lastS && R.lastS.total >= 56) msg += levelDrainTxt(p);
     C = compute(ST);
-    if (!wasDef && defeatedNow(ST)) msg += corrEvent(tabOf(p.fromId), 4, "defeated " + tabName(ST) + " via rape");
+    if (!wasDef && defeatedNow(ST))
+      msg += corrEvent(tabOf(p.fromId), 4, "defeated " + tabName(ST) + " via rape", "corrDefeat");
     log(
       "Sensitivity Roll",
       p.from + "'s " + p.label + " at your " + (ZONENAME[p.zone] || p.zone) + ": " + msg,
@@ -2846,7 +2847,7 @@ const ENC_ACT = {
       msg += levelDrainTxt(p);
     if ((p.type === "LEW" || p.type === "VIO") && !wasDef) {
       C = compute(ST);
-      if (defeatedNow(ST)) msg += corrEvent(tabOf(p.fromId), 4, "defeated " + tabName(ST) + " via rape");
+      if (defeatedNow(ST)) msg += corrEvent(tabOf(p.fromId), 4, "defeated " + tabName(ST) + " via rape", "corrDefeat");
     } // Corruption in play
     msg += dark + onLanded(p, p._dealt | 0);
     {

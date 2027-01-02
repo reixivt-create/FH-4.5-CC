@@ -90,10 +90,10 @@ function milkKeep(st, n, src) {
   }
   return "";
 }
-function milkContact(st, src, ingested) {
+function milkContact(st, src, ingested, mj) {
   if (!REG_N || !st || !src || st === src) return "";
   if (regFirst("milkGuard", st, src, !!ingested)) return "";
-  const t = regJoin("", regFire("milk", st, src, !!ingested));
+  const t = regJoin("", regFire("milk", st, src, !!ingested, mj));
   return t ? " · " + t : "";
 } // " · …" or ""
 

@@ -390,12 +390,18 @@ REG("Challenge Badge", {
       return `<span class="tiny muted">Max MM lost to: ${esc(o.vLost.map(n => VIRG_LOST[n][0] + " " + VIRG_LOST[n][1] + "%").join(", "))}</span>`;
     return "";
   },
-  // Stay Pure: the Virginities lost after it was Equipped (o.vBase: those already lost then)
+  // Stay Pure: the Virginities lost after it was Equipped (o.vBase: those already lost then). A Virginity is lost when its
+  // Characteristic says so, and, for a character without one, when that hole is taken completely (Penetration Stage 5, as for the
+  // Characteristics: shared.js virginSwap) or their Cock takes one (landed)
   sync(st, o) {
     if (!o.eq || BADGES[o.tier | 0] !== "Stay Pure") return;
     const now = st.chars
       .filter(x => x.on !== false && BYKEY[x.key] && VIRG_LOST[BYKEY[x.key].n])
       .map(x => BYKEY[x.key].n);
+    Object.values(VIRGIN_SWAP).forEach(([h, n]) => {
+      if (((st.pen || {})[h] | 0) >= 5 && !now.includes(n)) now.push(n);
+    });
+    if (o.vCock && !now.includes("Stud")) now.push("Stud");
     if (!o.vBase) {
       o.vBase = now;
       o.vLost = [];
@@ -411,6 +417,10 @@ REG("Challenge Badge", {
         t: Date.now()
       });
     });
+  },
+  landed(A, o, T, p) {
+    if (!o.eq || BADGES[o.tier | 0] !== "Stay Pure" || o.vCock) return;
+    if (cockTaken(T, p)) o.vCock = 1;
   },
   mods(st, o) {
     if (!o.eq) return;

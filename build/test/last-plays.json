@@ -1,0 +1,1878 @@
+[
+ {
+  "e": "A Little Beastly",
+  "rule": "All Lewd Actions against them Cost an Additional +1 AP.",
+  "pass": true,
+  "want": "3",
+  "got": "3"
+ },
+ {
+  "e": "A Little Beastly",
+  "rule": "Not only do the Penalties from Animal Speak no longer apply,",
+  "pass": true,
+  "want": "[2,0]",
+  "got": "[2,0]"
+ },
+ {
+  "e": "A Little Beastly",
+  "rule": "Amount of Bestial Characteristics x 10 = Resistance Roll Penalty",
+  "pass": true,
+  "want": "50",
+  "got": "50"
+ },
+ {
+  "e": "A Little Beastly",
+  "rule": "+10 BDP and +10 SP per Bestial Characteristic gained from Animalistic.",
+  "pass": true,
+  "want": "[[\"BPD\",10],[\"SP\",10]]",
+  "got": "[[\"BPD\",10],[\"SP\",10]]"
+ },
+ {
+  "e": "A Little Beastly",
+  "rule": "The Effects of Mating Season can be Toggled On and Off for 0 AP.",
+  "pass": true,
+  "want": "[100,2]",
+  "got": "[100,2]"
+ },
+ {
+  "e": "A Little Beastly",
+  "rule": "PP can be spiked to their Max for 0 AP Once per Battle.",
+  "pass": true,
+  "want": "[1000,400]",
+  "got": "[1000,400]"
+ },
+ {
+  "e": "A Little Beastly",
+  "rule": "Failed Escape, Struggle, and Resistance Rolls can be made Successful in exchange for making a Non-Erotic Sensitivity Roll.",
+  "pass": true,
+  "want": "[true,true,1]",
+  "got": "[true,true,1]"
+ },
+ {
+  "e": "A Little Beastly",
+  "rule": "All Violate Actions against them Cost an Additional +1 AP.",
+  "pass": true,
+  "want": "2",
+  "got": "2"
+ },
+ {
+  "e": "Glutton",
+  "rule": "allowing them to instantly force Any Cock or Tentacle Penetrating them to Ejaculate an ungodly amount of Semen.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Glutton",
+  "rule": "They can even force their own Cock or Tentacle as well.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Glutton",
+  "rule": "While this does Double All Cum Penalties, the ecstasy of being drained so thoroughly will prevent those wringed dry from making Any Actions for 1 Turn.",
+  "pass": true,
+  "want": "[2,true]",
+  "got": "[2,true]"
+ },
+ {
+  "e": "Glutton",
+  "rule": "Ejaculation will be Disabled for 3 Turns afterwards.",
+  "pass": true,
+  "want": "3",
+  "got": "3"
+ },
+ {
+  "e": "Overflowing Confidence",
+  "rule": "A Successful Resistance Roll against Gaze will temporarily boost MR for 5 Turns.",
+  "pass": true,
+  "want": "5",
+  "got": "5"
+ },
+ {
+  "e": "Overflowing Confidence",
+  "rule": "One | x2 Two | x3 Three | x4 Four | x5 Five Or More | x6",
+  "pass": true,
+  "want": "[2,3,4,5,6]",
+  "got": "[2,3,4,5,6]"
+ },
+ {
+  "e": "Rebellious Brat",
+  "rule": "The effects of Lesser are reversed whenever they make a Successful Resistance Roll against the Curse, gaining a Permanent +1 to All Resistance Rolls.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Rebellious Brat",
+  "rule": "They will receive a Permanent -2 to All Resistance Rolls.",
+  "pass": true,
+  "want": "-2",
+  "got": "-2"
+ },
+ {
+  "e": "Spaced Out",
+  "rule": "All Sensitivity Roll Results from an Orgasm (Any Roll 56 Or Higher) or Ejaculation (Any Roll 51 Or Higher) will be completely ignored whenever they make a Succe",
+  "pass": true,
+  "want": "[0,1000]",
+  "got": "[0,1000]"
+ },
+ {
+  "e": "Mana Overflow",
+  "rule": "By making a Successful Resistance Roll against the Curse, they can calm their Body and take advantage of the Mana wildly surging inside them, Doubling their MR ",
+  "pass": true,
+  "want": "[2,1]",
+  "got": "[2,1]"
+ },
+ {
+  "e": "Info Seducer",
+  "rule": "By coming in contact with an Opponent's Semen or Milk, they will gain important information about them … giving them Double Damage.",
+  "pass": true,
+  "want": "2",
+  "got": "2"
+ },
+ {
+  "e": "Power Word",
+  "rule": "Horny Trigger Phrase | Permanent +10 to MR",
+  "pass": true,
+  "want": "10",
+  "got": "10"
+ },
+ {
+  "e": "Power Word",
+  "rule": "Submissive Trigger Phrase | Permanent +100 to MM",
+  "pass": true,
+  "want": "100",
+  "got": "100"
+ },
+ {
+  "e": "Curse Sight",
+  "rule": "Allows the Character to identify Any Curses the Opponent has been afflicted with even when they are hidden by Clothing.",
+  "pass": true,
+  "want": "[0,1]",
+  "got": "[0,1]"
+ },
+ {
+  "e": "Pestilence",
+  "rule": "All Near Characters afflicted with a Curse will be forced to make One Resistance Roll at the Beginning of Every Turn. If the Character has Multiple Curses, only",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Futafication",
+  "rule": "Activation Every 100 PP Earned.",
+  "pass": true,
+  "want": "[\"Pussy\",\"Both\"]",
+  "got": "[\"Pussy\",\"Both\"]"
+ },
+ {
+  "e": "Futafication",
+  "rule": "The Character will have All Clit and Balls Characteristics Temporarily Removed",
+  "pass": true,
+  "want": "false",
+  "got": "false"
+ },
+ {
+  "e": "Futafication",
+  "rule": "in exchange for gaining a Main Pussy and Cock Characteristic.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Futafication",
+  "rule": "The Effects of Futafication cannot be Removed or Changed with the following: Amorphous Blob True Shapeshifter Consumable False Shapeshifter Baleful Transformati",
+  "pass": true,
+  "want": "false",
+  "got": "false"
+ },
+ {
+  "e": "Futafication",
+  "rule": "The Effects are Reverted upon reaching 0 PP.",
+  "pass": true,
+  "want": "[\"Pussy\",true,false]",
+  "got": "[\"Pussy\",true,false]"
+ },
+ {
+  "e": "Futafication",
+  "rule": "Forced Activation Effect +100 PP.",
+  "pass": true,
+  "want": "100",
+  "got": "100"
+ },
+ {
+  "e": "Chained",
+  "rule": "Activation Kissed upon the Lips with the use of a Lewd Roll. Once Activated, it cannot be Triggered again until it has been Canceled.",
+  "pass": true,
+  "want": "[\"10ofjhh\",\"10ofjhh\"]",
+  "got": "[\"10ofjhh\",\"10ofjhh\"]"
+ },
+ {
+  "e": "Chained",
+  "rule": "They will feel compelled to remain Near … staying Far from them.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Chained",
+  "rule": "The Character who Triggered Chained is Defeated.",
+  "pass": true,
+  "want": "false",
+  "got": "false"
+ },
+ {
+  "e": "Chained",
+  "rule": "They are forced to Orgasm … by the Character who Triggered Chained.",
+  "pass": true,
+  "want": "false",
+  "got": "false"
+ },
+ {
+  "e": "Chained",
+  "rule": "Their ability to defend themselves from Lewd Rolls against their Mouth is Disabled for 1 Turn.",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Forlorn",
+  "rule": "Activation All Arms and Legs Bound.",
+  "pass": true,
+  "want": "[false,true]",
+  "got": "[false,true]"
+ },
+ {
+  "e": "Forlorn",
+  "rule": "Doubling All Penalty Results earned from Sensitivity Rolls while Fully Bound.",
+  "pass": true,
+  "want": "[-10,null]",
+  "got": "[-10,null]"
+ },
+ {
+  "e": "Forlorn",
+  "rule": "All Escape Rolls are Disabled for 1 Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Lactation",
+  "rule": "Activation Automatic. Effect cannot be Rolled against. Effects Her Breasts will continuously Lactate for as long as this Curse is branded on them.",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Lactation",
+  "rule": "Forced Activation Effect One Breast Sensitivity Roll.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Messaging",
+  "rule": "Activation Breast, Ass, Pussy, or Cock Exposed. Alternatively, Glow has been Activated. Once per Battle.",
+  "pass": true,
+  "want": "[1,1]",
+  "got": "[1,1]"
+ },
+ {
+  "e": "Messaging",
+  "rule": "+1 AP for Any Near Opponent who Targets them.",
+  "pass": true,
+  "want": "5",
+  "got": "5"
+ },
+ {
+  "e": "Messaging",
+  "rule": "The Effects will be Canceled by Covering the Body Parts Required to Activate Messaging",
+  "pass": true,
+  "want": "0",
+  "got": "0"
+ },
+ {
+  "e": "Messaging",
+  "rule": "or with the use of the following: Kunoichi Smoke Bomb Bael: True Invisibility Invisibility Stealth",
+  "pass": true,
+  "want": "0",
+  "got": "0"
+ },
+ {
+  "e": "Messaging",
+  "rule": "Messaging is Triggered as long as Any Body Part, with the exception of the Head, is Exposed.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Reprogram",
+  "rule": "After a Successful Short Rest or Long Rest, the Character will have their Mind and Personality altered.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Reprogram",
+  "rule": "The Character will have a chance to revert back to their Original Mind and Personality by making a Resistance Roll against Reprogram. This can be done Every 10 ",
+  "pass": true,
+  "want": "[\"Bleeding Heart\",\"Empath\"]",
+  "got": "[\"Bleeding Heart\",\"Empath\"]"
+ },
+ {
+  "e": "Reprogram",
+  "rule": "Mind and Personality are Changed Immediately.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Statistics",
+  "rule": "Oral Virginity … Pregnancies",
+  "pass": true,
+  "want": "[1,1,1,true]",
+  "got": "[1,1,1,true]"
+ },
+ {
+  "e": "Triggered",
+  "rule": "A Phrase is only effective Once per Turn.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Triggered",
+  "rule": "Horny Trigger Phrase | Permanent +1 to Every Sensitivity Roll",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Triggered",
+  "rule": "Submissive Trigger Phrase | Permanent -1 to Every Escape Roll",
+  "pass": true,
+  "want": "-1",
+  "got": "-1"
+ },
+ {
+  "e": "Triggered",
+  "rule": "Temporary +2 Sensitivity and -2 Escape Penalty. The Penalty is Removed at the End of Battle.",
+  "pass": true,
+  "want": "[-2,0]",
+  "got": "[-2,0]"
+ },
+ {
+  "e": "Challenge Badge",
+  "rule": "Losing a Virginity will result in a Permanent Loss of their Max MM.",
+  "pass": true,
+  "want": "[1000,400,400]",
+  "got": "[1000,400,400]"
+ },
+ {
+  "e": "Challenge Badge",
+  "rule": "Oral | 20% Ass | 40% Pussy / Cock | 60%",
+  "pass": true,
+  "want": "[800,600,400,400]",
+  "got": "[800,600,400,400]"
+ },
+ {
+  "e": "Challenge Badge",
+  "rule": "Pleasure does not decrease in between Battles until Rest.",
+  "pass": true,
+  "want": "100",
+  "got": "100"
+ },
+ {
+  "e": "Challenge Badge",
+  "rule": "Impregnation is a Permanent Defeat.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Challenge Badge",
+  "rule": "Lewd Curses cannot be Removed.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Challenge Badge",
+  "rule": "Once their Chastity Barrier has been Broken, it can never be Restored.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Challenge Badge",
+  "rule": "Give Any Body Part an Extra Sensitivity Roll Penalty. The Penalty can be of Any Amount.",
+  "pass": true,
+  "want": "-7",
+  "got": "-7"
+ },
+ {
+  "e": "Challenge Badge",
+  "rule": "Once Equipped, they cannot be Removed.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Curses on the page",
+  "rule": "If the Character does not possess the Corresponding Curse connected to the Trait, they will be automatically given the Curse at 50 Strength.",
+  "pass": true,
+  "want": "[\"Cumdiction\",50]",
+  "got": "[\"Cumdiction\",50]"
+ },
+ {
+  "e": "Mutual Feelings",
+  "rule": "All Rolls for Far and Distant Opponents will suffer a -5 Modifier as long as they are not Near Any Opponents.",
+  "pass": true,
+  "want": "-5",
+  "got": "-5"
+ },
+ {
+  "e": "Mating Bond",
+  "rule": "Any Opponent who Successfully Impregnates them or is Impregnated by them will become supernaturally attached to them and aggressively protective.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Mating Bond",
+  "rule": "For the remainder of the Pregnancy, they will stay by their side and Attack Any Opponents who get Near them.",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Mating Bond",
+  "rule": "Only One Opponent can be Affected at a time.",
+  "pass": true,
+  "want": "[false,true]",
+  "got": "[false,true]"
+ },
+ {
+  "e": "Flasher",
+  "rule": "This will force the Affected Characters to Roll Two 4 Sided Dice to Determine which Offensive and Reactionary Rolls they will use.",
+  "pass": true,
+  "want": "[1,1]",
+  "got": "[1,1]"
+ },
+ {
+  "e": "Flasher",
+  "rule": "Can only be used Once per Battle,",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Flasher",
+  "rule": "One Curse | 1 Two Curses | 2 Three Curses | 3 Four Curses | 4 Five Or More Curses | 5",
+  "pass": true,
+  "want": "3",
+  "got": "3"
+ },
+ {
+  "e": "Freedom",
+  "rule": "Every Equipped Clothing Item with the Slutty Style will gain them +2 Lewd / Violate / Evasion.",
+  "pass": true,
+  "want": "[0,[[\"LEW\",2],[\"VIO\",2],[\"EVA\",2]]]",
+  "got": "[0,[[\"LEW\",2],[\"VIO\",2],[\"EVA\",2]]]"
+ },
+ {
+  "e": "Charm",
+  "rule": "The Character can direct the Effects of Pheromone at Far or Distant Opponents, forcing them to exclusively Target them. This Effect lasts for 1 Turn, but can be",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Reverse Flow",
+  "rule": "The Draining Effects of Siphoning are Reversed whenever they make a Successful Resistance Roll against the Curse.",
+  "pass": true,
+  "want": "5",
+  "got": "5"
+ },
+ {
+  "e": "Reverse Flow",
+  "rule": "Lasts to the End of Battle.",
+  "pass": true,
+  "want": "0",
+  "got": "0"
+ },
+ {
+  "e": "Reverse Flow",
+  "rule": "Outside | +5 Evasion | -5 Lewd Oral | +5 Escape | -5 Grapple Ass | +5 Resistance | -5 Curse Pussy | +5 Struggle | -5 Violate",
+  "pass": true,
+  "want": "[5,5,5,5,-5,-5,-5,-5,0]",
+  "got": "[5,5,5,5,-5,-5,-5,-5,0]"
+ },
+ {
+  "e": "Hardcore Masochism",
+  "rule": "Every Sensitivity Roll not Triggered by Suffer will be given a -50 Modifier.",
+  "pass": true,
+  "want": "-50",
+  "got": "-50"
+ },
+ {
+  "e": "Hardcore Masochism",
+  "rule": "forcing them to make a Non Erotic Sensitivity Roll with a +30 Modifier.",
+  "pass": true,
+  "want": "31",
+  "got": "31"
+ },
+ {
+  "e": "Slutty Upgrade",
+  "rule": "Roll Penalties, except those from Sensitivity, from Any Main Body Characteristic affected by Vibrancy are Removed.",
+  "pass": true,
+  "want": "[-2,0]",
+  "got": "[-2,0]"
+ },
+ {
+  "e": "Slutty Upgrade",
+  "rule": "Roll Bonuses and Mana, likewise, from Any Main Body Characteristics are Doubled.",
+  "pass": true,
+  "want": "500",
+  "got": "500"
+ },
+ {
+  "e": "Twice Blight",
+  "rule": "Can afflict a Second Curse to an Opponent.",
+  "pass": true,
+  "want": "[1,2]",
+  "got": "[1,2]"
+ },
+ {
+  "e": "Profane Article",
+  "rule": "Pour your essence into a Wearable Item to transform it into a Profane Item. This will lower their CM by -10.",
+  "pass": true,
+  "want": "[-10,true]",
+  "got": "[-10,true]"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "Activation Reaching Certain Pleasure Thresholds.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "Even after a Successful Resistance Roll … above the Minimum Pleasure Threshold of the Effect.",
+  "pass": true,
+  "want": "[false,false,true]",
+  "got": "[false,false,true]"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "Strange Sensitivity (≥0 PP) … 76 - +100 Result | +25 PP | +30 PP | +35 PP",
+  "pass": true,
+  "want": "[5,20,35]",
+  "got": "[5,20,35]"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "100 ~ 299 PP | +1 AP Cost 300 ~ 599 PP | +2 AP Cost 600 ~ +1000 PP | Disabled … Ronove: Dictate",
+  "pass": true,
+  "want": "[1,2,true]",
+  "got": "[1,2,true]"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "They will gain One Bestial Characterstic.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "After their first Bestial Characteristic … they run out of Bestial Characterstics to gain.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "Upon gaining a Bestial Characteristic, they will be forced to make a Non-Sexual Sensitivity Roll with a 100 Sided Dice.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "PP can no longer fall below the 300 Threshold.",
+  "pass": true,
+  "want": "300",
+  "got": "300"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "- -50 Escape Roll - -50 Struggle Roll Against Violate - -50 Resistance Roll",
+  "pass": true,
+  "want": "[-50,-50]",
+  "got": "[-50,-50]"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "Reaching Stage 1 Penetration for either Pussy or Cock will Automatically apply a Guaranteed MindBreak.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "0 ~ 49 PP | Pleasure is Doubled for Non-Erotic Body Parts for 1 Turn.",
+  "pass": true,
+  "want": "10",
+  "got": "10"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "50 ~ 99 PP | Waste 1 AP making an animal noise.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "100 ~ 299 PP | For 1 Turn, All Lewd Rolls that Target them will Automatically Succeed.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "300 ~ 599 PP | Waste 1 AP to Masturbate. Make One Pussy or Cock Sensitivity Roll.",
+  "pass": true,
+  "want": "[1,true]",
+  "got": "[1,true]"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "600 ~ 999 PP | Apply -50 to Evasion / Barrier (Mana & Chastity) / Shield for 1 Turn.",
+  "pass": true,
+  "want": "-50",
+  "got": "-50"
+ },
+ {
+  "e": "Animalistic",
+  "rule": "1000+ PP | Apply Mindbreak.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Command",
+  "rule": "Given an Order by a Character aware of the Curse.",
+  "pass": true,
+  "want": "\"Kneel\"",
+  "got": "\"Kneel\""
+ },
+ {
+  "e": "Command",
+  "rule": "For Every Turn that Command is Active, they must make a Successful Resistance Roll … following the Order.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Command",
+  "rule": "The Character who Ordered them is Defeated or willingly Cancels it.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Command",
+  "rule": "They make Three Successful Resistance Rolls in Succession against the Order.",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Command",
+  "rule": "Making a Failed Roll will Restart the process.",
+  "pass": true,
+  "want": "0",
+  "got": "0"
+ },
+ {
+  "e": "Command",
+  "rule": "Once Canceled, Command cannot be Activated again for 5 Turns.",
+  "pass": true,
+  "want": "[false,true]",
+  "got": "[false,true]"
+ },
+ {
+  "e": "Command",
+  "rule": "A Different Order can be given to Replace a Previous Order. This will not Reset the Number of Resistance Rolls needed to Cancel Command.",
+  "pass": true,
+  "want": "[\"Sit\",2]",
+  "got": "[\"Sit\",2]"
+ },
+ {
+  "e": "Command",
+  "rule": "can be given an Order even if it had been recently Cancelled.",
+  "pass": true,
+  "want": "\"Sit\"",
+  "got": "\"Sit\""
+ },
+ {
+  "e": "Command",
+  "rule": "The Number of Resistance Rolls needed to Cancel Command will be Reset.",
+  "pass": true,
+  "want": "0",
+  "got": "0"
+ },
+ {
+  "e": "Command",
+  "rule": "The Character giving the Order must be Near.",
+  "pass": true,
+  "want": "false",
+  "got": "false"
+ },
+ {
+  "e": "Command",
+  "rule": "Orders cannot be given if their Mouth is being Penetrated.",
+  "pass": true,
+  "want": "false",
+  "got": "false"
+ },
+ {
+  "e": "Command",
+  "rule": "Orders Cost 0 AP, but can only be done Once per Turn.",
+  "pass": true,
+  "want": "\"Kneel\"",
+  "got": "\"Kneel\""
+ },
+ {
+  "e": "Gaze",
+  "rule": "Target them with Lewd or Violate.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Gaze",
+  "rule": "Tries to Destroy or Remove their Clothing (Armor Pieces Excluded).",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Gaze",
+  "rule": "Attempts to Curse them or Activate an already existing Curse.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Gaze",
+  "rule": "Can only be Activated Once per Character during Battle.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Gaze",
+  "rule": "A Failed Roll will, however, Increase the Effect based on the Number of Characters.",
+  "pass": true,
+  "want": "2",
+  "got": "2"
+ },
+ {
+  "e": "Gaze",
+  "rule": "The Character will make a Pussy or Cock Sensitivity Roll with a - 10 Modifier for 5 Turns.",
+  "pass": true,
+  "want": "5",
+  "got": "5"
+ },
+ {
+  "e": "Gaze",
+  "rule": "The Max Amount of Rolls is 5.",
+  "pass": true,
+  "want": "5",
+  "got": "5"
+ },
+ {
+  "e": "Gaze",
+  "rule": "One Pussy or Cock Sensitivity Roll with a - 10 Modifier.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Lesser",
+  "rule": "Every Turn that this Activates, they will receive a Permanent -1 Penalty to All Resistance Rolls. This Penalty can only be applied Once per Turn, but can Stack ",
+  "pass": true,
+  "want": "[-1,-2]",
+  "got": "[-1,-2]"
+ },
+ {
+  "e": "Lesser",
+  "rule": "Temporary -2 Resistance Penalty. The Penalty is Removed at the End of Battle.",
+  "pass": true,
+  "want": "[-2,0]",
+  "got": "[-2,0]"
+ },
+ {
+  "e": "Mindmelt",
+  "rule": "All Sexual Damage, Mana Loss, and PP from an Orgasm (Any Roll 56 or Higher) or Ejaculation (Any Roll 51 or Higher) will be Doubled",
+  "pass": true,
+  "want": "2",
+  "got": "2"
+ },
+ {
+  "e": "Mindmelt",
+  "rule": "One Trait will be Randomly Disabled.",
+  "pass": true,
+  "want": "false",
+  "got": "false"
+ },
+ {
+  "e": "Mindmelt",
+  "rule": "The Effect will be Canceled if the Opponent is Defeated or Mindmelt is Removed.",
+  "pass": true,
+  "want": "[true,false,true]",
+  "got": "[true,false,true]"
+ },
+ {
+  "e": "Mindmelt",
+  "rule": "Forced Activation Effect One Non-Erotic Sensitivity Roll.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Sensitivity",
+  "rule": "Activation The Start of Every Battle.",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Sensitivity",
+  "rule": "All Sensitivity Roll will be done with a 100 Sided Dice regardless of PP.",
+  "pass": true,
+  "want": "[10,100]",
+  "got": "[10,100]"
+ },
+ {
+  "e": "Sensitivity",
+  "rule": "Lewd and Violate Rolls will be capable of forcing the Character to make Oral Sensitivity Rolls.",
+  "pass": true,
+  "want": "[false,true]",
+  "got": "[false,true]"
+ },
+ {
+  "e": "Sensitivity",
+  "rule": "All Sexual Damage, Mana Loss, and PP will be Doubled.",
+  "pass": true,
+  "want": "2",
+  "got": "2"
+ },
+ {
+  "e": "Sensitivity",
+  "rule": "The Character who Triggered the Forced Activation can pick One Sensitivity Roll of Any Type for them to Roll.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Suffer",
+  "rule": "Activation Take Direct or True Damage. Effects Make a Non Erotic Sensitivity Roll with a +10 Modifier.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Suffer",
+  "rule": "Evasion Rolls are Disabled for 1 Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Violove",
+  "rule": "Activation Bound with a Successful Grapple Roll.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Violove",
+  "rule": "Once a Body Part is Bound, All Future Grapple Rolls will not Trigger Violove unless All Bound Body Parts are Freed.",
+  "pass": true,
+  "want": "[1,1]",
+  "got": "[1,1]"
+ },
+ {
+  "e": "Violove",
+  "rule": "Make a Non Erotic Sensitivity Roll with a +10 Modifier.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Violove",
+  "rule": "All Lewd and Violate Rolls against Oral will be capable of forcing the Character to make Oral Sensitivity Rolls while Bound.",
+  "pass": true,
+  "want": "[false,true,false]",
+  "got": "[false,true,false]"
+ },
+ {
+  "e": "Violove",
+  "rule": "All Reactionary Rolls that can be used against Grapple are Disabled for 1 Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Silver Heart",
+  "rule": "The Character is capable of utilizing Sacratus, Sanitization, and Blessing Traits,",
+  "pass": true,
+  "want": "[false,false,false,false,false]",
+  "got": "[false,false,false,false,false]"
+ },
+ {
+  "e": "Egg Nuke",
+  "rule": "This adds the Explosive Categorization to the Curse Egg.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Egg Nuke",
+  "rule": "creating an AOE Magical Explosion that inflicts Direct Damage to All Body Parts and Items Near the Curse Egg. This Magical Explosion will not harm the Character",
+  "pass": true,
+  "want": "[40,0]",
+  "got": "[40,0]"
+ },
+ {
+  "e": "Egg Nuke",
+  "rule": "If they manage to Delay the Birth of the Curse Egg beyond 4 Turns, its range will increase from AOE to Omni. 40 x Successful Struggle Rolls = Spell Damage",
+  "pass": true,
+  "want": "[200,1]",
+  "got": "[200,1]"
+ },
+ {
+  "e": "Desperate Strength",
+  "rule": "All Escape Rolls are Doubled and Roll Results are capable of going beyond the Roll Cap while Forlorn is Active.",
+  "pass": true,
+  "want": "[1,1,2,true]",
+  "got": "[1,1,2,true]"
+ },
+ {
+  "e": "Pitiable",
+  "rule": "making them come to the conclusion that they are not worth going after and focus their attention on their Allies instead. This Effect lasts for 1 Turn, but can ",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Pitiable",
+  "rule": "If the Opponent Rolls a 1, they will have their ability to make Offensive Rolls Disabled. A Roll of 2, however, will allow them to act normally.",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Pitiable",
+  "rule": "The Character can induce a sense of high superiority in an Opponent towards them,",
+  "pass": true,
+  "want": "[true,true]",
+  "got": "[true,true]"
+ },
+ {
+  "e": "Spank Material",
+  "rule": "The Character can compel All Near Opponents to start Masturbating to them, forcing them to waste 1 AP for 1 Turn.",
+  "pass": true,
+  "want": "[-1,1]",
+  "got": "[-1,1]"
+ },
+ {
+  "e": "Spank Material",
+  "rule": "they must make a Successful Resistance Roll against the Curse Strength of Libido or else they will start Masturbating as well.",
+  "pass": true,
+  "want": "[false,true]",
+  "got": "[false,true]"
+ },
+ {
+  "e": "Spank Material",
+  "rule": "Can only be Activated Once per Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "White Vampire",
+  "rule": "they can Recover HP and Mana from Absorbing Semen and Milk … will be taken from the Character.",
+  "pass": true,
+  "want": "[200,200,100]",
+  "got": "[200,200,100]"
+ },
+ {
+  "e": "White Vampire",
+  "rule": "(Semen Or MJ ÷ 5 If Receptacle Is Inactive) x Character Level Or Enemy Number = HP & Mana Restored",
+  "pass": true,
+  "want": "1000",
+  "got": "1000"
+ },
+ {
+  "e": "White Vampire",
+  "rule": "Lowly | 2 Monstrous | 5 Devil | 10 Fiend | 15 Lord | 20",
+  "pass": true,
+  "want": "[2,5,10,15,20]",
+  "got": "[2,5,10,15,20]"
+ },
+ {
+  "e": "White Vampire",
+  "rule": "Outside | 10 Oral | 25 Ass | 50 Pussy | 100",
+  "pass": true,
+  "want": "[10,25,50,100]",
+  "got": "[10,25,50,100]"
+ },
+ {
+  "e": "Obedience Reward",
+  "rule": "The Character will receive a +5 to Most Rolls (Attack / Lewd / Violate / Evasion / Escape / Struggle) for being Good and not making Any Resistance Rolls against",
+  "pass": true,
+  "want": "[5,5,5,5,5,5]",
+  "got": "[5,5,5,5,5,5]"
+ },
+ {
+  "e": "Obedience Reward",
+  "rule": "they will also receive a -5 to All Resistance Rolls and be forced to make a Non-Erotic Sensitivity Roll with a -10 Modifier for their compliance. Both Bonuses a",
+  "pass": true,
+  "want": "[-5,true,0]",
+  "got": "[-5,true,0]"
+ },
+ {
+  "e": "Premonition Of Perversion",
+  "rule": "All Actions that have the potential to force them to make a Sensitivity Roll can be Automatically Dodged during their Current Turn as long as their Evasion hasn",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Premonition Of Perversion",
+  "rule": "Trigger the Forced Activation Effect for Sway.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Feel The Love",
+  "rule": "Every Successful Resistance Roll made against Violove will temporarily boost MR by +25 for the Remainder of the Battle.",
+  "pass": true,
+  "want": "[50,0]",
+  "got": "[50,0]"
+ },
+ {
+  "e": "Infection",
+  "rule": "An Opponent who has been Successfully Cursed will unintentionally spread that Same Curse to Any Unfortunate Allies … A Failed Roll will inflict the Opponent wit",
+  "pass": true,
+  "want": "[1,1]",
+  "got": "[1,1]"
+ },
+ {
+  "e": "Clingy Miasma",
+  "rule": "Opponents will need to make Two Simultaneous Successful Resistances Rolls to prevent Curses enhanced with this Trait from Activating.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Attraction",
+  "rule": "Upon becoming Near a Character, they will make a Non Erotic Sensitivity Roll with a - 10 Modifier for Every Turn they have made since its Previous Activation.",
+  "pass": true,
+  "want": "[2,true,0]",
+  "got": "[2,true,0]"
+ },
+ {
+  "e": "Attraction",
+  "rule": "The Max Amount of Rolls is 5.",
+  "pass": true,
+  "want": "5",
+  "got": "5"
+ },
+ {
+  "e": "Attraction",
+  "rule": "If they are capable of Changing Position and are Near Any Characters, they will be forced to make themselves Far or Distant from them.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Cumdiction",
+  "rule": "Semen entering Any Orifice (Mouth / Pussy / Ass) or an Ejaculation.",
+  "pass": true,
+  "want": "[true,true]",
+  "got": "[true,true]"
+ },
+ {
+  "e": "Cumdiction",
+  "rule": "After Succeeding the Initial Resistance Roll, Every Subsequent Activation of Cumdiction will add a - 10 Modifier … until they Fail their Roll.",
+  "pass": true,
+  "want": "[2,0]",
+  "got": "[2,0]"
+ },
+ {
+  "e": "Cumdiction",
+  "rule": "Additionally, All Lewd and Violate Rolls will force the Character to make Oral Sensitivity Rolls for the remainder of the Battle.",
+  "pass": true,
+  "want": "\"O\"",
+  "got": "\"O\""
+ },
+ {
+  "e": "Cumdiction",
+  "rule": "Struggle Rolls for Orifice (Mouth / Pussy / Ass) and Cock are Disabled for 1 Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Glow",
+  "rule": "Activation The Start of Every Battle.",
+  "pass": true,
+  "want": "[false,true]",
+  "got": "[false,true]"
+ },
+ {
+  "e": "Glow",
+  "rule": "prevents the use of the following: False Doll Invisibility Stealth Afterimage",
+  "pass": true,
+  "want": "false",
+  "got": "false"
+ },
+ {
+  "e": "Glow",
+  "rule": "Allows All Characters to see what Curses they have through their Clothes",
+  "pass": true,
+  "want": "[0,2]",
+  "got": "[0,2]"
+ },
+ {
+  "e": "Glow",
+  "rule": "Same Effect as a Normal Activation.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Liberated",
+  "rule": "If the Character Fails their Resistance Roll, Any Repairs they attempt will either Add or Change the Style of the Clothing to Slutty.",
+  "pass": true,
+  "want": "\"Slutty\"",
+  "got": "\"Slutty\""
+ },
+ {
+  "e": "Liberated",
+  "rule": "This change can be reverted if they can make a Successful Resistance Roll during Attempt to Repair their Affected Clothing or have Liberated Removed.",
+  "pass": true,
+  "want": "[\"Cute\",\"Cute\"]",
+  "got": "[\"Cute\",\"Cute\"]"
+ },
+ {
+  "e": "Liberated",
+  "rule": "The Character will waste AP to Unequip and Drop One Clothing Item.",
+  "pass": true,
+  "want": "[false,1]",
+  "got": "[false,1]"
+ },
+ {
+  "e": "Pheromone",
+  "rule": "Activation The Start of Every Battle. Effects All Near Opponents will exclusively Target them.",
+  "pass": true,
+  "want": "[true,false,true]",
+  "got": "[true,false,true]"
+ },
+ {
+  "e": "Pheromone",
+  "rule": "Sensitivity Rolls caused by Near Opponents using Lewd or Violate Rolls will be Doubled for the Reminder of Battle.",
+  "pass": true,
+  "want": "2",
+  "got": "2"
+ },
+ {
+  "e": "Pheromone",
+  "rule": "All Near Allies will exclusively Target them with Lewd or Violate Actions for 1 Turn.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Siphoning",
+  "rule": "Activation Any Contact with Semen or a Forced Ejaculation.",
+  "pass": true,
+  "want": "[1,1]",
+  "got": "[1,1]"
+ },
+ {
+  "e": "Siphoning",
+  "rule": "The Effect is Cumulative and will remain active until the Defeat of the Opponent or the End of Battle.",
+  "pass": true,
+  "want": "[2,0]",
+  "got": "[2,0]"
+ },
+ {
+  "e": "Siphoning",
+  "rule": "Outside | -5 Evasion | +5 Lewd Oral | -5 Escape | +5 Grapple Ass | -5 Resistance | +5 Curse Pussy | -5 Struggle | +5 Violate",
+  "pass": true,
+  "want": "[-5,-5,-5,-5,5,5,5,5]",
+  "got": "[-5,-5,-5,-5,5,5,5,5]"
+ },
+ {
+  "e": "Siphoning",
+  "rule": "The Character who Triggered the Forced Activation can pick One Penalty to give the Character and One Bonus to Themselves.",
+  "pass": true,
+  "want": "[-5,5]",
+  "got": "[-5,5]"
+ },
+ {
+  "e": "Sway",
+  "rule": "Activation The Start of Every Battle.",
+  "pass": true,
+  "want": "[0,0,-10]",
+  "got": "[0,0,-10]"
+ },
+ {
+  "e": "Sway",
+  "rule": "All Offensive and Reactionary Rolls, with the exception of Sensitivity and Squirt, are given a -10 Penalty until the End of Battle.",
+  "pass": true,
+  "want": "[[-10,-10,-10,-10,-10,-10,-10,-10,-10],0]",
+  "got": "[[-10,-10,-10,-10,-10,-10,-10,-10,-10],0]"
+ },
+ {
+  "e": "Sway",
+  "rule": "-10 Penalty to Offensive and Reactionary Rolls, with the exception of Sensitivity and Squirt. This Penalty is Cumulative and Lasts to the End of Battle.",
+  "pass": true,
+  "want": "[-30,0]",
+  "got": "[-30,0]"
+ },
+ {
+  "e": "Wombgasm",
+  "rule": "Activation Once per Pussy Penetration.",
+  "pass": true,
+  "want": "[1,1]",
+  "got": "[1,1]"
+ },
+ {
+  "e": "Wombgasm",
+  "rule": "The Penalties of All Sensitivity Rolls between 61 ~ 90 will be Stockpiled and not be Activated until she has her Womb filled with Semen.",
+  "pass": true,
+  "want": "[1,0,true]",
+  "got": "[1,0,true]"
+ },
+ {
+  "e": "Wombgasm",
+  "rule": "A Successful Short Rest or Long Rest will Remove All Stockpiled Penalties.",
+  "pass": true,
+  "want": "0",
+  "got": "0"
+ },
+ {
+  "e": "Wombgasm",
+  "rule": "All Reactionary Rolls that can be used against Violate are Disabled for 1 Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Tarnished Heart",
+  "rule": "The Character is capable of utilizing Malignus, Enthrallment, and Curse Traits,",
+  "pass": true,
+  "want": "[false,false,false,false,false]",
+  "got": "[false,false,false,false,false]"
+ },
+ {
+  "e": "Tarnished Heart",
+  "rule": "Malignus and Yin Yang Mastery is automatically given upon taking Tarnished Heart.",
+  "pass": true,
+  "want": "[true,true]",
+  "got": "[true,true]"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Attack | All Attacks are made Unavoidable for their Current Turn. | Attack is Disabled Next Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Lewd | All Lewd Rolls force the Opponent to Gain Double Pleasure. | Lewd Rolls are Disabled Next Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Grapple | All Grapple Rolls can ignore Escape Rolls. | Grapple Rolls are Disabled Next Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Curse | All Curse Rolls can ignore Resistance Rolls. | Curse Rolls are Disabled Next Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Violate | All Violate Rolls can ignore Struggle Rolls. | Violate Rolls are Disabled Next Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Evasion | Allows them to Evade … Evasion is Disabled Next Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Struggle | Automatically prevents … Struggle is Disabled Next Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Resistance | Prevents anything … Resistance is Disabled Next Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Mana Barrier | Mana Barrier blocks … Mana Barrier is Disabled Next Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Escape | Allows them to Automatically free themselves from All Grapples for their Current Turn. | Escape is Disabled Next Turn.",
+  "pass": true,
+  "want": "[true,false,true]",
+  "got": "[true,false,true]"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Spell | All Combat Spells deal Triple Damage … Quarter Damage (Rounded Down) on their Next Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Physical | All Physical Attacks deal Triple Damage … Quarter Damage (Rounded Down) on their Next Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Autosuggestion",
+  "rule": "Cannot be used if their Mouth is being Penetrated. Only One Autosuggestion per Turn.",
+  "pass": true,
+  "want": "[true,true]",
+  "got": "[true,true]"
+ },
+ {
+  "e": "Cocky Bitch",
+  "rule": "Not only can they choose what Main and Secondary Cock Characteristics they want when their Clit transforms into a Cock, but they gain access to Balls Secondary ",
+  "pass": true,
+  "want": "[\"\",\"\",false,true]",
+  "got": "[\"\",\"\",false,true]"
+ },
+ {
+  "e": "Milk Drink",
+  "rule": "supplying them with HP, Mana, and a +10 For All Offensive / Reactionary Rolls.",
+  "pass": true,
+  "want": "[10,true]",
+  "got": "[10,true]"
+ },
+ {
+  "e": "Milk Drink",
+  "rule": "The Character must make a Nipple Sensitivity Roll with a -10 Modifier when Nursed from.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Milk Drink",
+  "rule": "The Roll Bonus cannot be Stacked, but will remain Active for 3 Turns.",
+  "pass": true,
+  "want": "[10,3]",
+  "got": "[10,3]"
+ },
+ {
+  "e": "Milk Drink",
+  "rule": "Beware; Opponents can Nurse from them by Successfully Targeting their Nipples with an Oral Lewd Roll.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Positive Reinforcement",
+  "rule": "While Messaging is Active, Any Allies Near them are also encouraged, giving them All +1 AP.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Alt-Ego",
+  "rule": "Upon switching to their Persona, All Modifiers for Rolls will be flipped. Positive Modifiers become Negative and vice versa.",
+  "pass": true,
+  "want": "[-7,7]",
+  "got": "[-7,7]"
+ },
+ {
+  "e": "Fatal Obsession",
+  "rule": "They will completely ignore All Allies and Other Opponents until the effects of Chained have been Canceled.",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Fatal Obsession",
+  "rule": "All Lewd Rolls, Violate Rolls, or the Effects of Curses will be ignored and unable to force them to make Sensitivity Rolls unless done by the Opponent who Activ",
+  "pass": true,
+  "want": "[false,true]",
+  "got": "[false,true]"
+ },
+ {
+  "e": "Compensation",
+  "rule": "Every Task given to the Character will Cost the Opponent a bit of their lifeforce, forcing them to take 5 True Damage to their Main Body.",
+  "pass": true,
+  "want": "5",
+  "got": "5"
+ },
+ {
+  "e": "Blue Balled",
+  "rule": "Doubling all their Violate Rolls until they are able to Ejaculate.",
+  "pass": true,
+  "want": "[2,1]",
+  "got": "[2,1]"
+ },
+ {
+  "e": "Blue Balled",
+  "rule": "prevent a Near Opponent from Ejaculating anywhere but inside their Pussy.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Delayed Disaster",
+  "rule": "Whenever a Character Triggers the Forced Activation Effect of a Curse, they can choose to have it Active on Any Future Turn of their Opponent.",
+  "pass": true,
+  "want": "[1,false,true]",
+  "got": "[1,false,true]"
+ },
+ {
+  "e": "Malicious Gift",
+  "rule": "Embed an Item within their Inventory with One Curse Trait of their choosing, transforming it into a Malice Infused Item.",
+  "pass": true,
+  "want": "[\"Malice Infused\"]",
+  "got": "[\"Malice Infused\"]"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "A Failed Roll will result in the Character becoming ‘Pseudo-Pregnant’ with a Curse Egg.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "A Successful Roll will avoid both the Effects of the Curse and Impregnation.",
+  "pass": true,
+  "want": "[0,true]",
+  "got": "[0,true]"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "They cannot be Impregnated again until they have given Birth.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "Each Turn will add a -2 to all Offensive, Evasion, Escape & Struggle Rolls. The effect is Cumulative.",
+  "pass": true,
+  "want": "[-6,-6]",
+  "got": "[-6,-6]"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "At the 10th Turn, they will attempt to give Birth.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "The Character, if they wish, can make a Struggle Roll … until the Character can no longer hold back.",
+  "pass": true,
+  "want": "[1,-5]",
+  "got": "[1,-5]"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "All Penalties will be Removed upon giving Birth, but they will be inflicted with Ahegao.",
+  "pass": true,
+  "want": "[true,0]",
+  "got": "[true,0]"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "The act of Birthing a Curse Egg will take up their Entire Turn if done during Battle.",
+  "pass": true,
+  "want": "0",
+  "got": "0"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "Their Pussy or Ass must be Exposed for them to give Birth. Anything Covering their Pussy or Ass will be Unequipped and Dropped by them.",
+  "pass": true,
+  "want": "false",
+  "got": "false"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "Upon giving Birth to this Curse Egg, it will be Dropped Near them.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "If their Curse Egg is crushed by anyone other than themselves, they will become docile and obedient to them for 5 Turns.",
+  "pass": true,
+  "want": "5",
+  "got": "5"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "They will be compelled to waste their Turn Unequipping anything Covering their Pussy or Ass and spreading themselves.",
+  "pass": true,
+  "want": "[0,false]",
+  "got": "[0,false]"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "Pussy or Ass Struggle Rolls and Resistance Rolls against Breedgasm are Disabled for 1 Turn.",
+  "pass": true,
+  "want": "[true,1]",
+  "got": "[true,1]"
+ },
+ {
+  "e": "Breedgasm",
+  "rule": "Will Immediately give Birth if their Pussy or Ass is Exposed.",
+  "pass": true,
+  "want": "[1,0]",
+  "got": "[1,0]"
+ },
+ {
+  "e": "Deep Focus",
+  "rule": "Make a Pussy Sensitivity Roll with a - 10 Modifier before making a Resistance Roll against Impregnation.",
+  "pass": true,
+  "want": "[true,\"P\"]",
+  "got": "[true,\"P\"]"
+ },
+ {
+  "e": "Deep Focus",
+  "rule": "If Impregnated, they are inflicted with Mindbreak.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Deep Focus",
+  "rule": "Make a Cock or Tentacle Sensitivity Roll with a - 10 Modifier after Ejaculation.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Deep Focus",
+  "rule": "If they Impregnate the person they Ejaculated inside, they are inflicted with Mindbreak.",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Deep Focus",
+  "rule": "Resistance Roll against Impregnation for both the Cursed Character and Any Character they Ejaculate into is Disabled for 1 Turn.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Inferiority",
+  "rule": "Activation Forced Orgasm (56 Sensitivity Roll or Higher) or Ejaculation (51 Sensitivity Roll or Higher).",
+  "pass": true,
+  "want": "[0,1]",
+  "got": "[0,1]"
+ },
+ {
+  "e": "Inferiority",
+  "rule": "Their Dice Size for Offensive / Evasion / Escape / Struggle Rolls is Decreased by a Single Tier when Rolling against the Specific Opponent who forced them to Or",
+  "pass": true,
+  "want": "[100,75,100]",
+  "got": "[100,75,100]"
+ },
+ {
+  "e": "Inferiority",
+  "rule": "Lasts until the Opponent is Defeated.",
+  "pass": true,
+  "want": "0",
+  "got": "0"
+ },
+ {
+  "e": "Inferiority",
+  "rule": "Dice Size is Decreased by a Single Tier against the Specific Opponent who Triggered the Forced Activation.",
+  "pass": true,
+  "want": "75",
+  "got": "75"
+ },
+ {
+  "e": "Libido",
+  "rule": "Activation After making Any kind of Sensitivity Roll. Once per Turn.",
+  "pass": true,
+  "want": "[true,false]",
+  "got": "[true,false]"
+ },
+ {
+  "e": "Libido",
+  "rule": "As long as they are able to Masturbate, they will spend AP to do so. The Character is free to choose what Body Part to simulate.",
+  "pass": true,
+  "want": "[1,true]",
+  "got": "[1,true]"
+ },
+ {
+  "e": "Libido",
+  "rule": "The Character who Triggered the Forced Activation can choose how their Target Masturbates.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Receptacle",
+  "rule": "Activation Every 10 Turns until the Character has Failed their Resistance Roll.",
+  "pass": true,
+  "want": "[false,true]",
+  "got": "[false,true]"
+ },
+ {
+  "e": "Receptacle",
+  "rule": "Resets upon intaking Semen or Milk.",
+  "pass": true,
+  "want": "[false,false]",
+  "got": "[false,false]"
+ },
+ {
+  "e": "Receptacle",
+  "rule": "Offensive & Reactionary Rolls (Sensitivity & Squirt Excluded) | 1",
+  "pass": true,
+  "want": "-3",
+  "got": "-3"
+ },
+ {
+  "e": "Receptacle",
+  "rule": "HP | 1 Per Body Part Mana | 10",
+  "pass": true,
+  "want": "[2,true]",
+  "got": "[2,true]"
+ },
+ {
+  "e": "Receptacle",
+  "rule": "Halve (Rounded Down) the Amount of Turns until Receptacle Actives.",
+  "pass": true,
+  "want": "[false,true]",
+  "got": "[false,true]"
+ },
+ {
+  "e": "Receptacle",
+  "rule": "Receptacle Active Double All Penalties.",
+  "pass": true,
+  "want": "4",
+  "got": "4"
+ },
+ {
+  "e": "Slave",
+  "rule": "The Character will be inflicted with True Damage against their Head and Main Body every time they rebel and make a Successful Resistance Roll against the follow",
+  "pass": true,
+  "want": "[10,10]",
+  "got": "[10,10]"
+ },
+ {
+  "e": "Slave",
+  "rule": "Reprogram Command Task",
+  "pass": true,
+  "want": "20",
+  "got": "20"
+ },
+ {
+  "e": "Slave",
+  "rule": "The Amount of True Damage inflicted is Determined by the Curse Strength of Slave.",
+  "pass": true,
+  "want": "20",
+  "got": "20"
+ },
+ {
+  "e": "Slave",
+  "rule": "The Character who Triggered the Forced Activation can pick One Sensitivity Roll of Any Type for them to Roll.",
+  "pass": true,
+  "want": "true",
+  "got": "true"
+ },
+ {
+  "e": "Task",
+  "rule": "Be given an Assigned Objective by a Character aware of Task.",
+  "pass": true,
+  "want": "\"Fetch\"",
+  "got": "\"Fetch\""
+ },
+ {
+  "e": "Task",
+  "rule": "they will be unable to receive Any Benefits from Resting.",
+  "pass": true,
+  "want": "10",
+  "got": "10"
+ },
+ {
+  "e": "Task",
+  "rule": "The Effect can be Canceled if the Assigned Objective becomes impossible … or Task is Removed.",
+  "pass": true,
+  "want": "\"\"",
+  "got": "\"\""
+ },
+ {
+  "e": "Vibrancy",
+  "rule": "Activation Every 100 PP Earned.",
+  "pass": true,
+  "want": "2",
+  "got": "2"
+ },
+ {
+  "e": "Vibrancy",
+  "rule": "The Player of the Cursed Character must make a List of Acceptable Body Parts … will be Rolled to Determine what will be Changed.",
+  "pass": true,
+  "want": "3",
+  "got": "3"
+ },
+ {
+  "e": "Vibrancy",
+  "rule": "A Max Limit for how much a Body Part can be Changed can be placed.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Vibrancy",
+  "rule": "Arms | Softer | Permanent -2 to Escape Rolls for Arms. … Balls | Heavier | Permanent -2 to Evasion Rolls.",
+  "pass": true,
+  "want": "-2",
+  "got": "-2"
+ },
+ {
+  "e": "Vibrancy",
+  "rule": "Every Two Activations of the Same Body Part will change the Character to the Next Tier Down in the Chart. … Colossal Stones",
+  "pass": true,
+  "want": "\"Mana Jugs\"",
+  "got": "\"Mana Jugs\""
+ },
+ {
+  "e": "Vibrancy",
+  "rule": "The Character who Triggered the Forced Activation can freely choose an Acceptable Body Parts to Change.",
+  "pass": true,
+  "want": "1",
+  "got": "1"
+ },
+ {
+  "e": "Corruption in play",
+  "rule": "Curses Inflicted Upon Them Or Others | +2",
+  "pass": true,
+  "want": "[[2,2],[0,0]]",
+  "got": "[[2,2],[0,0]]"
+ },
+ {
+  "e": "Corruption in play",
+  "rule": "Forced PP Gain From Opponent | +1 Per 200 PP",
+  "pass": true,
+  "want": "[1,0]",
+  "got": "[1,0]"
+ },
+ {
+  "e": "Corruption in play",
+  "rule": "Forced To Orgasm Or Ejaculate | +1",
+  "pass": true,
+  "want": "[1,0]",
+  "got": "[1,0]"
+ },
+ {
+  "e": "Corruption in play",
+  "rule": "Force Opponent To Orgasm Or Ejaculate | +1",
+  "pass": true,
+  "want": "[1,0]",
+  "got": "[1,0]"
+ },
+ {
+  "e": "Corruption in play",
+  "rule": "Defeat Opponent Via Rape | +4",
+  "pass": true,
+  "want": "[[true,4],[true,0]]",
+  "got": "[[true,4],[true,0]]"
+ },
+ {
+  "e": "Corruption in play",
+  "rule": "Bless A Character | -4",
+  "pass": true,
+  "want": "[-4,0]",
+  "got": "[-4,0]"
+ },
+ {
+  "e": "Corruption in play",
+  "rule": "Be Blessed | -2",
+  "pass": true,
+  "want": "[-2,0]",
+  "got": "[-2,0]"
+ },
+ {
+  "e": "Corruption in play",
+  "rule": "Win Battle Without Taking Sexual Damage | -2",
+  "pass": true,
+  "want": "[-2,0]",
+  "got": "[-2,0]"
+ },
+ {
+  "e": "Corruption in play",
+  "rule": "Win Battle Without Reaching 1000 PP | -1",
+  "pass": true,
+  "want": "[-1,0]",
+  "got": "[-1,0]"
+ },
+ {
+  "e": "Corruption in play",
+  "rule": "Don’t Orgasm or Ejaculate In Battle | -1",
+  "pass": true,
+  "want": "[-1,0]",
+  "got": "[-1,0]"
+ },
+ {
+  "e": "Corruption in play",
+  "rule": "Only Player Characters can Increase or Decrease their CM and it is Optional.",
+  "pass": true,
+  "want": "[15,10]",
+  "got": "[15,10]"
+ }
+]

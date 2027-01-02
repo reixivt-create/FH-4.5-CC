@@ -252,7 +252,7 @@ function sensRollRaw(extra, label) {
       ST.cur.forcedPP = (ST.cur.forcedPP | 0) + (ST.cur.pp - before);
       while (ST.cur.forcedPP >= 200) {
         ST.cur.forcedPP -= 200;
-        const c = corrEvent(ST, 1, "200 PP forced by an opponent");
+        const c = corrEvent(ST, 1, "200 PP forced by an opponent", "corrPP");
         if (c) applied.push(c.slice(3));
       }
     }
@@ -392,7 +392,8 @@ function sensRollRaw(extra, label) {
     }
     if (ct && forcedBy) {
       const c =
-        corrEvent(ST, 1, "forced to Orgasm") + corrEvent(tabOf(forcedBy), 1, "forced " + tabName(ST) + " to Orgasm");
+        corrEvent(ST, 1, "forced to Orgasm", "corrForced") +
+        corrEvent(tabOf(forcedBy), 1, "forced " + tabName(ST) + " to Orgasm", "corrForcing");
       if (c) applied.push(c.slice(3));
     }
     if (empathOf(ST))
@@ -708,8 +709,8 @@ const PROMPT_FN = {
     {
       const by = tabOf(ST.cur.lastSensFrom),
         c =
-          corrEvent(ST, 1, "forced to Ejaculate") +
-          (by && by !== ST ? corrEvent(by, 1, "forced " + tabName(ST) + " to Ejaculate") : "");
+          corrEvent(ST, 1, "forced to Ejaculate", "corrForced") +
+          (by && by !== ST ? corrEvent(by, 1, "forced " + tabName(ST) + " to Ejaculate", "corrForcing") : "");
       if (c) log("Corruption", c.slice(3));
     }
     const heldX = regRule(ST, "longEjacDelay") && (ST.ejac.delays | 0) > 3 ? 2 : 1;
@@ -1210,7 +1211,7 @@ function impregnate(t, why, A) {
   if (c) return c + " (" + why + ")";
   statPreg(t);
   t.preg.due = 5;
-  return "Impregnated (" + why + "): the pregnancy begins in 5 turns";
+  return "Impregnated (" + why + "): the pregnancy begins in 5 turns" + focusBreak(t, A) + mateBonds(t, A);
 }
 const pregSpellOn = (t, A, k) =>
   [t, A]

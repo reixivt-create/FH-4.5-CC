@@ -724,13 +724,17 @@ REG("Headless", {
     "Triggered"
   ]
 });
+// a Cock Virginity is lost with this landed roll: their Cock is Stage 5+ in a Pussy or Ass (user ruling)
+function cockTaken(T, p) {
+  if (!T || !p || p.type !== "VIO" || (p.using || "Cock") !== "Cock") return false;
+  const h = holeFor(p.zone);
+  return (h === "Pussy" || h === "Ass") && (T.pen[h] | 0) >= 5;
+}
 // Herbivore: once their Cock is taken completely (Stage 5+ in a Pussy or Ass; user ruling) it becomes Stud
 REG("Herbivore", {
   order: 30,
   landed(A, o, T, p) {
-    if (!T || p.type !== "VIO" || (p.using || "Cock") !== "Cock") return;
-    const h = holeFor(p.zone);
-    if ((h !== "Pussy" && h !== "Ass") || (T.pen[h] | 0) < 5) return;
+    if (!cockTaken(T, p)) return;
     const stud = E.find(x => x.n === "Stud" && x.b === "Body");
     if (!stud) return;
     o.key = stud.key;

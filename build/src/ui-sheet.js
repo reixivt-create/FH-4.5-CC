@@ -476,6 +476,20 @@ function entrySummary(e) {
   return tn ? out + " · " + tn : out;
 }
 // o: the owned copy, for warnings that depend on its chosen option (REG ownWarn: Tentacle Abomination's Types)
+// Silver Heart lifts what Demonic can't use, Tarnished Heart what Holy can't (boosts.js banUnless lifts the same in banReasons)
+const INC_LIFT = {
+  Demonic: ["Silver Heart", /^(Sacratus|group:Sanitization|group:Blessing Traits)$/],
+  Holy: ["Tarnished Heart", /^(Malignus|group:Curse Traits)$/]
+};
+// the entries and groups e is incompatible with, for this character
+function incList(st, e) {
+  const L = (e.inc || "")
+      .split(",")
+      .map(s => s.trim())
+      .filter(Boolean),
+    K = INC_LIFT[e.n];
+  return K && hasName(st, K[0]) ? L.filter(n => !K[1].test(n)) : L;
+}
 function reqCheck(e, o) {
   const w = [];
   {
@@ -488,8 +502,8 @@ function reqCheck(e, o) {
     if (g) w.push(g);
   }
   if (e.inc) {
-    const bad = e.inc.split(",").filter(n => incHas(ST, n.trim()));
-    if (bad.length) w.push("Incompatible with " + bad.join(", "));
+    const bad = incList(ST, e).filter(n => incHas(ST, n));
+    if (bad.length) w.push("Incompatible with " + bad.map(n => n.replace(/^group:/, "")).join(", "));
   }
   // and the other way: something they have lists this entry (or its group) as incompatible
   {
@@ -499,10 +513,7 @@ function reqCheck(e, o) {
       .map(o => BYKEY[o.key])
       .filter(
         x =>
-          x.inc
-            .split(",")
-            .map(s => s.trim())
-            .some(n => n === e.n || n === e.g || n === "group:" + e.g) &&
+          incList(ST, x).some(n => n === e.n || n === e.g || n === "group:" + e.g) &&
           !(e.inc || "").split(",").some(n => n.trim().startsWith(x.n + ": "))
       );
     /* a list naming one option of theirs ("Handicapped: Missing Arm") is the more exact one */ if (

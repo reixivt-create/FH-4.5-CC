@@ -11,7 +11,7 @@ const { chromium } = require("playwright");
 
 const ROOT = path.join(__dirname, "..", "..", ".."), TEST = path.join(ROOT, "build", "test"), BASE = path.join(TEST, "baseline.html");
 const PORT = +process.env.PORT || 8769, commit = process.argv[2] || "HEAD";
-const { runFiles } = require("./files-run.js");
+const { runFiles } = require("./files-run.js"), { runPlays } = require("./plays-run.js");
 const GOLDEN_PARTS = 4, PAR = Math.max(1, +process.env.PAR || 8);
 let slots = PAR; const queue = [];
 const slot = async f => { if (slots > 0) slots--; else await new Promise(r => queue.push(r)); try { return await f(); } finally { const n = queue.shift(); if (n) n(); else slots++; } };
@@ -71,9 +71,10 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
       base.then(() => run("interactions", "__inter")),
       base.then(() => run("tables", "__tables")),
       run("rulesCheck", "__rules"),
-      slot(async () => { const c = await browser.newContext(); const r = await runFiles(c, PORT); await c.close(); return r; })
+      slot(async () => { const c = await browser.newContext(); const r = await runFiles(c, PORT); await c.close(); return r; }),
+      slot(() => runPlays(browser, PORT))
     ]);
-    const [gParts, it, tb, rl, fl] = await all;
+    const [gParts, it, tb, rl, fl, pl] = await all;
     say(`Full check: current v${ver} against ${commit} (${sha})`);
 
     const g = gParts.reduce((a, p) => ({ total: a.total + p.total, match: a.match + p.match, bad: a.bad.concat(p.bad), fresh: a.fresh.concat(p.fresh), gone: a.gone.concat(p.gone || []) }), { total: 0, match: 0, bad: [], fresh: [], gone: [] });
@@ -96,6 +97,10 @@ const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" }).tr
     // character-file checks (files.js) on the real sheet page, rendering on
     const fBad = fl.res.filter(x => !x.pass); if (fBad.length || fl.errs.length) bad++;
     say(`Files: ${fl.res.length - fBad.length} / ${fl.res.length} pass` + fBad.map(x => `\n  ${x.id}: expected ${x.expect}, got ${x.got}`).join("") + (fl.errs.length ? "\n  page errors: " + fl.errs.slice(0, 5).join("; ") : ""));
+
+    // the plays (plays.js): each rule of a re-checked entry, one result each, on the real sheet with its default settings
+    const pBad = pl.res.filter(x => !x.pass); if (pBad.length || pl.errs.length) bad++;
+    say(`Plays: ${pl.res.length - pBad.length} / ${pl.res.length} pass (${new Set(pl.res.map(x => x.e)).size} entries)` + pBad.map(x => `\n  ${x.e}: ${x.rule} expected ${x.want}, got ${x.got}`).join("") + (pl.errs.length ? "\n  page errors: " + pl.errs.slice(0, 5).join("; ") : ""));
 
     if (errs.length) { bad++; say("Page errors:\n  " + errs.slice(0, 20).join("\n  ")); }
     if (regWarn.length) { bad++; say("Registry warnings:\n  " + regWarn.slice(0, 20).join("\n  ")); }

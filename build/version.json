@@ -1,7 +1,23 @@
 {
   "name": "Fallen Heroine 4.5 Simulator",
-  "version": "0.8.6.9",
+  "version": "0.8.7.0",
   "changelog": [
+    {
+      "v": "0.8.7.0",
+      "date": "2027-01-02",
+      "notes": [
+        "Corruption has its own button beside Mana, PP and AP on Play: tap it to add or subtract, with a reason for the log.",
+        "Corruption in play: each of the rulebook's ten options has its own switch (in the Corruption box, and under Automation), and Curses inflicted on a character or by them now count (+2). Blessings given by Forbearance and Divine Right Hand count too. It still starts switched off.",
+        "Stay Pure (Challenge Badge): a Virginity is also lost by a character without a Virginity Characteristic, when that hole is taken completely (Penetration Stage 5) or their Cock takes one.",
+        "Silver Heart and Tarnished Heart: the “Incompatible with” warnings between Demonic or Holy and what the Heart allows are gone.",
+        "Futafication: also activates outside battle, every 100 PP earned. Clit and Balls Characteristics are switched off while it lasts, the missing Main Cock or Pussy Characteristic is given (picked on the Curse's row, else the plain one), and it reverts as soon as PP reaches 0. Vibrancy activates outside battle as well.",
+        "Play log: a Curse's line says what the Curse did, not only its Resistance Roll.",
+        "Play: a Curses & Blessings tab among the details shows each one's state, what activates it and its buttons (before, they were only on the Build page), with who sets it off.",
+        "Curses re-checked against the rulebook: Sway is rolled at the Start of Every Battle and ends with it; Lactation starts when the Curse is placed and stops when it is gone; Pheromone follows who comes Near or leaves; Glow shows Curses through clothes; Slave hurts when Command, Task or Reprogram is resisted; Libido asks which Body Part to masturbate; whoever forces Sensitivity, Slave or Libido chooses on their own sheet; Command can be cancelled by whoever gave it, needs a free Mouth and works Once per Turn, like Task.",
+        "More Curses: Deep Focus inflicts Mindbreak on an Impregnation; Mindmelt gives its Trait back when the Opponent is Defeated or the Curse is Removed; Liberated's Slutty Style can be reverted; Reprogram offers the old Mind and Personality back every 10 turns; Breedgasm's birth takes the whole turn and uncovers, and the dropped Curse Egg can be crushed or explode with several characters at the table; Animalistic's thresholds count outside battle; Attraction, Forlorn, Receptacle, Violove and Wombgasm follow their Resistance Rolls.",
+        "Curse Traits: one taken on the Build page brings its Curse at 50 Strength. Reverse Flow, Power Word, Compensation and Mating Bond work on their own. Obedience Reward: obey Command, Task or Reprogram without a roll (a switch on the Curse), and its bonuses end with the battle. Glutton can force the character's own Cock. White Vampire absorbs Milk. Delayed Disaster costs its AP once. Flasher with one Curse works. Desperate Strength needs Forlorn to be active."
+      ]
+    },
     {
       "v": "0.8.6.9",
       "date": "2027-01-01",

@@ -250,7 +250,7 @@ function afterBind(path, val) {
       const o = ST.bc[+m[1]];
       if (o && !o.corrSelf) {
         o.corrSelf = 1;
-        const c = corrEvent(ST, -4, "blessed a character (themselves)");
+        const c = corrEvent(ST, -4, "blessed a character (themselves)", "corrBless");
         if (c) log("Corruption", c.slice(3));
       }
     }
@@ -259,7 +259,7 @@ function afterBind(path, val) {
     const prev = ST.cur.surSeen | 0,
       v = +val || 0;
     if (v > prev) {
-      const c = corrEvent(ST, -4, "blessed another character");
+      const c = corrEvent(ST, -4, "blessed another character", "corrBless");
       if (c) log("Corruption", c.slice(3));
     }
     ST.cur.surSeen = v;

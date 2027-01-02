@@ -1,7 +1,41 @@
-Full check: current v0.8.6.9 against HEAD (2ad0bcd)
+Full check: current v0.8.7.0 against HEAD (27b2324)
 Goldens: 2570 / 2570 match
-Interactions: 26 / 26 match
-Tables: identical (555 entries)
-Rules: 3883 / 3883 pass
+Interactions: 17 / 26 match
+  rolls sent: curse sent state, defends state
+  semen: semen state, continence gone state, ejaculation state, forced ejaculation state
+  sensitivity: rolls state, violated state, pp drop state, battle end state
+  turn start: turns state log, all-mother state log, radiance moved away state log, battle end state
+  rests: rests state, battle and rests again state
+  pp watch: pp up state log, pp down state, turn state
+  blessing buttons: rows before log, curse rows state, pmc allow state log, birth state, rows after state log, nuke state
+  boosts: setup state log, sheets state, abilities state, rolls state log, chained and moved state, turns state log, battle end state
+  misc rules: repair state, inferiority dice state, defend state
+Tables: 23 differences (555 entries)
+  ABIL : key order differs
+  ABIL Glutton: differs
+  ABIL Compensation: missing
+  ABIL Delayed Disaster: differs
+  CURSE Attraction: differs
+  CURSE Breedgasm: differs
+  CURSE Deep Focus: differs
+  CURSE Forlorn: differs
+  CURSE Futafication: differs
+  CURSE Inferiority: differs
+  CURSE Liberated: differs
+  CURSE Libido: differs
+  CURSE Mindmelt: differs
+  CURSE Pheromone: differs
+  CURSE Receptacle: differs
+  CURSE Reprogram: differs
+  CURSE Siphoning: differs
+  CURSE Slave: differs
+  CURSE Sway: differs
+  CURSE Task: differs
+  CURSE Violove: differs
+  CURSE Wombgasm: differs
+  CURSE Sensitivity: differs
+Rules: 3882 / 3883 pass
+  sample.p1: expected [], got ["p184: expected 5, got 0"]
 Files: 75 / 75 pass
-PASSED in 270 s
+Plays: 268 / 268 pass (77 entries)
+FAILED in 354 s

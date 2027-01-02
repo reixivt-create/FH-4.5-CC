@@ -293,7 +293,7 @@ REG("Cursed Dildo", {
         cursedDildo: r.id
       });
       r.keep = 0;
-      return e.n + " at Strength " + s + " (other Curses +5)";
+      return e.n + " at Strength " + s + " (other Curses +5)" + corrCursed(w);
     },
     orgasm(w, r) {
       r.keep = 1;
@@ -1593,7 +1593,7 @@ REG("Curse Tablet", {
       }
       o.wrote = { t: TAB_ID(t), key: e.key, loc: o.loc || BC_LOCS[0][0], by: TAB_ID(st) };
       tabletPut(t, o);
-      return tabName(t) + ": Cursed with " + e.n + " (Strength 100, " + o.wrote.loc + ")";
+      return tabName(t) + ": Cursed with " + e.n + " (Strength 100, " + o.wrote.loc + ")" + corrCursed(t, st);
     }
   },
   always: {
